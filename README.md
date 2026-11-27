@@ -5,8 +5,8 @@
 <h1 align="center">PVZHelper</h1>
 
 <p align="center">
-  Личное мобильное веб-приложение для учёта смен, зарплат и финансов ПВЗ в стиле iOS.<br/>
-  Personal mobile web app for pickup point (PVZ) shift scheduling, payroll, and finance tracking.
+  Автономное мобильное веб-приложение (PWA) для учёта смен, зарплат и финансов одного или нескольких ПВЗ.<br/>
+  Standalone mobile web app (PWA) for managing shifts, payroll, and finances across one or multiple pickup points (PVZ).
 </p>
 
 <p align="center">
@@ -19,58 +19,62 @@
 
 ## Русский
 
-**PVZHelper** — автономное веб-приложение под iPhone (PWA) для владельцев пунктов выдачи заказов. Работает полностью локально в браузере без серверов, регистрации и подписок.
+**PVZHelper** — тёмное веб-приложение под iPhone в стиле iOS для владельцев пунктов выдачи заказов. Работает полностью локально в браузере без серверов, регистрации и подписок.
 
 ### Возможности
 
-* **Смены сотрудников** — тёмный календарь до 2100 года в стиле Supershift с поддержкой нескольких сотрудников в один день и режимом быстрой расстановки (карандаш).
-* **Отчеты и расчёт выплат** — автоматический подсчёт смен и зарплат по периодам выплат (по умолчанию `10–24` и `25–9` или любые свои границы), отдельные поля для премий, авансов и удержаний, отметка «Выплачено» по каждому сотруднику и копирование готовой расчётки.
+* **Несколько пунктов выдачи (Multi-PVZ)** — добавление неограниченного числа точек с собственными названиями и адресами. У каждого пункта изолированный календарь, команда, расчёты, налоги и график платежей.
+* **Общая чистая прибыль («Все ПВЗ»)** — сводка суммарной чистой прибыли, доходов, зарплат, расходов и налогов по всем пунктам за месяц или год с разбивкой по каждой точке и её адресу.
+* **Смены сотрудников** — календарь до 2100 года с поддержкой нескольких сотрудников в день и режимом быстрой расстановки (карандаш).
+* **Отчёты и расчёт выплат** — автоматический подсчёт смен по периодам (по умолчанию `10–24` и `25–9` или любые свои границы), отдельные поля для премий, авансов и удержаний, отметка «Выплачено» с автозаписью в финансы и копирование расчётки.
 * **Умная стажировка** — отдельная ставка на период обучения с переводом на основную ставку с выбранной даты (прошлые смены не пересчитываются).
-* **Финансы и аналитика** — учёт доходов, зарплат, постоянных и разовых расходов, быстрое добавление фиксированных трат в один тап, сравнение прибыли с прошлым месяцем и сводка «Итоги года» с диаграммой по 12 месяцам.
-* **Налоги и напоминания** — расчёт налога УСН (по умолчанию 6%) с историей оплат, умные уведомления внутри приложения о ближайших платежах (аренда, интернет, видеонаблюдение, зарплаты) и резервном копировании.
+* **Финансы и годовая аналитика** — учёт доходов, зарплат и расходов, быстрое добавление фиксированных трат в один тап, сравнение прибыли с прошлым месяцем и диаграмма по 12 месяцам.
+* **Налоги и умные напоминания** — учёт налога УСН с историей оплат, плашки напоминаний о ближайших платежах (аренда, интернет, видеонаблюдение, зарплаты) и резервном копировании.
 * **Команда** — карточки сотрудников с графиком, ставками, архивом, исключением из ФОТ и кнопкой быстрого звонка.
-* **Экспорт и бэкап** — выгрузка отчётов в CSV (UTF-8 для Excel / Numbers) и полная резервная копия базы в JSON.
+* **Экспорт и резервное копирование** — выгрузка всех точек с адресами в CSV (UTF-8 для Excel / Numbers) и полная резервная копия базы в JSON.
 
 ### Установка на iPhone
 
-1. Откройте [https://tychcka.github.io/PVZHelper/](https://tychcka.github.io/PVZHelper/) в браузере **Safari**.
-2. Нажмите **«Поделиться»** внизу экрана → **«На экран „Домой“»**.
-3. Нажмите **«Добавить»** — приложение будет запускаться на весь экран как нативное.
+1. Откройте [https://tychcka.github.io/PVZHelper/](https://tychcka.github.io/PVZHelper/) в **Safari**.
+2. Нажмите **«Поделиться»** → **«На экран „Домой“»**.
+3. Нажмите **«Добавить»** — ярлык запустит приложение на весь экран без адресной строки.
 
-### Конфиденциальность и данные
+### Хранение данных
 
-Все записи хранятся **только локально на вашем устройстве** (`localStorage`) и никуда не передаются. Для переноса на другой телефон или защиты от очистки кэша Safari используйте встроенный экспорт в **«Еще → Резервная копия (JSON)»**.
+Все записи хранятся **только локально на устройстве** (`localStorage`) и никуда не отправляются. Регулярно сохраняйте копию через **«Еще → Резервная копия (JSON)»** в iCloud Drive или «Файлы».
 
 ### Технологии
 
-* Чистый HTML5, CSS3 и Vanilla JavaScript в одном автономном файле (`index.html`) без сторонних фреймворков и CDN.
+* Один автономный файл `index.html`: чистый HTML5, CSS3 и модульный Vanilla JavaScript (IIFE, делегирование событий, ноль внешних зависимостей).
 * Адаптация под iOS (`viewport-fit=cover`, `safe-area-inset`, Web Share API).
 
 ---
 
 ## English
 
-**PVZHelper** is a lightweight, dark-mode mobile web app (PWA) designed for pickup point owners to manage employee shifts, payroll, expenses, and taxes directly from an iPhone. It runs 100% client-side with zero backend or accounts required.
+**PVZHelper** is a dark-mode, iOS-inspired mobile web app (PWA) built for pickup point owners to manage shifts, payroll, expenses, and taxes across one or multiple locations directly on an iPhone. Runs 100% locally with zero backend or accounts.
 
 ### Features
 
-* **Shift Calendar** — Supershift-inspired dark calendar through 2100, supporting multiple staff per day and a quick-paint mode for fast scheduling.
-* **Payroll & Reports** — Automatic shift counting and payout calculation across custom pay periods (default `10–24` and `25–9`), separate fields for bonuses, advances, and deductions, per-employee "Paid" tracking, and one-tap text payslips.
-* **Internship Tracking** — Dedicated trainee shift rate with date-based graduation to the standard rate while preserving historical shift calculations.
-* **Finances & Yearly Overview** — Net profit tracking (`Income − Salaries − Expenses − Tax`), one-tap preset expenses, month-over-month profit comparison, and an interactive 12-month yearly summary chart.
-* **Taxes & Smart Reminders** — Monthly tax tracking (default 6%) with payment dates, plus in-app reminders for upcoming recurring bills, paydays, and periodic backups.
-* **Staff Management** — Employee profiles with shift hours, rates, tap-to-call phone numbers, payroll exclusion toggle, and archive support.
-* **Export & Backup** — Native Share export to CSV (UTF-8 with BOM for Excel / Apple Numbers) and full JSON backup/restore.
+* **Multi-Location Support (Multi-PVZ)** — Manage unlimited pickup points with custom names and addresses. Each point keeps its own isolated schedule, staff roster, payroll, tax history, and payment calendar.
+* **Combined Net Profit ("All Points")** — Aggregated monthly and yearly net profit, revenue, payroll, expenses, and taxes across all locations with per-point breakdown and addresses.
+* **Shift Calendar** — Supershift-style dark calendar through 2100 with multi-staff days and quick-paint scheduling.
+* **Payroll & Payout Tracking** — Automatic shift calculation for custom pay periods (default `10–24` / `25–9`), separate bonus, advance, and deduction fields, per-employee "Paid" tracking with auto-logging to finances, and copyable payslips.
+* **Smart Internship Mode** — Dedicated trainee rate with date-based graduation to the standard shift rate while preserving past shift math.
+* **Finances & Yearly Overview** — Net profit tracking (`Income − Salaries − Expenses − Tax`), one-tap recurring expenses, month-over-month comparison, and a 12-month profit chart.
+* **Taxes & Smart Reminders** — Monthly tax tracking with payment logs, plus in-app alerts for upcoming bills (rent, internet, CCTV, paydays) and periodic JSON backups.
+* **Staff Management** — Employee cards with shift hours, rates, tap-to-call phone numbers, payroll exclusion toggle, and archive support.
+* **Export & Backup** — Full multi-point CSV export (UTF-8 with BOM for Excel / Apple Numbers) and JSON backup/restore (backward compatible with v1.0–v1.2).
 
 ### Add to iPhone Home Screen
 
 1. Open [https://tychcka.github.io/PVZHelper/](https://tychcka.github.io/PVZHelper/) in **Safari**.
-2. Tap the **Share** button → **Add to Home Screen**.
-3. Tap **Add** to launch it in full-screen standalone mode.
+2. Tap **Share** → **Add to Home Screen**.
+3. Tap **Add** to launch in full-screen standalone mode.
 
 ### Privacy & Storage
 
-All data stays **strictly on your device** in browser `localStorage` — nothing is sent to any external server. Use **More → Backup (JSON)** regularly to save a copy to iCloud Drive or Files.
+All data stays **strictly on your device** in `localStorage`. Use **More → Backup (JSON)** regularly to save a backup to iCloud Drive or Files.
 
 ### Tech Stack
 
