@@ -284,3 +284,2091 @@
       color: #ffffff;
       text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Quick Paint Floating Pencil */
+    .fab-pencil {
+      position: fixed;
+      right: max(18px, calc(50% - 242px));
+      bottom: calc(92px + var(--safe-bottom));
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .fab-pencil.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .fab-pencil:active {
+      transform: scale(0.92);
+    }
+
+    .paint-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(92px + var(--safe-bottom));
+      width: min(calc(100% - 92px), 410px);
+      background: rgba(28, 28, 30, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 8px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      z-index: 29;
+      margin-left: -34px;
+    }
+    .paint-bar::-webkit-scrollbar { display: none; }
+    .paint-chip {
+      padding: 7px 12px;
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--surface-3);
+      flex-shrink: 0;
+    }
+    .paint-chip.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Rows */
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .list-row:last-child {
+      border-bottom: none;
+    }
+    .list-row:active {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .row-title {
+      font-size: 16px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .row-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .row-val {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .row-val-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Finance Summary & Actions */
+    .profit-card {
+      background: linear-gradient(145deg, #1b1d24, #121318);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .profit-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .profit-value {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      margin: 4px 0 12px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-box-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-box-val {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-btn {
+      padding: 11px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .quick-btn:active {
+      background: var(--surface-3);
+      transform: scale(0.97);
+    }
+    .quick-btn.ozon { border-color: rgba(52, 199, 89, 0.35); color: var(--green); }
+    .quick-btn.fot { border-color: rgba(59, 130, 246, 0.4); color: #60a5fa; }
+    .quick-btn.exp { border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mini-chip {
+      font-size: 12px;
+      background: var(--surface-3);
+      color: #d1d1d6;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-green { background: rgba(52, 199, 89, 0.16); color: var(--green); }
+    .badge-amber { background: rgba(255, 159, 10, 0.16); color: var(--amber); }
+    .badge-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+
+    /* Empty State */
+    .empty-box {
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Floating Glass Bottom Navigation (Supershift iOS) */
+    nav.tabbar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(12px + var(--safe-bottom));
+      width: min(calc(100% - 20px), 490px);
+      background: rgba(28, 28, 30, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #b0b0b8;
+      border-radius: 26px;
+      padding: 7px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+    .tab-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #1c1c1e;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 18px calc(22px + var(--safe-bottom));
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--dim);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+    .sheet-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input, select.input {
+      width: 100%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 16px;
+      padding: 11px 13px;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent);
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #ffffff; color: #000000; }
+    .btn-blue { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--surface-3); color: #ffffff; }
+    .btn-danger { background: rgba(255, 69, 58, 0.16); color: var(--red); }
+    .btn:active { opacity: 0.85; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .color-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.selected {
+      border-color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-3);
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 18px 4px 8px;
+    }
+
+    .footer-brand {
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      padding: 16px 0 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(44, 44, 46, 0.96);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-amber { color: var(--amber); }
+    .c-blue { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash">
+    <img src="icon.png" alt="PVZHelper" class="splash-icon" onerror="this.style.display='none'" />
+    <div class="splash-title">PVZHelper</div>
+    <div class="splash-by">by.Tychcka</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="app">
+    <main id="main"></main>
+
+    <!-- Bottom Floating Tabbar -->
+    <nav class="tabbar" aria-label="Навигация">
+      <button class="tab-btn active" data-tab="calendar" onclick="switchTab('calendar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="17" rx="3.5" fill="currentColor" fill-opacity="0.12"/>
+          <path d="M8 2v4M16 2v4M3 9h18" stroke-linecap="round"/>
+          <text id="nav-day-num" x="12" y="18" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none">1</text>
+        </svg>
+        <span class="tab-lbl">Смены</span>
+      </button>
+
+      <button class="tab-btn" data-tab="reports" onclick="switchTab('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 19v-6M12 19V5M18 19v-9"/>
+        </svg>
+        <span class="tab-lbl">Отчеты</span>
+      </button>
+
+      <button class="tab-btn" data-tab="finance" onclick="switchTab('finance')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <path d="M16 12h.01M3 9h18"/>
+        </svg>
+        <span class="tab-lbl">Финансы</span>
+      </button>
+
+      <button class="tab-btn" data-tab="staff" onclick="switchTab('staff')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2"/>
+          <path d="M3.5 19c.6-3.2 2.7-4.8 5.5-4.8s4.9 1.6 5.5 4.8"/>
+          <path d="M16 7.5a2.6 2.6 0 0 1 0 5M17.5 14.8c1.8.5 3 1.8 3.4 4.2"/>
+        </svg>
+        <span class="tab-lbl">Сотрудники</span>
+      </button>
+
+      <button class="tab-btn" data-tab="more" onclick="switchTab('more')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="6" cy="12" r="1.9"/>
+          <circle cx="12" cy="12" r="1.9"/>
+          <circle cx="18" cy="12" r="1.9"/>
+        </svg>
+        <span class="tab-lbl">Еще</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Quick Paint UI (Calendar only) -->
+  <div id="paint-bar" class="paint-bar" style="display:none;"></div>
+  <button id="fab-pencil" class="fab-pencil" style="display:none;" onclick="togglePaintMode()" title="Быстрая расстановка смен">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+    </svg>
+  </button>
+
+  <!-- Universal Bottom Sheet -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="sheet" id="modal-content"></div>
+  </div>
+
+  <!-- Hidden file input for JSON restore -->
+  <input type="file" id="json-file-input" accept="application/json,.json" style="display:none" onchange="handleImportJson(event)" />
+
+  <script>
+    const STORAGE_KEY = 'pvzhelper_v1_data';
+    const MIN_YEAR = 2020;
+    const MAX_YEAR = 2100;
+
+    const MONTHS_FULL = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+    const MONTHS_SHORT = [
+      'янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.',
+      'июл.', 'авг.', 'сен.', 'окт.', 'нояб.', 'дек.'
+    ];
+    const DEFAULT_CATEGORIES = ['Интернет', 'Видеонаблюдение', 'Аренда', 'Коммуналка', 'Прочее'];
+    const PALETTE = [
+      '#34c759', '#38bdf8', '#6366f1', '#a3e635',
+      '#f472b6', '#fb923c', '#facc15', '#a855f7'
+    ];
+
+    function defaultState() {
+      return {
+        employees: [], // { id, name, shortName, initials, color, rate, startTime, endTime, isOwner, archived }
+        shifts: {},    // { 'YYYY-MM-DD': [empId, ...] }
+        bonuses: {},   // { 'periodKey::empId': number }
+        finances: [],  // { id, date, type: 'ozon'|'fot'|'expense', amount, category, employeeId, employeeName, comment }
+        taxPaid: {},   // { 'YYYY-MM': { rate, amount, paidDate } }
+        settings: {
+          taxRate: 6,
+          periodSplit: '10-24', // '10-24' (10..24 & 25..9) or '11-25' (11..25 & 26..10)
+          categories: [...DEFAULT_CATEGORIES]
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          settings: {
+            ...def.settings,
+            ...(parsed.settings || {}),
+            categories: Array.isArray(parsed.settings?.categories) && parsed.settings.categories.length
+              ? parsed.settings.categories
+              : [...DEFAULT_CATEGORIES]
+          }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // View state
+    const now = new Date();
+    let activeTab = 'calendar';
+    let calYear = clampYear(now.getFullYear());
+    let calMonth = now.getMonth(); // 0..11
+
+    // Reports state
+    let reportMode = 'half'; // 'half' (10-25 / 25-10) | 'month'
+    let reportAnchor = new Date(calYear, calMonth, now.getDate());
+
+    // Finance state
+    let finYear = clampYear(now.getFullYear());
+    let finMonth = now.getMonth();
+
+    // Staff subtab
+    let staffSubtab = 'list'; // 'list' | 'rates'
+    let showArchived = false;
+
+    // More / Taxes year
+    let taxYear = clampYear(now.getFullYear());
+
+    // Paint mode in Calendar
+    let paintMode = false;
+    let paintEmpId = null;
+
+    // Helpers
+    function clampYear(y) {
+      return Math.max(MIN_YEAR, Math.min(MAX_YEAR, y));
+    }
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+    function toIso(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function fromIso(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function displayDate(iso) {
+      if (!iso) return '';
+      const d = fromIso(iso);
+      return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+    function money(val) {
+      const n = Number(val) || 0;
+      const sign = n < 0 ? '−' : '';
+      const abs = Math.abs(n);
+      const rounded = Math.abs(abs - Math.round(abs)) < 0.005 ? Math.round(abs) : Number(abs.toFixed(2));
+      return `${sign}${rounded.toLocaleString('ru-RU')} ₽`;
+    }
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function parseNum(v) {
+      const n = parseFloat(String(v || '').replace(/\s+/g, '').replace(',', '.'));
+      return isNaN(n) ? 0 : n;
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+    function calcHours(start, end) {
+      if (!start || !end) return 12;
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins += 24 * 60;
+      const h = mins / 60;
+      return Number.isInteger(h) ? h : Number(h.toFixed(1));
+    }
+
+    // Half-month payroll period calculation (10-25 / 25-10)
+    function getReportPeriod(anchor, mode) {
+      const y = anchor.getFullYear();
+      const m = anchor.getMonth();
+      const d = anchor.getDate();
+
+      if (mode === 'month') {
+        const start = new Date(y, m, 1);
+        const end = new Date(y, m + 1, 0);
+        return {
+          start,
+          end,
+          key: `M_${y}-${pad2(m + 1)}`,
+          paydayLabel: 'Весь месяц',
+          label: `1 ${MONTHS_SHORT[m]} – ${end.getDate()} ${MONTHS_SHORT[m]} ${y} г.`
+        };
+      }
+
+      const is1125 = state.settings.periodSplit === '11-25';
+      const firstStartDay = is1125 ? 11 : 10;
+      const firstEndDay = is1125 ? 25 : 24;
+      const secondStartDay = is1125 ? 26 : 25;
+      const secondEndDay = is1125 ? 10 : 9;
+
+      let start, end, paydayLabel;
+      if (d >= firstStartDay && d <= firstEndDay) {
+        start = new Date(y, m, firstStartDay);
+        end = new Date(y, m, firstEndDay);
+        paydayLabel = 'Выплата 25-го';
+      } else if (d >= secondStartDay) {
+        start = new Date(y, m, secondStartDay);
+        end = new Date(y, m + 1, secondEndDay);
+        paydayLabel = 'Выплата 10-го';
+      } else {
+        start = new Date(y, m - 1, secondStartDay);
+        end = new Date(y, m, secondEndDay);
+        paydayLabel = 'Выплата 10-го';
+      }
+
+      return {
+        start,
+        end,
+        key: `P_${toIso(start)}_${toIso(end)}`,
+        paydayLabel,
+        label: `${start.getDate()} ${MONTHS_SHORT[start.getMonth()]} – ${end.getDate()} ${MONTHS_SHORT[end.getMonth()]} ${end.getFullYear()} г.`
+      };
+    }
+
+    function shiftReportPeriod(dir) {
+      const p = getReportPeriod(reportAnchor, reportMode);
+      if (reportMode === 'month') {
+        const nextY = clampYear(p.start.getFullYear() + Math.floor((p.start.getMonth() + dir) / 12));
+        const nextM = (p.start.getMonth() + dir + 12) % 12;
+        reportAnchor = new Date(nextY, nextM, 1);
+      } else {
+        const target = dir > 0
+          ? new Date(p.end.getFullYear(), p.end.getMonth(), p.end.getDate() + 2)
+          : new Date(p.start.getFullYear(), p.start.getMonth(), p.start.getDate() - 2);
+        if (target.getFullYear() >= MIN_YEAR && target.getFullYear() <= MAX_YEAR) {
+          reportAnchor = target;
+        }
+      }
+      render();
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      activeTab = tab;
+      if (tab !== 'calendar') paintMode = false;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      render();
+      document.getElementById('main').scrollTop = 0;
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = `<div class="sheet-handle"></div>${html}`;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    // Main Render Dispatcher
+    function render() {
+      document.getElementById('nav-day-num').textContent = now.getDate();
+
+      const fab = document.getElementById('fab-pencil');
+      const paintBar = document.getElementById('paint-bar');
+      fab.style.display = activeTab === 'calendar' ? 'flex' : 'none';
+      fab.classList.toggle('active', paintMode);
+
+      if (activeTab === 'calendar' && paintMode) {
+        renderPaintBar();
+        paintBar.style.display = 'flex';
+      } else {
+        paintBar.style.display = 'none';
+      }
+
+      const main = document.getElementById('main');
+      if (activeTab === 'calendar') main.innerHTML = renderCalendar();
+      else if (activeTab === 'reports') main.innerHTML = renderReports();
+      else if (activeTab === 'finance') main.innerHTML = renderFinance();
+      else if (activeTab === 'staff') main.innerHTML = renderStaff();
+      else main.innerHTML = renderMore();
+
+      if (activeTab === 'calendar') attachCalendarSwipe();
+    }
+
+    // ==================== TAB 1: CALENDAR ====================
+    function renderCalendar() {
+      const todayIso = toIso(now);
+      const firstOfMonth = new Date(calYear, calMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+      const empMap = Object.fromEntries(state.employees.map(e => [e.id, e]));
+
+      let cellsHtml = '';
+      for (let i = 0; i < totalCells; i++) {
+        const date = new Date(calYear, calMonth, 1 - startOffset + i);
+        const iso = toIso(date);
+        const inMonth = date.getMonth() === calMonth && date.getFullYear() === calYear;
+        const isToday = iso === todayIso;
+        const ids = state.shifts[iso] || [];
+
+        const pills = ids.map(id => {
+          const emp = empMap[id];
+          if (!emp) return '';
+          return `<div class="shift-pill" style="background:${esc(emp.color)}">${esc(emp.shortName || emp.name)}</div>`;
+        }).join('');
+
+        cellsHtml += `
+          <div class="cal-cell ${inMonth ? '' : 'other-month'} ${isToday ? 'today' : ''}" onclick="onDayClick('${iso}')">
+            <div class="cal-day-num">${date.getDate()}</div>
+            ${pills}
+          </div>
+        `;
+      }
+
+      const activeEmps = state.employees.filter(e => !e.archived);
+      let monthShiftTotal = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
+        monthShiftTotal += (state.shifts[iso] || []).length;
+      }
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title clickable" onclick="openMonthYearPicker('calendar')">
+              ${MONTHS_FULL[calMonth]}
+              <span style="font-size:16px;color:var(--muted);font-weight:500;">${calYear}</span>
+            </h1>
+            <div class="header-sub">Смены сотрудников · отмечено: ${monthShiftTotal}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="icon-circle-btn" onclick="changeCalMonth(-1)" title="Предыдущий месяц">‹</button>
+            <button class="icon-circle-btn" onclick="changeCalMonth(1)" title="Следующий месяц">›</button>
+            <button class="icon-circle-btn" onclick="jumpToToday()" title="Сегодня">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="17" rx="3"/>
+                <path d="M8 2v4M16 2v4M3 9h18"/>
+                <circle cx="8" cy="13" r="1" fill="currentColor"/>
+                <circle cx="12" cy="13" r="1" fill="currentColor"/>
+                <circle cx="16" cy="13" r="1" fill="currentColor"/>
+                <circle cx="8" cy="17" r="1" fill="currentColor"/>
+                <circle cx="12" cy="17" r="1" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cal-wrap" id="cal-swipe-area">
+          <div class="cal-weekdays">
+            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+          </div>
+          <div class="cal-grid">${cellsHtml}</div>
+        </div>
+
+        ${activeEmps.length === 0 ? `
+          <div class="card" style="margin-top:14px;">
+            <div class="empty-box">
+              Сотрудников пока нет. Добавьте себя и сотрудников во вкладке <b>«Сотрудники»</b>, чтобы отмечать смены в календаре.
+              <div style="margin-top:12px;">
+                <button class="btn btn-primary" onclick="switchTab('staff'); openEmployeeModal();">Добавить сотрудника</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function changeCalMonth(delta) {
+      const d = new Date(calYear, calMonth + delta, 1);
+      if (d.getFullYear() < MIN_YEAR || d.getFullYear() > MAX_YEAR) return;
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      render();
+    }
+
+    function jumpToToday() {
+      calYear = clampYear(now.getFullYear());
+      calMonth = now.getMonth();
+      render();
+      toast('Текущий месяц');
+    }
+
+    function attachCalendarSwipe() {
+      const el = document.getElementById('cal-swipe-area');
+      if (!el) return;
+      let startX = 0;
+      let startY = 0;
+      el.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          changeCalMonth(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    function togglePaintMode() {
+      const activeEmps = state.employees.filter(e => !e.archived);
+      if (!paintMode && activeEmps.length === 0) {
+        toast('Сначала добавьте сотрудника');
+        switchTab('staff');
+        openEmployeeModal();
+        return;
+      }
+      paintMode = !paintMode;
+      if (paintMode && !paintEmpId) {
+        paintEmpId = activeEmps[0].id;
+      }
+      render();
+    }
+
+    function renderPaintBar() {
+      const bar = document.getElementById('paint-bar');
+      const activeEmps = state.employees.filter(e => !e.archived);
+      bar.innerHTML = activeEmps.map(e => `
+        <button class="paint-chip ${paintEmpId === e.id ? 'selected' : ''}"
+          style="background:${esc(e.color)}"
+          onclick="paintEmpId='${e.id}'; renderPaintBar();">
+          ${esc(e.shortName || e.name)}
+        </button>
+      `).join('') + `
+        <button class="paint-chip ${paintEmpId === '__CLEAR__' ? 'selected' : ''}"
+          onclick="paintEmpId='__CLEAR__'; renderPaintBar();">
+          Очистить
+        </button>
+      `;
+    }
+
+    function onDayClick(iso) {
+      if (paintMode) {
+        if (paintEmpId === '__CLEAR__') {
+          delete state.shifts[iso];
+        } else if (paintEmpId) {
+          const list = state.shifts[iso] ? [...state.shifts[iso]] : [];
+          const idx = list.indexOf(paintEmpId);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(paintEmpId);
+          if (list.length) state.shifts[iso] = list;
+          else delete state.shifts[iso];
+        }
+        saveState();
+        render();
+        return;
+      }
+      openDayModal(iso);
+    }
+
+    function openDayModal(iso) {
+      const activeEmps = state.employees.filter(e => !e.archived);
+      const assigned = state.shifts[iso] || [];
+
+      if (activeEmps.length === 0) {
+        openModal(`
+          <h2 class="sheet-title">${displayDate(iso)}</h2>
+          <div class="empty-box" style="padding:12px 0 18px;">Нет активных сотрудников.</div>
+          <button class="btn btn-primary" onclick="closeModal(); switchTab('staff'); openEmployeeModal();">Добавить сотрудника</button>
+        `);
+        return;
+      }
+
+      const rows = activeEmps.map(e => {
+        const checked = assigned.includes(e.id);
+        return `
+          <div class="list-row" style="padding:11px 4px;" onclick="toggleShiftInDay('${iso}','${e.id}')">
+            <div class="row-left">
+              <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
+              <div>
+                <div class="row-title">${esc(e.name)}</div>
+                <div class="row-sub">${esc(e.startTime)} – ${esc(e.endTime)} · ${money(e.rate)}</div>
+              </div>
+            </div>
+            <div style="width:24px;height:24px;border-radius:50%;border:2px solid ${checked ? e.color : 'var(--dim)'};background:${checked ? e.color : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;">
+              ${checked ? '✓' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      openModal(`
+        <h2 class="sheet-title">Смены на ${displayDate(iso)}</h2>
+        <div style="margin-bottom:14px;">${rows}</div>
+        <div class="btn-row">
+          ${assigned.length ? `<button class="btn btn-danger" onclick="clearDayShifts('${iso}')">Выходной</button>` : ''}
+          <button class="btn btn-primary" onclick="closeModal()">Готово</button>
+        </div>
+      `);
+    }
+
+    function toggleShiftInDay(iso, empId) {
+      const list = state.shifts[iso] ? [...state.shifts[iso]] : [];
+      const idx = list.indexOf(empId);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(empId);
+      if (list.length) state.shifts[iso] = list;
+      else delete state.shifts[iso];
+      saveState();
+      render();
+      openDayModal(iso);
+    }
+
+    function clearDayShifts(iso) {
+      delete state.shifts[iso];
+      saveState();
+      render();
+      closeModal();
+    }
+
+    // ==================== TAB 2: REPORTS ====================
+    function collectPeriodStats(period) {
+      const startIso = toIso(period.start);
+      const endIso = toIso(period.end);
+      const counts = {};
+      const datesByEmp = {};
+
+      Object.keys(state.shifts).forEach(iso => {
+        if (iso >= startIso && iso <= endIso) {
+          (state.shifts[iso] || []).forEach(empId => {
+            counts[empId] = (counts[empId] || 0) + 1;
+            if (!datesByEmp[empId]) datesByEmp[empId] = [];
+            datesByEmp[empId].push(iso);
+          });
+        }
+      });
+
+      Object.values(datesByEmp).forEach(arr => arr.sort());
+
+      const rows = state.employees
+        .filter(e => !e.archived || (counts[e.id] || 0) > 0)
+        .map(e => {
+          const shiftsCount = counts[e.id] || 0;
+          const bonusKey = `${period.key}::${e.id}`;
+          const bonus = Number(state.bonuses[bonusKey] || 0);
+          const basePay = shiftsCount * (Number(e.rate) || 0);
+          const totalPay = e.isOwner ? 0 : (basePay + bonus);
+          return {
+            emp: e,
+            shiftsCount,
+            dates: datesByEmp[e.id] || [],
+            bonus,
+            basePay,
+            totalPay
+          };
+        })
+        .sort((a, b) => b.shiftsCount - a.shiftsCount || a.emp.name.localeCompare(b.emp.name, 'ru'));
+
+      const totalShifts = rows.reduce((s, r) => s + r.shiftsCount, 0);
+      const totalFot = rows.reduce((s, r) => s + r.totalPay, 0);
+      return { rows, totalShifts, totalFot };
+    }
+
+    function renderReports() {
+      const period = getReportPeriod(reportAnchor, reportMode);
+      const { rows, totalShifts, totalFot } = collectPeriodStats(period);
+
+      const listHtml = rows.length === 0
+        ? `<div class="empty-box">Нет данных за выбранный период. Отметьте смены в календаре.</div>`
+        : rows.map(r => `
+            <div class="list-row" onclick="openBonusModal('${r.emp.id}')">
+              <div class="row-left">
+                <span class="avatar" style="background:${esc(r.emp.color)}">${esc(r.emp.initials)}</span>
+                <div style="min-width:0;">
+                  <div class="row-title">${esc(r.emp.name)}</div>
+                  <div class="row-sub">
+                    ${r.emp.isOwner ? 'Владелец (без ФОТ)' : `${money(r.emp.rate)}/см`}
+                    ${r.bonus !== 0 ? ` · <span class="${r.bonus > 0 ? 'c-green' : 'c-red'}">${r.bonus > 0 ? '+' : ''}${money(r.bonus)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="row-val">${r.shiftsCount} <span style="font-size:12px;color:var(--muted);font-weight:500;">см</span></div>
+                <div class="row-val-sub ${r.totalPay > 0 ? 'c-green' : ''}">
+                  ${r.emp.isOwner ? '—' : money(r.totalPay)}
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Отчеты</h1>
+            <div class="header-sub">${period.paydayLabel}</div>
+          </div>
+          <button class="icon-circle-btn" onclick="toggleReportMode()" title="Переключить: периоды выплат / месяц">
+            ${reportMode === 'half' ? '15' : '30'}
+          </button>
+        </div>
+
+        <div class="period-bar">
+          <button class="period-nav-btn" onclick="shiftReportPeriod(-1)">‹</button>
+          <div class="period-label" onclick="openReportJumpModal()">${period.label}</div>
+          <button class="period-nav-btn" onclick="shiftReportPeriod(1)">›</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Счетчик смен и выплаты</div>
+          ${listHtml}
+          <div class="list-row" style="background:rgba(255,255,255,0.03);cursor:default;">
+            <div class="row-title" style="font-weight:700;">Всего к выплате (ФОТ)</div>
+            <div class="row-right">
+              <div class="row-val">${totalShifts} см</div>
+              <div class="row-val-sub c-green" style="font-weight:700;">${money(totalFot)}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:12px;color:var(--muted);margin-right:auto;">Нажмите на сотрудника для премии</span>
+            <button class="icon-circle-btn" style="width:32px;height:32px;" onclick="openReportActionsModal()">•••</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReportMode() {
+      reportMode = reportMode === 'half' ? 'month' : 'half';
+      render();
+      toast(reportMode === 'half' ? 'Периоды 10–25 и 25–10' : 'Полный месяц');
+    }
+
+    function openReportJumpModal() {
+      openModal(`
+        <h2 class="sheet-title">Перейти к дате</h2>
+        <div class="field">
+          <label>Выберите дату (2020–2100)</label>
+          <input type="date" id="rep-jump-date" class="input" min="2020-01-01" max="2100-12-31" value="${toIso(reportAnchor)}" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="reportAnchor=new Date(); closeModal(); render();">Сегодня</button>
+          <button class="btn btn-primary" onclick="applyReportJump()">Перейти</button>
+        </div>
+      `);
+    }
+    function applyReportJump() {
+      const val = document.getElementById('rep-jump-date').value;
+      if (val) reportAnchor = fromIso(val);
+      closeModal();
+      render();
+    }
+
+    function openBonusModal(empId) {
+      const period = getReportPeriod(reportAnchor, reportMode);
+      const { rows } = collectPeriodStats(period);
+      const item = rows.find(r => r.emp.id === empId);
+      if (!item) return;
+
+      const datesText = item.dates.length
+        ? item.dates.map(d => displayDate(d).slice(0, 5)).join(', ')
+        : 'Нет смен в этом периоде';
+
+      openModal(`
+        <h2 class="sheet-title">${esc(item.emp.name)}</h2>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          ${period.label} · <b>${item.shiftsCount} см</b> × ${money(item.emp.rate)} = <b>${money(item.basePay)}</b>
+        </div>
+        <div class="card" style="background:var(--surface-3);margin-bottom:14px;">
+          <div class="card-body" style="padding:10px 12px;font-size:13px;color:#d1d1d6;">
+            <div style="color:var(--muted);font-size:11px;margin-bottom:4px;">Отработанные даты:</div>
+            ${datesText}
+          </div>
+        </div>
+        ${item.emp.isOwner ? `
+          <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Сотрудник отмечен как владелец и не участвует в ФОТ.</div>
+          <button class="btn btn-primary" onclick="closeModal()">Закрыть</button>
+        ` : `
+          <div class="field">
+            <label>Премия или вычет (₽, можно с минусом)</label>
+            <input type="number" step="any" id="bonus-input" class="input" value="${item.bonus || ''}" placeholder="Например, 1500 или -500" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+            <button class="btn btn-primary" onclick="saveBonus('${period.key}','${empId}')">Сохранить</button>
+          </div>
+        `}
+      `);
+    }
+
+    function saveBonus(periodKey, empId) {
+      const val = parseNum(document.getElementById('bonus-input').value);
+      const key = `${periodKey}::${empId}`;
+      if (val === 0) delete state.bonuses[key];
+      else state.bonuses[key] = val;
+      saveState();
+      closeModal();
+      render();
+      toast('Премия обновлена');
+    }
+
+    function openReportActionsModal() {
+      const period = getReportPeriod(reportAnchor, reportMode);
+      const { rows, totalShifts, totalFot } = collectPeriodStats(period);
+
+      openModal(`
+        <h2 class="sheet-title">Действия с отчётом</h2>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+          ${period.label} · ФОТ: <b>${money(totalFot)}</b>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-blue" onclick="sendFotToFinance()">Внести ФОТ (${money(totalFot)}) в «Финансы»</button>
+          <button class="btn btn-secondary" onclick="copyPayrollText()">Скопировать ведомость текстом</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>
+        </div>
+      `);
+    }
+
+    function sendFotToFinance() {
+      const period = getReportPeriod(reportAnchor, reportMode);
+      const { totalFot } = collectPeriodStats(period);
+      if (totalFot <= 0) {
+        toast('Сумма ФОТ равна 0');
+        return;
+      }
+      state.finances.push({
+        id: uid(),
+        date: toIso(now),
+        type: 'fot',
+        amount: totalFot,
+        category: 'ФОТ',
+        employeeId: '',
+        employeeName: 'Все сотрудники',
+        comment: `${period.paydayLabel} (${period.label})`
+      });
+      saveState();
+      closeModal();
+      toast('ФОТ добавлен в «Финансы»');
+    }
+
+    function copyPayrollText() {
+      const period = getReportPeriod(reportAnchor, reportMode);
+      const { rows, totalShifts, totalFot } = collectPeriodStats(period);
+      const lines = [
+        `PVZHelper — Ведомость (${period.paydayLabel})`,
+        `Период: ${period.label}`,
+        ''
+      ];
+      rows.forEach(r => {
+        if (r.shiftsCount === 0 && r.bonus === 0) return;
+        const b = r.bonus !== 0 ? ` (${r.bonus > 0 ? '+' : ''}${money(r.bonus)})` : '';
+        lines.push(`${r.emp.name}: ${r.shiftsCount} см — ${r.emp.isOwner ? 'владелец' : money(r.totalPay)}${b}`);
+      });
+      lines.push('');
+      lines.push(`Всего смен: ${totalShifts}`);
+      lines.push(`Итого ФОТ: ${money(totalFot)}`);
+
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('Ведомость скопирована'));
+      } else {
+        toast('Скопируйте вручную');
+      }
+      closeModal();
+    }
+
+    // ==================== TAB 3: FINANCE ====================
+    function getMonthFinanceSummary(year, month) {
+      const prefix = `${year}-${pad2(month + 1)}`;
+      const items = state.finances
+        .filter(f => f.date && f.date.startsWith(prefix))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      let ozon = 0, fot = 0, expenses = 0;
+      const expByCat = {};
+
+      items.forEach(f => {
+        const amt = Number(f.amount) || 0;
+        if (f.type === 'ozon') ozon += amt;
+        else if (f.type === 'fot') fot += amt;
+        else {
+          expenses += amt;
+          const cat = f.category || 'Прочее';
+          expByCat[cat] = (expByCat[cat] || 0) + amt;
+        }
+      });
+
+      const paidRec = state.taxPaid[prefix];
+      const taxRate = paidRec ? paidRec.rate : (Number(state.settings.taxRate) || 6);
+      const tax = paidRec ? paidRec.amount : (ozon * taxRate / 100);
+      const profit = ozon - fot - expenses - tax;
+
+      return { prefix, items, ozon, fot, expenses, expByCat, taxRate, tax, taxPaid: !!paidRec, profit };
+    }
+
+    function renderFinance() {
+      const sum = getMonthFinanceSummary(finYear, finMonth);
+      const catChips = Object.entries(sum.expByCat)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<span class="mini-chip">${esc(k)}: ${money(v)}</span>`)
+        .join('');
+
+      const listHtml = sum.items.length === 0
+        ? `<div class="empty-box">Операций за ${MONTHS_FULL[finMonth].toLowerCase()} ${finYear} пока нет.</div>`
+        : sum.items.map(f => {
+            const isOzon = f.type === 'ozon';
+            const isFot = f.type === 'fot';
+            const title = isOzon ? 'Выплата Ozon' : (isFot ? (f.employeeName ? `ФОТ · ${f.employeeName}` : 'ФОТ') : (f.category || 'Расход'));
+            const sign = isOzon ? '+' : '−';
+            const cls = isOzon ? 'c-green' : (isFot ? 'c-blue' : 'c-red');
+            return `
+              <div class="list-row" onclick="openFinanceModal('${f.type}','${f.id}')">
+                <div class="row-left">
+                  <div style="min-width:0;">
+                    <div class="row-title">${esc(title)}</div>
+                    <div class="row-sub">${displayDate(f.date)}${f.comment ? ' · ' + esc(f.comment) : ''}</div>
+                  </div>
+                </div>
+                <div class="row-right">
+                  <div class="row-val ${cls}">${sign}${money(f.amount)}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title clickable" onclick="openMonthYearPicker('finance')">
+              Финансы
+            </h1>
+            <div class="header-sub">${MONTHS_FULL[finMonth]} ${finYear}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="icon-circle-btn" onclick="changeFinMonth(-1)">‹</button>
+            <button class="icon-circle-btn" onclick="changeFinMonth(1)">›</button>
+          </div>
+        </div>
+
+        <div class="profit-card">
+          <div class="profit-label">Чистая прибыль (Ozon − ФОТ − Расходы − Налог)</div>
+          <div class="profit-value ${sum.profit >= 0 ? 'c-green' : 'c-red'}">${money(sum.profit)}</div>
+          <div class="stat-grid">
+            <div>
+              <div class="stat-box-lbl">Выплаты Ozon</div>
+              <div class="stat-box-val c-green">${money(sum.ozon)}</div>
+            </div>
+            <div>
+              <div class="stat-box-lbl">ФОТ сотрудников</div>
+              <div class="stat-box-val c-blue">${money(sum.fot)}</div>
+            </div>
+            <div>
+              <div class="stat-box-lbl">Расходы ПВЗ</div>
+              <div class="stat-box-val c-red">${money(sum.expenses)}</div>
+            </div>
+            <div>
+              <div class="stat-box-lbl">Налог (${sum.taxRate}%${sum.taxPaid ? ' · опл.' : ''})</div>
+              <div class="stat-box-val c-amber">${money(sum.tax)}</div>
+            </div>
+          </div>
+          ${catChips ? `<div class="chips-wrap">${catChips}</div>` : ''}
+        </div>
+
+        <div class="action-row">
+          <button class="quick-btn ozon" onclick="openFinanceModal('ozon')">+ Ozon</button>
+          <button class="quick-btn fot" onclick="openFinanceModal('fot')">+ ФОТ</button>
+          <button class="quick-btn exp" onclick="openFinanceModal('expense')">+ Расход</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Операции за месяц</div>
+          ${listHtml}
+        </div>
+
+        <div class="footer-brand">PVZHelper · by.Tychcka</div>
+      `;
+    }
+
+    function changeFinMonth(delta) {
+      const d = new Date(finYear, finMonth + delta, 1);
+      if (d.getFullYear() < MIN_YEAR || d.getFullYear() > MAX_YEAR) return;
+      finYear = d.getFullYear();
+      finMonth = d.getMonth();
+      render();
+    }
+
+    function openFinanceModal(type, editId) {
+      const item = editId ? state.finances.find(x => x.id === editId) : null;
+      const defDate = item ? item.date : `${finYear}-${pad2(finMonth + 1)}-${pad2(Math.min(now.getDate(), new Date(finYear, finMonth + 1, 0).getDate()))}`;
+      const twentyFifth = `${finYear}-${pad2(finMonth + 1)}-25`;
+
+      const titles = {
+        ozon: item ? 'Редактировать выплату Ozon' : 'Выплата Ozon',
+        fot: item ? 'Редактировать ФОТ' : 'Внести ФОТ',
+        expense: item ? 'Редактировать расход' : 'Новый расход'
+      };
+
+      let extraFields = '';
+      if (type === 'ozon') {
+        extraFields = `
+          <div style="margin-bottom:12px;">
+            <button type="button" class="btn btn-secondary" style="padding:9px;font-size:13px;"
+              onclick="document.getElementById('fin-date').value='${twentyFifth}'; document.getElementById('fin-comment').value='Выплата Ozon за 25-е';">
+              ⚡ Быстро: доход за 25-е (${displayDate(twentyFifth)})
+            </button>
+          </div>
+        `;
+      } else if (type === 'fot') {
+        const emps = state.employees.filter(e => !e.isOwner);
+        const curPeriod = getReportPeriod(new Date(finYear, finMonth, 15), 'half');
+        const nextPeriod = getReportPeriod(new Date(finYear, finMonth, 26), 'half');
+        const fot1 = collectPeriodStats(curPeriod).totalFot;
+        const fot2 = collectPeriodStats(nextPeriod).totalFot;
+
+        extraFields = `
+          <div class="btn-row" style="margin:0 0 12px;">
+            <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;"
+              onclick="document.getElementById('fin-amount').value='${fot1}'; document.getElementById('fin-comment').value='ФОТ (${curPeriod.label})';">
+              Подтянуть 25-е (${money(fot1)})
+            </button>
+            <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;"
+              onclick="document.getElementById('fin-amount').value='${fot2}'; document.getElementById('fin-comment').value='ФОТ (${nextPeriod.label})';">
+              Подтянуть 10-е (${money(fot2)})
+            </button>
+          </div>
+          <div class="field">
+            <label>Сотрудник (необязательно)</label>
+            <select id="fin-emp" class="input">
+              <option value="">Все сотрудники (общий ФОТ)</option>
+              ${emps.map(e => `<option value="${esc(e.name)}" ${item && item.employeeName === e.name ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else {
+        const cats = state.settings.categories;
+        extraFields = `
+          <div class="field">
+            <label>Категория расхода</label>
+            <select id="fin-cat" class="input">
+              ${cats.map(c => `<option value="${esc(c)}" ${item && item.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+
+      openModal(`
+        <h2 class="sheet-title">${titles[type]}</h2>
+        ${extraFields}
+        <div class="field">
+          <label>Сумма (₽)</label>
+          <input type="number" step="any" inputmode="decimal" id="fin-amount" class="input" value="${item ? item.amount : ''}" placeholder="0" autofocus />
+        </div>
+        <div class="field">
+          <label>Дата</label>
+          <input type="date" id="fin-date" class="input" min="2020-01-01" max="2100-12-31" value="${defDate}" />
+        </div>
+        <div class="field">
+          <label>Комментарий</label>
+          <input type="text" id="fin-comment" class="input" value="${esc(item ? item.comment : '')}" placeholder="Необязательно" />
+        </div>
+        <div class="btn-row">
+          ${item ? `<button class="btn btn-danger" onclick="deleteFinance('${item.id}')">Удалить</button>` : ''}
+          <button class="btn btn-primary" onclick="saveFinance('${type}','${editId || ''}')">Сохранить</button>
+        </div>
+      `);
+    }
+
+    function saveFinance(type, editId) {
+      const amount = parseNum(document.getElementById('fin-amount').value);
+      const date = document.getElementById('fin-date').value;
+      const comment = document.getElementById('fin-comment').value.trim();
+      if (amount <= 0 || !date) {
+        toast('Укажите сумму и дату');
+        return;
+      }
+
+      const category = type === 'expense'
+        ? (document.getElementById('fin-cat')?.value || 'Прочее')
+        : (type === 'fot' ? 'ФОТ' : 'Ozon');
+      const employeeName = type === 'fot'
+        ? (document.getElementById('fin-emp')?.value || 'Все сотрудники')
+        : '';
+
+      if (editId) {
+        const idx = state.finances.findIndex(x => x.id === editId);
+        if (idx >= 0) {
+          state.finances[idx] = { ...state.finances[idx], date, amount, category, employeeName, comment };
+        }
+      } else {
+        state.finances.push({
+          id: uid(),
+          date,
+          type,
+          amount,
+          category,
+          employeeId: '',
+          employeeName,
+          comment
+        });
+      }
+
+      saveState();
+      closeModal();
+      render();
+      toast('Сохранено');
+    }
+
+    function deleteFinance(id) {
+      state.finances = state.finances.filter(x => x.id !== id);
+      saveState();
+      closeModal();
+      render();
+      toast('Запись удалена');
+    }
+
+    // ==================== TAB 4: STAFF ====================
+    function renderStaff() {
+      const active = state.employees.filter(e => !e.archived);
+      const archived = state.employees.filter(e => e.archived);
+
+      let content = '';
+      if (staffSubtab === 'list') {
+        const rows = active.map(e => `
+          <div class="list-row" onclick="openEmployeeModal('${e.id}')">
+            <div class="row-left">
+              <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
+              <div>
+                <div class="row-title">${esc(e.name)} ${e.isOwner ? '<span class="badge badge-blue">Я</span>' : ''}</div>
+                <div class="row-sub">${esc(e.startTime)} – ${esc(e.endTime)} · ${calcHours(e.startTime, e.endTime)} ч · ${e.isOwner ? 'без ФОТ' : money(e.rate)}</div>
+              </div>
+            </div>
+            <span style="color:var(--muted);font-size:18px;">›</span>
+          </div>
+        `).join('');
+
+        content = `
+          <div class="section-title">Команда ПВЗ</div>
+          <div class="card">
+            ${rows || `<div class="empty-box" style="padding:22px 16px;">Пока нет ни одного сотрудника. Нажмите кнопку ниже, чтобы добавить.</div>`}
+            <div class="list-row" onclick="openEmployeeModal()">
+              <div class="row-left">
+                <span class="avatar" style="background:#ffffff;color:#000000;font-size:20px;">+</span>
+                <div class="row-title">Добавить сотрудника</div>
+              </div>
+            </div>
+          </div>
+
+          ${archived.length ? `
+            <div class="card">
+              <div class="list-row" onclick="showArchived=!showArchived; render();">
+                <div class="row-title" style="color:var(--muted);">Архивные сотрудники (${archived.length})</div>
+                <span style="color:var(--muted);">${showArchived ? '▾' : '›'}</span>
+              </div>
+              ${showArchived ? archived.map(e => `
+                <div class="list-row" onclick="openEmployeeModal('${e.id}')">
+                  <div class="row-left">
+                    <span class="avatar" style="background:${esc(e.color)};opacity:0.5;">${esc(e.initials)}</span>
+                    <div>
+                      <div class="row-title" style="color:var(--muted);">${esc(e.name)}</div>
+                      <div class="row-sub">В архиве · ${money(e.rate)}</div>
+                    </div>
+                  </div>
+                  <span style="color:var(--muted);">›</span>
+                </div>
+              `).join('') : ''}
+            </div>
+          ` : ''}
+        `;
+      } else {
+        const rateRows = active.map(e => `
+          <div class="list-row" style="cursor:default;">
+            <div class="row-left">
+              <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
+              <div>
+                <div class="row-title">${esc(e.name)}</div>
+                <div class="row-sub">${e.isOwner ? 'Владелец' : 'За одну смену'}</div>
+              </div>
+            </div>
+            ${e.isOwner
+              ? `<span style="font-size:13px;color:var(--muted);">Без ФОТ</span>`
+              : `<input type="number" inputmode="decimal" class="input" style="width:110px;padding:7px 10px;text-align:right;" value="${e.rate}" onchange="quickUpdateRate('${e.id}', this.value)" />`
+            }
+          </div>
+        `).join('');
+
+        content = `
+          <div class="section-title">Быстрое изменение ставок (₽ / смена)</div>
+          <div class="card">
+            ${rateRows || `<div class="empty-box">Нет активных сотрудников.</div>`}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="page-header">
+          <h1 class="page-title">Сотрудники</h1>
+          <button class="icon-circle-btn" onclick="openEmployeeModal()" title="Добавить">+</button>
+        </div>
+
+        <div class="segmented">
+          <button class="seg-btn ${staffSubtab === 'list' ? 'active' : ''}" onclick="staffSubtab='list'; render();">Смены</button>
+          <button class="seg-btn ${staffSubtab === 'rates' ? 'active' : ''}" onclick="staffSubtab='rates'; render();">Ставки</button>
+        </div>
+
+        ${content}
+      `;
+    }
+
+    function quickUpdateRate(empId, val) {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) return;
+      emp.rate = Math.max(0, parseNum(val));
+      saveState();
+      toast(`Ставка ${emp.name}: ${money(emp.rate)}`);
+    }
+
+    let _modalColor = PALETTE[0];
+    let _modalIsOwner = false;
+
+    function openEmployeeModal(editId) {
+      const emp = editId ? state.employees.find(e => e.id === editId) : null;
+      _modalColor = emp ? emp.color : PALETTE[state.employees.length % PALETTE.length];
+      _modalIsOwner = emp ? !!emp.isOwner : false;
+
+      const dots = PALETTE.map(c => `
+        <div class="color-dot ${c === _modalColor ? 'selected' : ''}" style="background:${c}"
+          onclick="_modalColor='${c}'; document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('selected')); this.classList.add('selected');">
+        </div>
+      `).join('');
+
+      openModal(`
+        <h2 class="sheet-title">${emp ? 'Редактировать сотрудника' : 'Новый сотрудник'}</h2>
+        <div class="field">
+          <label>Имя</label>
+          <input type="text" id="emp-name" class="input" value="${esc(emp ? emp.name : '')}" placeholder="Например, Анастасия или Я" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>Коротко в календаре</label>
+            <input type="text" id="emp-short" class="input" maxlength="8" value="${esc(emp ? emp.shortName : '')}" placeholder="Настя" />
+          </div>
+          <div class="field">
+            <label>Инициалы (1–2 буквы)</label>
+            <input type="text" id="emp-init" class="input" maxlength="2" value="${esc(emp ? emp.initials : '')}" placeholder="АН" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>Начало смены</label>
+            <input type="time" id="emp-start" class="input" value="${emp ? emp.startTime : '09:00'}" />
+          </div>
+          <div class="field">
+            <label>Конец смены</label>
+            <input type="time" id="emp-end" class="input" value="${emp ? emp.endTime : '21:00'}" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Ставка за смену (₽)</label>
+          <input type="number" inputmode="decimal" id="emp-rate" class="input" value="${emp ? emp.rate : ''}" placeholder="Например, 2500" />
+        </div>
+        <div class="toggle-row" onclick="_modalIsOwner=!_modalIsOwner; document.getElementById('owner-check').textContent=_modalIsOwner?'Да':'Нет';">
+          <div>
+            <div style="font-size:15px;font-weight:500;">Это я (владелец)</div>
+            <div style="font-size:12px;color:var(--muted);">Не включать в расчёт ФОТ</div>
+          </div>
+          <span id="owner-check" class="badge badge-blue">${_modalIsOwner ? 'Да' : 'Нет'}</span>
+        </div>
+        <div class="field">
+          <label>Цвет плашки в календаре</label>
+          <div class="color-dots">${dots}</div>
+        </div>
+        <div class="btn-row">
+          ${emp ? `<button class="btn btn-secondary" onclick="toggleArchiveEmployee('${emp.id}')">${emp.archived ? 'Вернуть' : 'В архив'}</button>` : ''}
+          <button class="btn btn-primary" onclick="saveEmployee('${editId || ''}')">Сохранить</button>
+        </div>
+        ${emp ? `<button class="btn btn-danger" style="margin-top:8px;" onclick="deleteEmployee('${emp.id}')">Удалить навсегда</button>` : ''}
+      `);
+    }
+
+    function saveEmployee(editId) {
+      const name = document.getElementById('emp-name').value.trim();
+      if (!name) {
+        toast('Введите имя сотрудника');
+        return;
+      }
+      const shortName = document.getElementById('emp-short').value.trim() || name.slice(0, 6);
+      const initials = (document.getElementById('emp-init').value.trim() || name.slice(0, 2)).toUpperCase();
+      const startTime = document.getElementById('emp-start').value || '09:00';
+      const endTime = document.getElementById('emp-end').value || '21:00';
+      const rate = Math.max(0, parseNum(document.getElementById('emp-rate').value));
+
+      if (editId) {
+        const idx = state.employees.findIndex(e => e.id === editId);
+        if (idx >= 0) {
+          state.employees[idx] = {
+            ...state.employees[idx],
+            name, shortName, initials, startTime, endTime, rate,
+            color: _modalColor,
+            isOwner: _modalIsOwner
+          };
+        }
+      } else {
+        state.employees.push({
+          id: uid(),
+          name, shortName, initials, startTime, endTime, rate,
+          color: _modalColor,
+          isOwner: _modalIsOwner,
+          archived: false
+        });
+      }
+
+      saveState();
+      closeModal();
+      render();
+      toast('Сотрудник сохранён');
+    }
+
+    function toggleArchiveEmployee(id) {
+      const emp = state.employees.find(e => e.id === id);
+      if (!emp) return;
+      emp.archived = !emp.archived;
+      saveState();
+      closeModal();
+      render();
+      toast(emp.archived ? 'Перенесён в архив' : 'Восстановлен из архива');
+    }
+
+    function deleteEmployee(id) {
+      if (!confirm('Удалить сотрудника и все его отметки смен?')) return;
+      state.employees = state.employees.filter(e => e.id !== id);
+      Object.keys(state.shifts).forEach(iso => {
+        state.shifts[iso] = state.shifts[iso].filter(x => x !== id);
+        if (!state.shifts[iso].length) delete state.shifts[iso];
+      });
+      saveState();
+      closeModal();
+      render();
+      toast('Сотрудник удалён');
+    }
+
+    // ==================== TAB 5: MORE (TAXES, SETTINGS, BACKUP) ====================
+    function renderMore() {
+      const taxRows = [];
+      let totalYearTax = 0;
+
+      for (let m = 0; m < 12; m++) {
+        const s = getMonthFinanceSummary(taxYear, m);
+        totalYearTax += s.tax;
+        const paidRec = state.taxPaid[s.prefix];
+        taxRows.push(`
+          <div class="list-row" onclick="openTaxPayModal('${s.prefix}', ${s.ozon})">
+            <div>
+              <div class="row-title">${MONTHS_FULL[m]}</div>
+              <div class="row-sub">
+                ${paidRec ? `Оплачено ${displayDate(paidRec.paidDate)} · ${paidRec.rate}%` : `Доход Ozon: ${money(s.ozon)} · ${s.taxRate}%`}
+              </div>
+            </div>
+            <div class="row-right">
+              <div class="row-val">${money(s.tax)}</div>
+              <div style="margin-top:3px;">
+                <span class="badge ${paidRec ? 'badge-green' : 'badge-amber'}">${paidRec ? 'Оплачено' : 'К оплате'}</span>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      return `
+        <div class="page-header">
+          <h1 class="page-title">Еще</h1>
+        </div>
+
+        <div class="section-title">Налоги (УСН)</div>
+        <div class="period-bar" style="margin-bottom:8px;">
+          <button class="period-nav-btn" onclick="taxYear=clampYear(taxYear-1); render();">‹</button>
+          <div class="period-label">${taxYear} год · Итого: ${money(totalYearTax)}</div>
+          <button class="period-nav-btn" onclick="taxYear=clampYear(taxYear+1); render();">›</button>
+        </div>
+        <div class="card">
+          ${taxRows.join('')}
+        </div>
+
+        <div class="section-title">Настройки</div>
+        <div class="card">
+          <div class="list-row" onclick="openTaxRateModal()">
+            <div class="row-title">Ставка налога (%)</div>
+            <div class="row-val c-blue">${state.settings.taxRate}%</div>
+          </div>
+          <div class="list-row" onclick="togglePeriodSplit()">
+            <div>
+              <div class="row-title">Границы периодов выплат</div>
+              <div class="row-sub">Чтобы дни не считались дважды</div>
+            </div>
+            <div class="row-val c-blue" style="font-size:14px;">
+              ${state.settings.periodSplit === '10-24' ? '10–24 / 25–9' : '11–25 / 26–10'}
+            </div>
+          </div>
+          <div class="list-row" onclick="openCategoriesModal()">
+            <div class="row-title">Категории расходов</div>
+            <span style="color:var(--muted);">${state.settings.categories.length} ›</span>
+          </div>
+        </div>
+
+        <div class="section-title">Данные и резервные копии</div>
+        <div class="card">
+          <div class="list-row" onclick="exportCsv()">
+            <div>
+              <div class="row-title">Экспорт отчёта в CSV</div>
+              <div class="row-sub">Для Excel и Apple Numbers</div>
+            </div>
+            <span style="color:var(--muted);">↗</span>
+          </div>
+          <div class="list-row" onclick="exportJson()">
+            <div>
+              <div class="row-title">Резервная копия (JSON)</div>
+              <div class="row-sub">Сохраняйте в iCloud / Файлы раз в 2 недели</div>
+            </div>
+            <span style="color:var(--muted);">↗</span>
+          </div>
+          <div class="list-row" onclick="document.getElementById('json-file-input').click()">
+            <div>
+              <div class="row-title">Восстановить из JSON</div>
+              <div class="row-sub">Загрузить сохранённую копию</div>
+            </div>
+            <span style="color:var(--muted);">↙</span>
+          </div>
+          <div class="list-row" onclick="clearAllData()">
+            <div class="row-title c-red">Очистить все данные</div>
+          </div>
+        </div>
+
+        <div class="footer-brand">
+          PVZHelper · v1.0<br/>
+          <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
+        </div>
+      `;
+    }
+
+    function openTaxPayModal(prefix, ozonIncome) {
+      const paid = state.taxPaid[prefix];
+      const rate = paid ? paid.rate : (Number(state.settings.taxRate) || 6);
+      const calcTax = paid ? paid.amount : (ozonIncome * rate / 100);
+
+      openModal(`
+        <h2 class="sheet-title">Налог за ${prefix}</h2>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+          Доход Ozon: <b>${money(ozonIncome)}</b> · Ставка: <b>${rate}%</b><br/>
+          Сумма налога: <b style="color:#fff;">${money(calcTax)}</b>
+        </div>
+        ${paid ? `
+          <div style="margin-bottom:14px;" class="c-green">Оплачено ${displayDate(paid.paidDate)}</div>
+          <div class="btn-row">
+            <button class="btn btn-danger" onclick="unmarkTax('${prefix}')">Снять отметку</button>
+            <button class="btn btn-primary" onclick="closeModal()">Закрыть</button>
+          </div>
+        ` : `
+          <div class="field">
+            <label>Дата оплаты</label>
+            <input type="date" id="tax-paid-date" class="input" min="2020-01-01" max="2100-12-31" value="${toIso(now)}" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+            <button class="btn btn-primary" onclick="markTax('${prefix}', ${rate}, ${calcTax})">Оплачено</button>
+          </div>
+        `}
+      `);
+    }
+
+    function markTax(prefix, rate, amount) {
+      const paidDate = document.getElementById('tax-paid-date').value || toIso(now);
+      state.taxPaid[prefix] = { rate, amount, paidDate };
+      saveState();
+      closeModal();
+      render();
+      toast('Налог отмечен оплаченным');
+    }
+
+    function unmarkTax(prefix) {
+      delete state.taxPaid[prefix];
+      saveState();
+      closeModal();
+      render();
+      toast('Отметка снята');
+    }
+
+    function openTaxRateModal() {
+      openModal(`
+        <h2 class="sheet-title">Ставка налога (%)</h2>
+        <div class="field">
+          <label>Процент от дохода Ozon</label>
+          <input type="number" step="any" id="set-tax-rate" class="input" value="${state.settings.taxRate}" />
+        </div>
+        <button class="btn btn-primary" onclick="saveTaxRate()">Сохранить</button>
+      `);
+    }
+
+    function saveTaxRate() {
+      const v = Math.max(0, Math.min(100, parseNum(document.getElementById('set-tax-rate').value)));
+      state.settings.taxRate = v;
+      saveState();
+      closeModal();
+      render();
+      toast(`Ставка налога: ${v}%`);
+    }
+
+    function togglePeriodSplit() {
+      state.settings.periodSplit = state.settings.periodSplit === '10-24' ? '11-25' : '10-24';
+      saveState();
+      render();
+      toast(`Периоды: ${state.settings.periodSplit === '10-24' ? '10–24 и 25–9' : '11–25 и 26–10'}`);
+    }
+
+    function openCategoriesModal() {
+      const list = state.settings.categories.map(c => {
+        const isDef = DEFAULT_CATEGORIES.includes(c);
+        return `
+          <div class="list-row" style="padding:10px 4px;cursor:default;">
+            <div class="row-title">${esc(c)}</div>
+            ${isDef
+              ? `<span style="font-size:12px;color:var(--muted);">базовая</span>`
+              : `<button class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;" onclick="removeCategory('${esc(c)}')">Удалить</button>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      openModal(`
+        <h2 class="sheet-title">Категории расходов</h2>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="new-cat-input" class="input" placeholder="Новая категория" />
+          <button class="btn btn-primary" style="width:auto;padding:0 16px;" onclick="addCategory()">+</button>
+        </div>
+        <div>${list}</div>
+      `);
+    }
+
+    function addCategory() {
+      const name = document.getElementById('new-cat-input').value.trim();
+      if (!name) return;
+      if (!state.settings.categories.includes(name)) {
+        state.settings.categories.push(name);
+        saveState();
+      }
+      openCategoriesModal();
+      render();
+    }
+
+    function removeCategory(name) {
+      state.settings.categories = state.settings.categories.filter(c => c !== name);
+      saveState();
+      openCategoriesModal();
+      render();
+    }
+
+    // Month / Year Picker (2020 - 2100)
+    function openMonthYearPicker(target) {
+      const curY = target === 'calendar' ? calYear : finYear;
+      const curM = target === 'calendar' ? calMonth : finMonth;
+
+      let yearsHtml = '';
+      for (let y = MIN_YEAR; y <= MAX_YEAR; y++) {
+        yearsHtml += `<option value="${y}" ${y === curY ? 'selected' : ''}>${y}</option>`;
+      }
+      const monthsHtml = MONTHS_FULL.map((m, i) => `
+        <option value="${i}" ${i === curM ? 'selected' : ''}>${m}</option>
+      `).join('');
+
+      openModal(`
+        <h2 class="sheet-title">Выбор месяца и года</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div class="field" style="margin:0;">
+            <label>Месяц</label>
+            <select id="pick-month" class="input">${monthsHtml}</select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label>Год (2020–2100)</label>
+            <select id="pick-year" class="input">${yearsHtml}</select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="applyMonthYear('${target}')">Перейти</button>
+      `);
+    }
+
+    function applyMonthYear(target) {
+      const m = Number(document.getElementById('pick-month').value);
+      const y = clampYear(Number(document.getElementById('pick-year').value));
+      if (target === 'calendar') {
+        calMonth = m;
+        calYear = y;
+      } else {
+        finMonth = m;
+        finYear = y;
+      }
+      closeModal();
+      render();
+    }
+
+    // ==================== EXPORT / IMPORT ====================
+    async function shareOrDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const file = new File([blob], filename, { type: mime });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Файл ${filename} сохранён`);
+    }
+
+    function csvCell(v) {
+      const s = String(v ?? '').replace(/"/g, '""');
+      return /[;"\n]/.test(s) ? `"${s}"` : s;
+    }
+
+    function exportCsv() {
+      const empMap = Object.fromEntries(state.employees.map(e => [e.id, e]));
+      const lines = ['\uFEFFТип;Дата/Период;Сумма;Категория;Сотрудник;График/Статус;Комментарий'];
+
+      Object.keys(state.shifts).sort().forEach(iso => {
+        (state.shifts[iso] || []).forEach(id => {
+          const e = empMap[id];
+          if (!e) return;
+          lines.push(['Смена', iso, e.isOwner ? 0 : e.rate, '', e.name, `${e.startTime}-${e.endTime}`, ''].map(csvCell).join(';'));
+        });
+      });
+
+      state.finances.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(f => {
+        const typeLabel = f.type === 'ozon' ? 'Доход Ozon' : (f.type === 'fot' ? 'ФОТ' : 'Расход');
+        lines.push([typeLabel, f.date, f.amount, f.category || '', f.employeeName || '', '', f.comment || ''].map(csvCell).join(';'));
+      });
+
+      Object.keys(state.taxPaid).sort().forEach(k => {
+        const t = state.taxPaid[k];
+        lines.push(['Налог', k, t.amount, `УСН ${t.rate}%`, '', `Оплачено ${t.paidDate}`, ''].map(csvCell).join(';'));
+      });
+
+      shareOrDownload(`PVZHelper_${toIso(now)}.csv`, lines.join('\n'), 'text/csv;charset=utf-8');
+    }
+
+    function exportJson() {
+      const json = JSON.stringify(state, null, 2);
+      shareOrDownload(`PVZHelper_backup_${toIso(now)}.json`, json, 'application/json');
+    }
+
+    function handleImportJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.employees) || typeof parsed.shifts !== 'object') {
+            throw new Error('Неверный формат файла');
+          }
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          render();
+          toast('Данные восстановлены');
+        } catch (e) {
+          toast('Ошибка чтения JSON');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (!confirm('Удалить всех сотрудников, смены, финансы и настройки?')) return;
+      state = defaultState();
+      saveState();
+      render();
+      toast('Все данные очищены');
+    }
+
+    // Boot
+    render();
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('splash').classList.add('hide'), 650);
+    });
+  </script>
+</body>
+</html>
