@@ -162,6 +162,25 @@
       background: var(--surface-3);
     }
 
+    /* Call Button */
+    .call-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(52, 199, 89, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(52, 199, 89, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .call-btn:active {
+      transform: scale(0.92);
+      background: rgba(52, 199, 89, 0.28);
+    }
+
     /* Period Navigator Bar */
     .period-bar {
       display: flex;
@@ -400,6 +419,9 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .row-right {
       text-align: right;
@@ -426,7 +448,7 @@
     }
     .seg-btn {
       flex: 1;
-      padding: 9px 10px;
+      padding: 9px 8px;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -482,12 +504,12 @@
       margin-bottom: 14px;
     }
     .quick-btn {
-      padding: 11px 8px;
+      padding: 12px 8px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -502,6 +524,27 @@
     .quick-btn.ozon { border-color: rgba(52, 199, 89, 0.35); color: var(--green); }
     .quick-btn.fot { border-color: rgba(59, 130, 246, 0.4); color: #60a5fa; }
     .quick-btn.exp { border-color: rgba(255, 69, 58, 0.35); color: #ff6961; }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-tap-btn {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 69, 58, 0.32);
+      background: rgba(255, 69, 58, 0.12);
+      color: #ffd1ce;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-tap-btn:active {
+      transform: scale(0.96);
+      background: rgba(255, 69, 58, 0.24);
+    }
 
     .chips-wrap {
       display: flex;
@@ -657,9 +700,15 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .btn-primary { background: #ffffff; color: #000000; }
     .btn-blue { background: var(--accent); color: #ffffff; }
+    .btn-green { background: rgba(52, 199, 89, 0.18); color: var(--green); }
     .btn-secondary { background: var(--surface-3); color: #ffffff; }
     .btn-danger { background: rgba(255, 69, 58, 0.16); color: var(--red); }
     .btn:active { opacity: 0.85; }
@@ -691,6 +740,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       background: var(--surface-3);
       padding: 11px 13px;
       border-radius: 12px;
@@ -833,6 +883,7 @@
       'июл.', 'авг.', 'сен.', 'окт.', 'нояб.', 'дек.'
     ];
     const DEFAULT_CATEGORIES = ['Интернет', 'Видеонаблюдение', 'Аренда', 'Коммуналка', 'Прочее'];
+    const NO_PRESET_CATEGORIES = ['Коммуналка', 'Прочее'];
     const PALETTE = [
       '#34c759', '#38bdf8', '#6366f1', '#a3e635',
       '#f472b6', '#fb923c', '#facc15', '#a855f7'
@@ -840,15 +891,17 @@
 
     function defaultState() {
       return {
-        employees: [], // { id, name, shortName, initials, color, rate, startTime, endTime, isOwner, archived }
+        employees: [], // { id, name, shortName, initials, phone, color, rate, startTime, endTime, isOwner, archived }
         shifts: {},    // { 'YYYY-MM-DD': [empId, ...] }
         bonuses: {},   // { 'periodKey::empId': number }
         finances: [],  // { id, date, type: 'ozon'|'fot'|'expense', amount, category, employeeId, employeeName, comment }
         taxPaid: {},   // { 'YYYY-MM': { rate, amount, paidDate } }
         settings: {
           taxRate: 6,
-          periodSplit: '10-24', // '10-24' (10..24 & 25..9) or '11-25' (11..25 & 26..10)
-          categories: [...DEFAULT_CATEGORIES]
+          periodStart1: 10, // Период 1: 10–24, Период 2: 25–9
+          periodStart2: 25,
+          categories: [...DEFAULT_CATEGORIES],
+          categoryPresets: {} // { 'Интернет': 1500, ... }
         }
       };
     }
@@ -859,15 +912,32 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const def = defaultState();
+        const ps = parsed.settings || {};
+
+        let p1 = Number(ps.periodStart1);
+        let p2 = Number(ps.periodStart2);
+        if (!p1 || !p2 || p1 < 1 || p2 <= p1 || p2 > 28) {
+          if (ps.periodSplit === '11-25') {
+            p1 = 11; p2 = 26;
+          } else {
+            p1 = 10; p2 = 25;
+          }
+        }
+
         return {
           ...def,
           ...parsed,
           settings: {
             ...def.settings,
-            ...(parsed.settings || {}),
-            categories: Array.isArray(parsed.settings?.categories) && parsed.settings.categories.length
-              ? parsed.settings.categories
-              : [...DEFAULT_CATEGORIES]
+            ...ps,
+            periodStart1: p1,
+            periodStart2: p2,
+            categories: Array.isArray(ps.categories) && ps.categories.length
+              ? ps.categories
+              : [...DEFAULT_CATEGORIES],
+            categoryPresets: (ps.categoryPresets && typeof ps.categoryPresets === 'object')
+              ? ps.categoryPresets
+              : {}
           }
         };
       } catch (e) {
@@ -884,10 +954,10 @@
     const now = new Date();
     let activeTab = 'calendar';
     let calYear = clampYear(now.getFullYear());
-    let calMonth = now.getMonth(); // 0..11
+    let calMonth = now.getMonth();
 
     // Reports state
-    let reportMode = 'half'; // 'half' (10-25 / 25-10) | 'month'
+    let reportMode = 'half'; // 'half' | 'month'
     let reportAnchor = new Date(calYear, calMonth, now.getDate());
 
     // Finance state
@@ -936,11 +1006,14 @@
     }
     function esc(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+    function cleanPhoneHref(phone) {
+      return String(phone || '').replace(/[^\d+]/g, '');
     }
     function parseNum(v) {
       const n = parseFloat(String(v || '').replace(/\s+/g, '').replace(',', '.'));
@@ -962,8 +1035,17 @@
       const h = mins / 60;
       return Number.isInteger(h) ? h : Number(h.toFixed(1));
     }
+    function allowsPreset(cat) {
+      return !NO_PRESET_CATEGORIES.includes(cat);
+    }
+    function getPeriodBoundsLabel(p1 = state.settings.periodStart1, p2 = state.settings.periodStart2) {
+      if (p1 === 1) return `1–${p2 - 1} / ${p2}–конец`;
+      return `${p1}–${p2 - 1} / ${p2}–${p1 - 1}`;
+    }
 
-    // Half-month payroll period calculation (10-25 / 25-10)
+    const PHONE_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+
+    // Custom / default half-month payout period calculation
     function getReportPeriod(anchor, mode) {
       const y = anchor.getFullYear();
       const m = anchor.getMonth();
@@ -981,25 +1063,34 @@
         };
       }
 
-      const is1125 = state.settings.periodSplit === '11-25';
-      const firstStartDay = is1125 ? 11 : 10;
-      const firstEndDay = is1125 ? 25 : 24;
-      const secondStartDay = is1125 ? 26 : 25;
-      const secondEndDay = is1125 ? 10 : 9;
-
+      const p1 = state.settings.periodStart1 || 10;
+      const p2 = state.settings.periodStart2 || 25;
       let start, end, paydayLabel;
-      if (d >= firstStartDay && d <= firstEndDay) {
-        start = new Date(y, m, firstStartDay);
-        end = new Date(y, m, firstEndDay);
-        paydayLabel = 'Выплата 25-го';
-      } else if (d >= secondStartDay) {
-        start = new Date(y, m, secondStartDay);
-        end = new Date(y, m + 1, secondEndDay);
-        paydayLabel = 'Выплата 10-го';
+
+      if (p1 === 1) {
+        if (d < p2) {
+          start = new Date(y, m, 1);
+          end = new Date(y, m, p2 - 1);
+          paydayLabel = `Выплата ${p2}-го`;
+        } else {
+          start = new Date(y, m, p2);
+          end = new Date(y, m + 1, 0);
+          paydayLabel = `Выплата 1-го`;
+        }
       } else {
-        start = new Date(y, m - 1, secondStartDay);
-        end = new Date(y, m, secondEndDay);
-        paydayLabel = 'Выплата 10-го';
+        if (d >= p1 && d < p2) {
+          start = new Date(y, m, p1);
+          end = new Date(y, m, p2 - 1);
+          paydayLabel = `Выплата ${p2}-го`;
+        } else if (d >= p2) {
+          start = new Date(y, m, p2);
+          end = new Date(y, m + 1, p1 - 1);
+          paydayLabel = `Выплата ${p1}-го`;
+        } else {
+          start = new Date(y, m - 1, p2);
+          end = new Date(y, m, p1 - 1);
+          paydayLabel = `Выплата ${p1}-го`;
+        }
       }
 
       return {
@@ -1014,13 +1105,14 @@
     function shiftReportPeriod(dir) {
       const p = getReportPeriod(reportAnchor, reportMode);
       if (reportMode === 'month') {
-        const nextY = clampYear(p.start.getFullYear() + Math.floor((p.start.getMonth() + dir) / 12));
-        const nextM = (p.start.getMonth() + dir + 12) % 12;
-        reportAnchor = new Date(nextY, nextM, 1);
+        const next = new Date(p.start.getFullYear(), p.start.getMonth() + dir, 1);
+        if (next.getFullYear() >= MIN_YEAR && next.getFullYear() <= MAX_YEAR) {
+          reportAnchor = next;
+        }
       } else {
         const target = dir > 0
-          ? new Date(p.end.getFullYear(), p.end.getMonth(), p.end.getDate() + 2)
-          : new Date(p.start.getFullYear(), p.start.getMonth(), p.start.getDate() - 2);
+          ? new Date(p.end.getFullYear(), p.end.getMonth(), p.end.getDate() + 1)
+          : new Date(p.start.getFullYear(), p.start.getMonth(), p.start.getDate() - 1);
         if (target.getFullYear() >= MIN_YEAR && target.getFullYear() <= MAX_YEAR) {
           reportAnchor = target;
         }
@@ -1077,7 +1169,7 @@
     function renderCalendar() {
       const todayIso = toIso(now);
       const firstOfMonth = new Date(calYear, calMonth, 1);
-      const startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday = 0
+      const startOffset = (firstOfMonth.getDay() + 6) % 7;
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
       const empMap = Object.fromEntries(state.employees.map(e => [e.id, e]));
@@ -1147,7 +1239,7 @@
         ${activeEmps.length === 0 ? `
           <div class="card" style="margin-top:14px;">
             <div class="empty-box">
-              Сотрудников пока нет. Добавьте себя и сотрудников во вкладке <b>«Сотрудники»</b>, чтобы отмечать смены в календаре.
+              Сотрудников пока нет. Добавьте сотрудников во вкладке <b>«Сотрудники»</b>, чтобы отмечать смены в календаре.
               <div style="margin-top:12px;">
                 <button class="btn btn-primary" onclick="switchTab('staff'); openEmployeeModal();">Добавить сотрудника</button>
               </div>
@@ -1262,7 +1354,7 @@
               <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
               <div>
                 <div class="row-title">${esc(e.name)}</div>
-                <div class="row-sub">${esc(e.startTime)} – ${esc(e.endTime)} · ${money(e.rate)}</div>
+                <div class="row-sub">${esc(e.startTime)} – ${esc(e.endTime)} · ${e.isOwner ? 'вне ФОТ' : money(e.rate)}</div>
               </div>
             </div>
             <div style="width:24px;height:24px;border-radius:50%;border:2px solid ${checked ? e.color : 'var(--dim)'};background:${checked ? e.color : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;">
@@ -1357,7 +1449,7 @@
                 <div style="min-width:0;">
                   <div class="row-title">${esc(r.emp.name)}</div>
                   <div class="row-sub">
-                    ${r.emp.isOwner ? 'Владелец (без ФОТ)' : `${money(r.emp.rate)}/см`}
+                    ${r.emp.isOwner ? 'Вне расчёта ФОТ' : `${money(r.emp.rate)}/см`}
                     ${r.bonus !== 0 ? ` · <span class="${r.bonus > 0 ? 'c-green' : 'c-red'}">${r.bonus > 0 ? '+' : ''}${money(r.bonus)}</span>` : ''}
                   </div>
                 </div>
@@ -1392,7 +1484,7 @@
           <div class="card-header">Счетчик смен и выплаты</div>
           ${listHtml}
           <div class="list-row" style="background:rgba(255,255,255,0.03);cursor:default;">
-            <div class="row-title" style="font-weight:700;">Всего к выплате (ФОТ)</div>
+            <div class="row-title" style="font-weight:700;">Всего к выплате</div>
             <div class="row-right">
               <div class="row-val">${totalShifts} см</div>
               <div class="row-val-sub c-green" style="font-weight:700;">${money(totalFot)}</div>
@@ -1409,7 +1501,7 @@
     function toggleReportMode() {
       reportMode = reportMode === 'half' ? 'month' : 'half';
       render();
-      toast(reportMode === 'half' ? 'Периоды 10–25 и 25–10' : 'Полный месяц');
+      toast(reportMode === 'half' ? `Периоды ${getPeriodBoundsLabel()}` : 'Полный месяц');
     }
 
     function openReportJumpModal() {
@@ -1441,9 +1533,13 @@
       const datesText = item.dates.length
         ? item.dates.map(d => displayDate(d).slice(0, 5)).join(', ')
         : 'Нет смен в этом периоде';
+      const tel = cleanPhoneHref(item.emp.phone);
 
       openModal(`
-        <h2 class="sheet-title">${esc(item.emp.name)}</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+          <h2 class="sheet-title" style="margin:0;">${esc(item.emp.name)}</h2>
+          ${tel ? `<a href="tel:${tel}" class="call-btn" title="Позвонить">${PHONE_SVG}</a>` : ''}
+        </div>
         <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
           ${period.label} · <b>${item.shiftsCount} см</b> × ${money(item.emp.rate)} = <b>${money(item.basePay)}</b>
         </div>
@@ -1454,7 +1550,7 @@
           </div>
         </div>
         ${item.emp.isOwner ? `
-          <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Сотрудник отмечен как владелец и не участвует в ФОТ.</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Сотрудник исключён из расчёта ФОТ.</div>
           <button class="btn btn-primary" onclick="closeModal()">Закрыть</button>
         ` : `
           <div class="field">
@@ -1482,16 +1578,17 @@
 
     function openReportActionsModal() {
       const period = getReportPeriod(reportAnchor, reportMode);
-      const { rows, totalShifts, totalFot } = collectPeriodStats(period);
+      const { totalFot } = collectPeriodStats(period);
 
       openModal(`
         <h2 class="sheet-title">Действия с отчётом</h2>
         <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">
-          ${period.label} · ФОТ: <b>${money(totalFot)}</b>
+          ${period.label} · К выплате: <b>${money(totalFot)}</b>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="btn btn-blue" onclick="sendFotToFinance()">Внести ФОТ (${money(totalFot)}) в «Финансы»</button>
+          <button class="btn btn-blue" onclick="sendFotToFinance()">Внести зарплаты (${money(totalFot)}) в «Финансы»</button>
           <button class="btn btn-secondary" onclick="copyPayrollText()">Скопировать ведомость текстом</button>
+          <button class="btn btn-secondary" onclick="openPeriodSettingsModal()">Изменить границы периодов</button>
           <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>
         </div>
       `);
@@ -1501,7 +1598,7 @@
       const period = getReportPeriod(reportAnchor, reportMode);
       const { totalFot } = collectPeriodStats(period);
       if (totalFot <= 0) {
-        toast('Сумма ФОТ равна 0');
+        toast('Сумма к выплате равна 0');
         return;
       }
       state.finances.push({
@@ -1509,14 +1606,14 @@
         date: toIso(now),
         type: 'fot',
         amount: totalFot,
-        category: 'ФОТ',
+        category: 'Зарплаты',
         employeeId: '',
         employeeName: 'Все сотрудники',
         comment: `${period.paydayLabel} (${period.label})`
       });
       saveState();
       closeModal();
-      toast('ФОТ добавлен в «Финансы»');
+      toast('Зарплаты добавлены в «Финансы»');
     }
 
     function copyPayrollText() {
@@ -1530,11 +1627,11 @@
       rows.forEach(r => {
         if (r.shiftsCount === 0 && r.bonus === 0) return;
         const b = r.bonus !== 0 ? ` (${r.bonus > 0 ? '+' : ''}${money(r.bonus)})` : '';
-        lines.push(`${r.emp.name}: ${r.shiftsCount} см — ${r.emp.isOwner ? 'владелец' : money(r.totalPay)}${b}`);
+        lines.push(`${r.emp.name}: ${r.shiftsCount} см — ${r.emp.isOwner ? 'вне ФОТ' : money(r.totalPay)}${b}`);
       });
       lines.push('');
       lines.push(`Всего смен: ${totalShifts}`);
-      lines.push(`Итого ФОТ: ${money(totalFot)}`);
+      lines.push(`Всего к выплате: ${money(totalFot)}`);
 
       const text = lines.join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1586,7 +1683,9 @@
         : sum.items.map(f => {
             const isOzon = f.type === 'ozon';
             const isFot = f.type === 'fot';
-            const title = isOzon ? 'Выплата Ozon' : (isFot ? (f.employeeName ? `ФОТ · ${f.employeeName}` : 'ФОТ') : (f.category || 'Расход'));
+            const title = isOzon
+              ? 'Доход'
+              : (isFot ? (f.employeeName ? `Зарплата · ${f.employeeName}` : 'Зарплаты') : (f.category || 'Расход'));
             const sign = isOzon ? '+' : '−';
             const cls = isOzon ? 'c-green' : (isFot ? 'c-blue' : 'c-red');
             return `
@@ -1619,19 +1718,19 @@
         </div>
 
         <div class="profit-card">
-          <div class="profit-label">Чистая прибыль (Ozon − ФОТ − Расходы − Налог)</div>
+          <div class="profit-label">Чистая прибыль (Доход − Зарплаты − Расходы − Налог)</div>
           <div class="profit-value ${sum.profit >= 0 ? 'c-green' : 'c-red'}">${money(sum.profit)}</div>
           <div class="stat-grid">
             <div>
-              <div class="stat-box-lbl">Выплаты Ozon</div>
+              <div class="stat-box-lbl">Доход</div>
               <div class="stat-box-val c-green">${money(sum.ozon)}</div>
             </div>
             <div>
-              <div class="stat-box-lbl">ФОТ сотрудников</div>
+              <div class="stat-box-lbl">Зарплаты</div>
               <div class="stat-box-val c-blue">${money(sum.fot)}</div>
             </div>
             <div>
-              <div class="stat-box-lbl">Расходы ПВЗ</div>
+              <div class="stat-box-lbl">Расходы</div>
               <div class="stat-box-val c-red">${money(sum.expenses)}</div>
             </div>
             <div>
@@ -1643,9 +1742,9 @@
         </div>
 
         <div class="action-row">
-          <button class="quick-btn ozon" onclick="openFinanceModal('ozon')">+ Ozon</button>
-          <button class="quick-btn fot" onclick="openFinanceModal('fot')">+ ФОТ</button>
-          <button class="quick-btn exp" onclick="openFinanceModal('expense')">+ Расход</button>
+          <button class="quick-btn ozon" onclick="openFinanceModal('ozon')">Доход</button>
+          <button class="quick-btn fot" onclick="openFinanceModal('fot')">Зарплаты</button>
+          <button class="quick-btn exp" onclick="openFinanceModal('expense')">Расходы</button>
         </div>
 
         <div class="card">
@@ -1667,57 +1766,92 @@
 
     function openFinanceModal(type, editId) {
       const item = editId ? state.finances.find(x => x.id === editId) : null;
-      const defDate = item ? item.date : `${finYear}-${pad2(finMonth + 1)}-${pad2(Math.min(now.getDate(), new Date(finYear, finMonth + 1, 0).getDate()))}`;
+      const defDate = item
+        ? item.date
+        : `${finYear}-${pad2(finMonth + 1)}-${pad2(Math.min(now.getDate(), new Date(finYear, finMonth + 1, 0).getDate()))}`;
       const twentyFifth = `${finYear}-${pad2(finMonth + 1)}-25`;
 
       const titles = {
-        ozon: item ? 'Редактировать выплату Ozon' : 'Выплата Ozon',
-        fot: item ? 'Редактировать ФОТ' : 'Внести ФОТ',
-        expense: item ? 'Редактировать расход' : 'Новый расход'
+        ozon: item ? 'Редактировать доход' : 'Доход',
+        fot: item ? 'Редактировать зарплату' : 'Зарплаты',
+        expense: item ? 'Редактировать расход' : 'Расходы'
       };
 
       let extraFields = '';
+      let initialAmount = item ? item.amount : '';
+
       if (type === 'ozon') {
         extraFields = `
           <div style="margin-bottom:12px;">
             <button type="button" class="btn btn-secondary" style="padding:9px;font-size:13px;"
-              onclick="document.getElementById('fin-date').value='${twentyFifth}'; document.getElementById('fin-comment').value='Выплата Ozon за 25-е';">
+              onclick="document.getElementById('fin-date').value='${twentyFifth}'; document.getElementById('fin-comment').value='Доход за 25-е';">
               ⚡ Быстро: доход за 25-е (${displayDate(twentyFifth)})
             </button>
           </div>
         `;
       } else if (type === 'fot') {
         const emps = state.employees.filter(e => !e.isOwner);
-        const curPeriod = getReportPeriod(new Date(finYear, finMonth, 15), 'half');
-        const nextPeriod = getReportPeriod(new Date(finYear, finMonth, 26), 'half');
-        const fot1 = collectPeriodStats(curPeriod).totalFot;
-        const fot2 = collectPeriodStats(nextPeriod).totalFot;
+        const p1Day = state.settings.periodStart1 || 10;
+        const p2Day = state.settings.periodStart2 || 25;
+        const period1 = getReportPeriod(new Date(finYear, finMonth, p1Day), 'half');
+        const period2 = getReportPeriod(new Date(finYear, finMonth, p2Day), 'half');
+        const fot1 = collectPeriodStats(period1).totalFot;
+        const fot2 = collectPeriodStats(period2).totalFot;
+        const lbl1 = `${p1Day}–${p2Day - 1}`;
+        const lbl2 = p1Day === 1 ? `${p2Day}–кон.` : `${p2Day}–${p1Day - 1}`;
 
         extraFields = `
           <div class="btn-row" style="margin:0 0 12px;">
             <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;"
-              onclick="document.getElementById('fin-amount').value='${fot1}'; document.getElementById('fin-comment').value='ФОТ (${curPeriod.label})';">
-              Подтянуть 25-е (${money(fot1)})
+              onclick="document.getElementById('fin-amount').value='${fot1}'; document.getElementById('fin-comment').value='Зарплаты (${period1.label})';">
+              ${lbl1}: ${money(fot1)}
             </button>
             <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;"
-              onclick="document.getElementById('fin-amount').value='${fot2}'; document.getElementById('fin-comment').value='ФОТ (${nextPeriod.label})';">
-              Подтянуть 10-е (${money(fot2)})
+              onclick="document.getElementById('fin-amount').value='${fot2}'; document.getElementById('fin-comment').value='Зарплаты (${period2.label})';">
+              ${lbl2}: ${money(fot2)}
             </button>
           </div>
           <div class="field">
             <label>Сотрудник (необязательно)</label>
             <select id="fin-emp" class="input">
-              <option value="">Все сотрудники (общий ФОТ)</option>
+              <option value="">Все сотрудники (общая выплата)</option>
               ${emps.map(e => `<option value="${esc(e.name)}" ${item && item.employeeName === e.name ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
             </select>
           </div>
         `;
       } else {
         const cats = state.settings.categories;
+        const presets = state.settings.categoryPresets || {};
+        const quickItems = cats
+          .map((cat, idx) => ({ cat, idx, amount: Number(presets[cat] || 0) }))
+          .filter(x => allowsPreset(x.cat) && x.amount > 0);
+
+        if (!item && cats.length && allowsPreset(cats[0]) && presets[cats[0]] > 0) {
+          initialAmount = presets[cats[0]];
+        }
+
+        const quickHtml = !item && quickItems.length ? `
+          <div class="field">
+            <label>Быстро добавить (нажмите — сразу запишется)</label>
+            <div class="preset-grid">
+              ${quickItems.map(x => `
+                <button type="button" class="preset-tap-btn" onclick="quickAddPresetExpense(${x.idx})">
+                  ${esc(x.cat)} · ${money(x.amount)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : (!item ? `
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+            Подсказка: задайте суммы для «Интернет», «Аренда» и др. в <b>Еще → Категории расходов</b>, чтобы добавлять их в один тап.
+          </div>
+        ` : '');
+
         extraFields = `
+          ${quickHtml}
           <div class="field">
             <label>Категория расхода</label>
-            <select id="fin-cat" class="input">
+            <select id="fin-cat" class="input" onchange="onExpenseCategoryChange(this.value)">
               ${cats.map(c => `<option value="${esc(c)}" ${item && item.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
             </select>
           </div>
@@ -1729,7 +1863,7 @@
         ${extraFields}
         <div class="field">
           <label>Сумма (₽)</label>
-          <input type="number" step="any" inputmode="decimal" id="fin-amount" class="input" value="${item ? item.amount : ''}" placeholder="0" autofocus />
+          <input type="number" step="any" inputmode="decimal" id="fin-amount" class="input" value="${initialAmount}" placeholder="0" ${type !== 'expense' ? 'autofocus' : ''} />
         </div>
         <div class="field">
           <label>Дата</label>
@@ -1746,6 +1880,41 @@
       `);
     }
 
+    function onExpenseCategoryChange(cat) {
+      const amountEl = document.getElementById('fin-amount');
+      if (!amountEl) return;
+      const preset = allowsPreset(cat) ? Number((state.settings.categoryPresets || {})[cat] || 0) : 0;
+      if (preset > 0) {
+        amountEl.value = preset;
+      } else if (!allowsPreset(cat)) {
+        amountEl.value = '';
+      }
+    }
+
+    function quickAddPresetExpense(catIndex) {
+      const cat = state.settings.categories[catIndex];
+      if (!cat || !allowsPreset(cat)) return;
+      const amount = Number((state.settings.categoryPresets || {})[cat] || 0);
+      if (amount <= 0) return;
+      const dateEl = document.getElementById('fin-date');
+      const date = (dateEl && dateEl.value) ? dateEl.value : `${finYear}-${pad2(finMonth + 1)}-${pad2(Math.min(now.getDate(), new Date(finYear, finMonth + 1, 0).getDate()))}`;
+
+      state.finances.push({
+        id: uid(),
+        date,
+        type: 'expense',
+        amount,
+        category: cat,
+        employeeId: '',
+        employeeName: '',
+        comment: ''
+      });
+      saveState();
+      closeModal();
+      render();
+      toast(`Добавлено: ${cat} · ${money(amount)}`);
+    }
+
     function saveFinance(type, editId) {
       const amount = parseNum(document.getElementById('fin-amount').value);
       const date = document.getElementById('fin-date').value;
@@ -1757,7 +1926,7 @@
 
       const category = type === 'expense'
         ? (document.getElementById('fin-cat')?.value || 'Прочее')
-        : (type === 'fot' ? 'ФОТ' : 'Ozon');
+        : (type === 'fot' ? 'Зарплаты' : 'Доход');
       const employeeName = type === 'fot'
         ? (document.getElementById('fin-emp')?.value || 'Все сотрудники')
         : '';
@@ -1801,18 +1970,26 @@
 
       let content = '';
       if (staffSubtab === 'list') {
-        const rows = active.map(e => `
-          <div class="list-row" onclick="openEmployeeModal('${e.id}')">
-            <div class="row-left">
-              <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
-              <div>
-                <div class="row-title">${esc(e.name)} ${e.isOwner ? '<span class="badge badge-blue">Я</span>' : ''}</div>
-                <div class="row-sub">${esc(e.startTime)} – ${esc(e.endTime)} · ${calcHours(e.startTime, e.endTime)} ч · ${e.isOwner ? 'без ФОТ' : money(e.rate)}</div>
+        const rows = active.map(e => {
+          const tel = cleanPhoneHref(e.phone);
+          return `
+            <div class="list-row" onclick="openEmployeeModal('${e.id}')">
+              <div class="row-left">
+                <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
+                <div style="min-width:0;">
+                  <div class="row-title">${esc(e.name)} ${e.isOwner ? '<span class="badge badge-blue">Вне ФОТ</span>' : ''}</div>
+                  <div class="row-sub">
+                    ${esc(e.startTime)} – ${esc(e.endTime)} · ${calcHours(e.startTime, e.endTime)} ч · ${e.isOwner ? 'без расчёта' : money(e.rate)}${e.phone ? ' · ' + esc(e.phone) : ''}
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                ${tel ? `<a href="tel:${tel}" class="call-btn" onclick="event.stopPropagation()" title="Позвонить">${PHONE_SVG}</a>` : ''}
+                <span style="color:var(--muted);font-size:18px;">›</span>
               </div>
             </div>
-            <span style="color:var(--muted);font-size:18px;">›</span>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         content = `
           <div class="section-title">Команда ПВЗ</div>
@@ -1832,18 +2009,24 @@
                 <div class="row-title" style="color:var(--muted);">Архивные сотрудники (${archived.length})</div>
                 <span style="color:var(--muted);">${showArchived ? '▾' : '›'}</span>
               </div>
-              ${showArchived ? archived.map(e => `
-                <div class="list-row" onclick="openEmployeeModal('${e.id}')">
-                  <div class="row-left">
-                    <span class="avatar" style="background:${esc(e.color)};opacity:0.5;">${esc(e.initials)}</span>
-                    <div>
-                      <div class="row-title" style="color:var(--muted);">${esc(e.name)}</div>
-                      <div class="row-sub">В архиве · ${money(e.rate)}</div>
+              ${showArchived ? archived.map(e => {
+                const tel = cleanPhoneHref(e.phone);
+                return `
+                  <div class="list-row" onclick="openEmployeeModal('${e.id}')">
+                    <div class="row-left">
+                      <span class="avatar" style="background:${esc(e.color)};opacity:0.5;">${esc(e.initials)}</span>
+                      <div style="min-width:0;">
+                        <div class="row-title" style="color:var(--muted);">${esc(e.name)}</div>
+                        <div class="row-sub">В архиве · ${money(e.rate)}${e.phone ? ' · ' + esc(e.phone) : ''}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      ${tel ? `<a href="tel:${tel}" class="call-btn" onclick="event.stopPropagation()" title="Позвонить">${PHONE_SVG}</a>` : ''}
+                      <span style="color:var(--muted);">›</span>
                     </div>
                   </div>
-                  <span style="color:var(--muted);">›</span>
-                </div>
-              `).join('') : ''}
+                `;
+              }).join('') : ''}
             </div>
           ` : ''}
         `;
@@ -1854,18 +2037,18 @@
               <span class="avatar" style="background:${esc(e.color)}">${esc(e.initials)}</span>
               <div>
                 <div class="row-title">${esc(e.name)}</div>
-                <div class="row-sub">${e.isOwner ? 'Владелец' : 'За одну смену'}</div>
+                <div class="row-sub">${e.isOwner ? 'Исключён из ФОТ' : 'За одну смену'}</div>
               </div>
             </div>
             ${e.isOwner
-              ? `<span style="font-size:13px;color:var(--muted);">Без ФОТ</span>`
+              ? `<span style="font-size:13px;color:var(--muted);">Вне ФОТ</span>`
               : `<input type="number" inputmode="decimal" class="input" style="width:110px;padding:7px 10px;text-align:right;" value="${e.rate}" onchange="quickUpdateRate('${e.id}', this.value)" />`
             }
           </div>
         `).join('');
 
         content = `
-          <div class="section-title">Быстрое изменение ставок (₽ / смена)</div>
+          <div class="section-title">Изменение ставки для сотрудников (₽ / смена)</div>
           <div class="card">
             ${rateRows || `<div class="empty-box">Нет активных сотрудников.</div>`}
           </div>
@@ -1880,7 +2063,7 @@
 
         <div class="segmented">
           <button class="seg-btn ${staffSubtab === 'list' ? 'active' : ''}" onclick="staffSubtab='list'; render();">Смены</button>
-          <button class="seg-btn ${staffSubtab === 'rates' ? 'active' : ''}" onclick="staffSubtab='rates'; render();">Ставки</button>
+          <button class="seg-btn ${staffSubtab === 'rates' ? 'active' : ''}" onclick="staffSubtab='rates'; render();">Ставка сотрудников</button>
         </div>
 
         ${content}
@@ -1902,6 +2085,7 @@
       const emp = editId ? state.employees.find(e => e.id === editId) : null;
       _modalColor = emp ? emp.color : PALETTE[state.employees.length % PALETTE.length];
       _modalIsOwner = emp ? !!emp.isOwner : false;
+      const tel = cleanPhoneHref(emp ? emp.phone : '');
 
       const dots = PALETTE.map(c => `
         <div class="color-dot ${c === _modalColor ? 'selected' : ''}" style="background:${c}"
@@ -1913,7 +2097,14 @@
         <h2 class="sheet-title">${emp ? 'Редактировать сотрудника' : 'Новый сотрудник'}</h2>
         <div class="field">
           <label>Имя</label>
-          <input type="text" id="emp-name" class="input" value="${esc(emp ? emp.name : '')}" placeholder="Например, Анастасия или Я" />
+          <input type="text" id="emp-name" class="input" value="${esc(emp ? emp.name : '')}" placeholder="Например: Анастасия" />
+        </div>
+        <div class="field">
+          <label>Номер телефона (нажмите для звонка)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="tel" id="emp-phone" class="input" value="${esc(emp ? (emp.phone || '') : '')}" placeholder="+7 (999) 000-00-00" />
+            ${tel ? `<a href="tel:${tel}" class="call-btn" style="width:44px;height:44px;" title="Позвонить">${PHONE_SVG}</a>` : ''}
+          </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="field">
@@ -1941,8 +2132,8 @@
         </div>
         <div class="toggle-row" onclick="_modalIsOwner=!_modalIsOwner; document.getElementById('owner-check').textContent=_modalIsOwner?'Да':'Нет';">
           <div>
-            <div style="font-size:15px;font-weight:500;">Это я (владелец)</div>
-            <div style="font-size:12px;color:var(--muted);">Не включать в расчёт ФОТ</div>
+            <div style="font-size:15px;font-weight:500;">Исключить из расчёта ФОТ</div>
+            <div style="font-size:12px;color:var(--muted);">Смены в графике без начисления зарплаты</div>
           </div>
           <span id="owner-check" class="badge badge-blue">${_modalIsOwner ? 'Да' : 'Нет'}</span>
         </div>
@@ -1964,6 +2155,7 @@
         toast('Введите имя сотрудника');
         return;
       }
+      const phone = document.getElementById('emp-phone').value.trim();
       const shortName = document.getElementById('emp-short').value.trim() || name.slice(0, 6);
       const initials = (document.getElementById('emp-init').value.trim() || name.slice(0, 2)).toUpperCase();
       const startTime = document.getElementById('emp-start').value || '09:00';
@@ -1975,7 +2167,7 @@
         if (idx >= 0) {
           state.employees[idx] = {
             ...state.employees[idx],
-            name, shortName, initials, startTime, endTime, rate,
+            name, phone, shortName, initials, startTime, endTime, rate,
             color: _modalColor,
             isOwner: _modalIsOwner
           };
@@ -1983,7 +2175,7 @@
       } else {
         state.employees.push({
           id: uid(),
-          name, shortName, initials, startTime, endTime, rate,
+          name, phone, shortName, initials, startTime, endTime, rate,
           color: _modalColor,
           isOwner: _modalIsOwner,
           archived: false
@@ -2033,7 +2225,7 @@
             <div>
               <div class="row-title">${MONTHS_FULL[m]}</div>
               <div class="row-sub">
-                ${paidRec ? `Оплачено ${displayDate(paidRec.paidDate)} · ${paidRec.rate}%` : `Доход Ozon: ${money(s.ozon)} · ${s.taxRate}%`}
+                ${paidRec ? `Оплачено ${displayDate(paidRec.paidDate)} · ${paidRec.rate}%` : `Доход: ${money(s.ozon)} · ${s.taxRate}%`}
               </div>
             </div>
             <div class="row-right">
@@ -2067,17 +2259,20 @@
             <div class="row-title">Ставка налога (%)</div>
             <div class="row-val c-blue">${state.settings.taxRate}%</div>
           </div>
-          <div class="list-row" onclick="togglePeriodSplit()">
+          <div class="list-row" onclick="openPeriodSettingsModal()">
             <div>
               <div class="row-title">Границы периодов выплат</div>
-              <div class="row-sub">Чтобы дни не считались дважды</div>
+              <div class="row-sub">Стандарт 10–24 / 25–9 или свои даты</div>
             </div>
             <div class="row-val c-blue" style="font-size:14px;">
-              ${state.settings.periodSplit === '10-24' ? '10–24 / 25–9' : '11–25 / 26–10'}
+              ${getPeriodBoundsLabel()}
             </div>
           </div>
           <div class="list-row" onclick="openCategoriesModal()">
-            <div class="row-title">Категории расходов</div>
+            <div>
+              <div class="row-title">Категории расходов</div>
+              <div class="row-sub">Настройка категорий и быстрых сумм</div>
+            </div>
             <span style="color:var(--muted);">${state.settings.categories.length} ›</span>
           </div>
         </div>
@@ -2111,10 +2306,89 @@
         </div>
 
         <div class="footer-brand">
-          PVZHelper · v1.0<br/>
+          PVZHelper · v1.1<br/>
           <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
         </div>
       `;
+    }
+
+    function openPeriodSettingsModal() {
+      const p1 = state.settings.periodStart1 || 10;
+      const p2 = state.settings.periodStart2 || 25;
+
+      openModal(`
+        <h2 class="sheet-title">Границы периодов выплат</h2>
+        <div class="field">
+          <label>Быстрый выбор</label>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn btn-secondary" style="justify-content:space-between;padding:11px 14px;" onclick="setPeriodInputs(10, 25)">
+              <span>10–24 и 25–9</span>
+              <span style="font-size:12px;color:var(--muted);">стандарт</span>
+            </button>
+            <button type="button" class="btn btn-secondary" style="justify-content:space-between;padding:11px 14px;" onclick="setPeriodInputs(1, 16)">
+              <span>1–15 и 16–конец месяца</span>
+              <span style="font-size:12px;color:var(--muted);">половины месяца</span>
+            </button>
+            <button type="button" class="btn btn-secondary" style="justify-content:space-between;padding:11px 14px;" onclick="setPeriodInputs(11, 26)">
+              <span>11–25 и 26–10</span>
+              <span style="font-size:12px;color:var(--muted);">альтернатива</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:14px;">Или задайте свои границы</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>Начало 1-го периода (1–27)</label>
+            <input type="number" id="set-p1" class="input" min="1" max="27" value="${p1}" oninput="updatePeriodPreview()" />
+          </div>
+          <div class="field">
+            <label>Начало 2-го периода (2–28)</label>
+            <input type="number" id="set-p2" class="input" min="2" max="28" value="${p2}" oninput="updatePeriodPreview()" />
+          </div>
+        </div>
+        <div id="period-preview" style="font-size:13px;color:var(--green);margin-bottom:14px;text-align:center;">
+          Периоды: ${getPeriodBoundsLabel(p1, p2)}
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+          <button class="btn btn-primary" onclick="savePeriodSettings()">Сохранить</button>
+        </div>
+      `);
+    }
+
+    function setPeriodInputs(p1, p2) {
+      document.getElementById('set-p1').value = p1;
+      document.getElementById('set-p2').value = p2;
+      updatePeriodPreview();
+    }
+
+    function updatePeriodPreview() {
+      const p1 = Math.round(parseNum(document.getElementById('set-p1').value));
+      const p2 = Math.round(parseNum(document.getElementById('set-p2').value));
+      const el = document.getElementById('period-preview');
+      if (p1 < 1 || p2 > 28 || p1 >= p2) {
+        el.style.color = 'var(--red)';
+        el.textContent = '1-е число должно быть от 1 до 27 и меньше 2-го (до 28)';
+      } else {
+        el.style.color = 'var(--green)';
+        el.textContent = `Периоды: ${getPeriodBoundsLabel(p1, p2)}`;
+      }
+    }
+
+    function savePeriodSettings() {
+      const p1 = Math.round(parseNum(document.getElementById('set-p1').value));
+      const p2 = Math.round(parseNum(document.getElementById('set-p2').value));
+      if (p1 < 1 || p2 > 28 || p1 >= p2) {
+        toast('Проверьте числа границ');
+        return;
+      }
+      state.settings.periodStart1 = p1;
+      state.settings.periodStart2 = p2;
+      saveState();
+      closeModal();
+      render();
+      toast(`Границы: ${getPeriodBoundsLabel(p1, p2)}`);
     }
 
     function openTaxPayModal(prefix, ozonIncome) {
@@ -2125,7 +2399,7 @@
       openModal(`
         <h2 class="sheet-title">Налог за ${prefix}</h2>
         <div style="font-size:14px;color:var(--muted);margin-bottom:14px;">
-          Доход Ozon: <b>${money(ozonIncome)}</b> · Ставка: <b>${rate}%</b><br/>
+          Доход: <b>${money(ozonIncome)}</b> · Ставка: <b>${rate}%</b><br/>
           Сумма налога: <b style="color:#fff;">${money(calcTax)}</b>
         </div>
         ${paid ? `
@@ -2168,7 +2442,7 @@
       openModal(`
         <h2 class="sheet-title">Ставка налога (%)</h2>
         <div class="field">
-          <label>Процент от дохода Ozon</label>
+          <label>Процент от дохода</label>
           <input type="number" step="any" id="set-tax-rate" class="input" value="${state.settings.taxRate}" />
         </div>
         <button class="btn btn-primary" onclick="saveTaxRate()">Сохранить</button>
@@ -2184,50 +2458,78 @@
       toast(`Ставка налога: ${v}%`);
     }
 
-    function togglePeriodSplit() {
-      state.settings.periodSplit = state.settings.periodSplit === '10-24' ? '11-25' : '10-24';
-      saveState();
-      render();
-      toast(`Периоды: ${state.settings.periodSplit === '10-24' ? '10–24 и 25–9' : '11–25 и 26–10'}`);
-    }
-
     function openCategoriesModal() {
-      const list = state.settings.categories.map(c => {
+      const presets = state.settings.categoryPresets || {};
+      const list = state.settings.categories.map((c, idx) => {
         const isDef = DEFAULT_CATEGORIES.includes(c);
+        const canPreset = allowsPreset(c);
+        const presetVal = presets[c] > 0 ? presets[c] : '';
         return `
           <div class="list-row" style="padding:10px 4px;cursor:default;">
-            <div class="row-title">${esc(c)}</div>
-            ${isDef
-              ? `<span style="font-size:12px;color:var(--muted);">базовая</span>`
-              : `<button class="btn btn-danger" style="width:auto;padding:6px 10px;font-size:12px;" onclick="removeCategory('${esc(c)}')">Удалить</button>`
-            }
+            <div style="min-width:0;flex:1;">
+              <div class="row-title">${esc(c)}</div>
+              <div class="row-sub">${canPreset ? 'Фикс. сумма для быстрого нажатия' : 'Сумма вводится вручную'}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${canPreset ? `
+                <input type="number" inputmode="decimal" class="input"
+                  style="width:94px;padding:7px 9px;text-align:right;font-size:14px;"
+                  placeholder="Сумма ₽" value="${presetVal}"
+                  onchange="setCategoryPreset(${idx}, this.value)" />
+              ` : `<span style="font-size:12px;color:var(--muted);">вручную</span>`}
+              ${!isDef ? `<button class="btn btn-danger" style="width:auto;padding:7px 10px;font-size:13px;" onclick="removeCategory(${idx})">✕</button>` : ''}
+            </div>
           </div>
         `;
       }).join('');
 
       openModal(`
         <h2 class="sheet-title">Категории расходов</h2>
-        <div style="display:flex;gap:8px;margin-bottom:12px;">
-          <input type="text" id="new-cat-input" class="input" placeholder="Новая категория" />
-          <button class="btn btn-primary" style="width:auto;padding:0 16px;" onclick="addCategory()">+</button>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Укажите сумму для постоянных расходов (кроме «Коммуналка» и «Прочее»), чтобы добавлять их одним нажатием.
         </div>
-        <div>${list}</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="new-cat-input" class="input" placeholder="Новая категория" style="flex:1;" />
+          <input type="number" inputmode="decimal" id="new-cat-amount" class="input" placeholder="Сумма" style="width:96px;" />
+          <button class="btn btn-primary" style="width:auto;padding:0 15px;" onclick="addCategory()">+</button>
+        </div>
+        <div style="margin-bottom:14px;">${list}</div>
+        <button class="btn btn-primary" onclick="closeModal()">Готово</button>
       `);
+    }
+
+    function setCategoryPreset(idx, val) {
+      const cat = state.settings.categories[idx];
+      if (!cat || !allowsPreset(cat)) return;
+      const num = Math.max(0, parseNum(val));
+      if (!state.settings.categoryPresets) state.settings.categoryPresets = {};
+      if (num > 0) state.settings.categoryPresets[cat] = num;
+      else delete state.settings.categoryPresets[cat];
+      saveState();
+      toast(num > 0 ? `${cat}: ${money(num)}` : `${cat}: сумма сброшена`);
     }
 
     function addCategory() {
       const name = document.getElementById('new-cat-input').value.trim();
+      const amount = Math.max(0, parseNum(document.getElementById('new-cat-amount').value));
       if (!name) return;
       if (!state.settings.categories.includes(name)) {
         state.settings.categories.push(name);
-        saveState();
       }
+      if (allowsPreset(name) && amount > 0) {
+        if (!state.settings.categoryPresets) state.settings.categoryPresets = {};
+        state.settings.categoryPresets[name] = amount;
+      }
+      saveState();
       openCategoriesModal();
       render();
     }
 
-    function removeCategory(name) {
-      state.settings.categories = state.settings.categories.filter(c => c !== name);
+    function removeCategory(idx) {
+      const name = state.settings.categories[idx];
+      if (!name || DEFAULT_CATEGORIES.includes(name)) return;
+      state.settings.categories.splice(idx, 1);
+      if (state.settings.categoryPresets) delete state.settings.categoryPresets[name];
       saveState();
       openCategoriesModal();
       render();
@@ -2312,12 +2614,12 @@
         (state.shifts[iso] || []).forEach(id => {
           const e = empMap[id];
           if (!e) return;
-          lines.push(['Смена', iso, e.isOwner ? 0 : e.rate, '', e.name, `${e.startTime}-${e.endTime}`, ''].map(csvCell).join(';'));
+          lines.push(['Смена', iso, e.isOwner ? 0 : e.rate, '', e.name, `${e.startTime}-${e.endTime}`, e.phone || ''].map(csvCell).join(';'));
         });
       });
 
       state.finances.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(f => {
-        const typeLabel = f.type === 'ozon' ? 'Доход Ozon' : (f.type === 'fot' ? 'ФОТ' : 'Расход');
+        const typeLabel = f.type === 'ozon' ? 'Доход' : (f.type === 'fot' ? 'Зарплаты' : 'Расход');
         lines.push([typeLabel, f.date, f.amount, f.category || '', f.employeeName || '', '', f.comment || ''].map(csvCell).join(';'));
       });
 
