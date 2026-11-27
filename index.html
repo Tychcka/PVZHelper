@@ -1004,13 +1004,13 @@
       const rounded = Math.abs(abs - Math.round(abs)) < 0.005 ? Math.round(abs) : Number(abs.toFixed(2));
       return `${sign}${rounded.toLocaleString('ru-RU')} ₽`;
     }
-    function esc(str) {
+     function esc(str) {
       return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
+        .replace(/'/g, '&' + '#39;');
     }
     function cleanPhoneHref(phone) {
       return String(phone || '').replace(/[^\d+]/g, '');
