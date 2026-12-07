@@ -23,15 +23,16 @@
 
 ### Возможности
 
-* **Несколько пунктов выдачи (Multi-PVZ)** — добавление неограниченного числа точек с собственными названиями и адресами. У каждого пункта изолированный календарь, команда, расчёты, налоги и график платежей.
+* **Несколько пунктов выдачи (Multi-PVZ)** — добавление неограниченного числа точек с собственными названиями и обязательными адресами. У каждого пункта изолированный календарь, команда, расчёты, налоги и график платежей.
 * **Общая чистая прибыль («Все ПВЗ»)** — сводка суммарной чистой прибыли, доходов, зарплат, расходов и налогов по всем пунктам за месяц или год с разбивкой по каждой точке и её адресу.
+* **Доходы Ozon и Яндекс в одном помещении** — выбор источника (**Ozon** или **Яндекс**) при внесении или редактировании дохода, разбивка поступлений по сервисам и автоматический расчёт единого налога **6%** с общей суммы дохода.
 * **Смены сотрудников** — календарь до 2100 года с поддержкой нескольких сотрудников в день и режимом быстрой расстановки (карандаш).
 * **Отчёты и расчёт выплат** — автоматический подсчёт смен по периодам (по умолчанию `10–24` и `25–9` или любые свои границы), отдельные поля для премий, авансов и удержаний, отметка «Выплачено» с автозаписью в финансы и копирование расчётки.
 * **Умная стажировка** — отдельная ставка на период обучения с переводом на основную ставку с выбранной даты (прошлые смены не пересчитываются).
 * **Финансы и годовая аналитика** — учёт доходов, зарплат и расходов, быстрое добавление фиксированных трат в один тап, сравнение прибыли с прошлым месяцем и диаграмма по 12 месяцам.
 * **Налоги и умные напоминания** — учёт налога УСН с историей оплат, плашки напоминаний о ближайших платежах (аренда, интернет, видеонаблюдение, зарплаты) и резервном копировании.
 * **Команда** — карточки сотрудников с графиком, ставками, архивом, исключением из ФОТ и кнопкой быстрого звонка.
-* **Экспорт и резервное копирование** — выгрузка всех точек с адресами в CSV (UTF-8 для Excel / Numbers) и полная резервная копия базы в JSON.
+* **Экспорт и резервное копирование** — выгрузка всех точек с адресами и источниками дохода в CSV (UTF-8 для Excel / Numbers) и полная резервная копия базы в JSON.
 
 ### Установка на iPhone
 
@@ -56,15 +57,16 @@
 
 ### Features
 
-* **Multi-Location Support (Multi-PVZ)** — Manage unlimited pickup points with custom names and addresses. Each point keeps its own isolated schedule, staff roster, payroll, tax history, and payment calendar.
+* **Multi-Location Support (Multi-PVZ)** — Manage unlimited pickup points with custom names and required addresses. Each point keeps its own isolated schedule, staff roster, payroll, tax history, and payment calendar.
 * **Combined Net Profit ("All Points")** — Aggregated monthly and yearly net profit, revenue, payroll, expenses, and taxes across all locations with per-point breakdown and addresses.
+* **Ozon & Yandex Income Sources** — Select **Ozon** or **Яндекс** when logging or editing income within a point, view per-source breakdowns, and calculate a unified **6%** tax on total combined revenue.
 * **Shift Calendar** — Supershift-style dark calendar through 2100 with multi-staff days and quick-paint scheduling.
 * **Payroll & Payout Tracking** — Automatic shift calculation for custom pay periods (default `10–24` / `25–9`), separate bonus, advance, and deduction fields, per-employee "Paid" tracking with auto-logging to finances, and copyable payslips.
 * **Smart Internship Mode** — Dedicated trainee rate with date-based graduation to the standard shift rate while preserving past shift math.
 * **Finances & Yearly Overview** — Net profit tracking (`Income − Salaries − Expenses − Tax`), one-tap recurring expenses, month-over-month comparison, and a 12-month profit chart.
 * **Taxes & Smart Reminders** — Monthly tax tracking with payment logs, plus in-app alerts for upcoming bills (rent, internet, CCTV, paydays) and periodic JSON backups.
 * **Staff Management** — Employee cards with shift hours, rates, tap-to-call phone numbers, payroll exclusion toggle, and archive support.
-* **Export & Backup** — Full multi-point CSV export (UTF-8 with BOM for Excel / Apple Numbers) and JSON backup/restore (backward compatible with v1.0–v1.2).
+* **Export & Backup** — Full multi-point CSV export (UTF-8 with BOM for Excel / Apple Numbers) and JSON backup/restore (backward compatible with v1.0–v1.3).
 
 ### Add to iPhone Home Screen
 
