@@ -591,6 +591,7 @@
     }
     .stat-box-lbl { font-size: 12px; color: var(--muted); }
     .stat-box-val { font-size: 15px; font-weight: 600; margin-top: 2px; }
+    .stat-box-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .bills-strip {
       display: flex;
@@ -815,6 +816,28 @@
     }
     .input:focus { border-color: var(--accent); }
 
+    .source-pick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .source-opt {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: #d1d1d6;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .source-opt.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
     .btn {
       width: 100%;
       padding: 13px;
@@ -1000,6 +1023,10 @@
       const BASE_CATS = ['Интернет', 'Видеонаблюдение', 'Аренда', 'Коммуналка', 'Прочее'];
       const MANUAL_ONLY_CATS = ['Коммуналка', 'Прочее'];
       const PALETTE = ['#34c759', '#38bdf8', '#6366f1', '#a3e635', '#f472b6', '#fb923c', '#facc15', '#a855f7'];
+      const INCOME_SOURCES = [
+        { key: 'ozon', label: 'Ozon' },
+        { key: 'yandex', label: 'Яндекс' }
+      ];
       const PHONE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
       const now = new Date();
@@ -1038,6 +1065,7 @@
       };
       const cleanTel = (s) => String(s || '').replace(/[^\d+]/g, '');
       const allowsPreset = (cat) => !MANUAL_ONLY_CATS.includes(cat);
+      const sourceLabel = (src) => (src === 'yandex' ? 'Яндекс' : 'Ozon');
 
       let toastTimer = null;
       const toast = (msg) => {
@@ -1077,6 +1105,13 @@
           p2 = ps.periodSplit === '11-25' ? 26 : 25;
         }
 
+        const finances = Array.isArray(raw.finances)
+          ? raw.finances.map((f) => ({
+              ...f,
+              source: f.type === 'ozon' ? (f.source === 'yandex' ? 'yandex' : 'ozon') : (f.source || '')
+            }))
+          : [];
+
         return {
           employees: Array.isArray(raw.employees)
             ? raw.employees.map((e) => ({
@@ -1091,7 +1126,7 @@
           bonuses: raw.bonuses && typeof raw.bonuses === 'object' ? raw.bonuses : {},
           adjustments: raw.adjustments && typeof raw.adjustments === 'object' ? raw.adjustments : {},
           payouts: raw.payouts && typeof raw.payouts === 'object' ? raw.payouts : {},
-          finances: Array.isArray(raw.finances) ? raw.finances : [],
+          finances,
           taxPaid: raw.taxPaid && typeof raw.taxPaid === 'object' ? raw.taxPaid : {},
           settings: {
             ...base.settings,
@@ -1109,7 +1144,7 @@
       const emptyRootState = () => {
         const firstId = 'pvz_1';
         return {
-          version: 3,
+          version: 4,
           activePointId: firstId,
           points: [{ id: firstId, name: 'Пункт выдачи 1', address: '', data: emptyPointData() }],
           meta: {
@@ -1128,11 +1163,10 @@
             if (!raw) return emptyRootState();
             const parsed = JSON.parse(raw);
 
-            // Миграция с v1.0–v1.2 (одна точка в корне объекта)
             if (!Array.isArray(parsed.points)) {
               const id = 'pvz_1';
               return {
-                version: 3,
+                version: 4,
                 activePointId: id,
                 points: [{ id, name: 'Пункт выдачи 1', address: '', data: normalizePointData(parsed) }],
                 meta: {
@@ -1158,7 +1192,7 @@
               : points[0].id;
 
             return {
-              version: 3,
+              version: 4,
               activePointId: activeId,
               points,
               meta: {
@@ -1201,6 +1235,7 @@
         modalColor: PALETTE[0],
         modalOwner: false,
         modalIntern: false,
+        modalSource: 'ozon',
         confirmCb: null
       };
 
@@ -1345,15 +1380,21 @@
             .sort((a, b) => b.date.localeCompare(a.date));
 
           let ozon = 0;
+          let ozonOnly = 0;
+          let yandexOnly = 0;
           let fot = 0;
           let expenses = 0;
           const expByCat = {};
 
           items.forEach((f) => {
             const amt = Number(f.amount) || 0;
-            if (f.type === 'ozon') ozon += amt;
-            else if (f.type === 'fot') fot += amt;
-            else {
+            if (f.type === 'ozon') {
+              ozon += amt;
+              if (f.source === 'yandex') yandexOnly += amt;
+              else ozonOnly += amt;
+            } else if (f.type === 'fot') {
+              fot += amt;
+            } else {
               expenses += amt;
               const cat = f.category || 'Прочее';
               expByCat[cat] = (expByCat[cat] || 0) + amt;
@@ -1365,11 +1406,16 @@
           const tax = paidRec ? paidRec.amount : (ozon * taxRate) / 100;
           const profit = ozon - fot - expenses - tax;
 
-          return { prefix, items, ozon, fot, expenses, expByCat, taxRate, tax, taxPaid: Boolean(paidRec), profit };
+          return {
+            prefix, items, ozon, ozonOnly, yandexOnly,
+            fot, expenses, expByCat, taxRate, tax, taxPaid: Boolean(paidRec), profit
+          };
         },
         yearFinance(year, d = curData()) {
           const months = [];
           let ozon = 0;
+          let ozonOnly = 0;
+          let yandexOnly = 0;
           let fot = 0;
           let expenses = 0;
           let tax = 0;
@@ -1381,6 +1427,8 @@
             const s = this.monthFinance(year, m, d);
             months.push(s);
             ozon += s.ozon;
+            ozonOnly += s.ozonOnly;
+            yandexOnly += s.yandexOnly;
             fot += s.fot;
             expenses += s.expenses;
             tax += s.tax;
@@ -1400,6 +1448,8 @@
           return {
             months,
             ozon,
+            ozonOnly,
+            yandexOnly,
             fot,
             expenses,
             tax,
@@ -1787,6 +1837,13 @@
 
           return `<div class="bills-strip">${pills}<button class="bill-pill" style="color:var(--muted);" data-act="open-pay-sched">⚙ Даты</button></div>`;
         },
+        incomeSplitNote(ozonOnly, yandexOnly) {
+          if (!ozonOnly && !yandexOnly) return '';
+          const parts = [];
+          if (ozonOnly > 0) parts.push(`Ozon ${money(ozonOnly)}`);
+          if (yandexOnly > 0) parts.push(`Яндекс ${money(yandexOnly)}`);
+          return `<div class="stat-box-note">${parts.join(' · ')}</div>`;
+        },
         finance() {
           const seg = `
             <div class="segmented">
@@ -1822,13 +1879,16 @@
             : sum.items.map((f) => {
                 const isInc = f.type === 'ozon';
                 const isSal = f.type === 'fot';
-                const title = isInc ? 'Доход' : (isSal ? (f.employeeName ? `Зарплата · ${f.employeeName}` : 'Зарплаты') : (f.category || 'Расход'));
+                const srcTag = isInc ? ` · ${sourceLabel(f.source)}` : '';
+                const title = isInc
+                  ? `Доход · ${sourceLabel(f.source)}`
+                  : (isSal ? (f.employeeName ? `Зарплата · ${f.employeeName}` : 'Зарплаты') : (f.category || 'Расход'));
                 return `
                   <div class="list-row" data-act="open-fin-modal" data-type="${f.type}" data-id="${f.id}">
                     <div class="row-left">
                       <div style="min-width:0;">
                         <div class="row-title">${esc(title)}</div>
-                        <div class="row-sub">${displayDate(f.date)}${f.comment ? ` · ${esc(f.comment)}` : ''}</div>
+                        <div class="row-sub">${displayDate(f.date)}${srcTag}${f.comment ? ` · ${esc(f.comment)}` : ''}</div>
                       </div>
                     </div>
                     <div class="row-right">
@@ -1861,7 +1921,11 @@
               <div class="profit-value ${sum.profit >= 0 ? 'c-green' : 'c-red'}">${money(sum.profit)}</div>
               ${cmpHtml}
               <div class="stat-grid">
-                <div><div class="stat-box-lbl">Доход</div><div class="stat-box-val c-green">${money(sum.ozon)}</div></div>
+                <div>
+                  <div class="stat-box-lbl">Доход</div>
+                  <div class="stat-box-val c-green">${money(sum.ozon)}</div>
+                  ${this.incomeSplitNote(sum.ozonOnly, sum.yandexOnly)}
+                </div>
                 <div><div class="stat-box-lbl">Зарплаты</div><div class="stat-box-val c-blue">${money(sum.fot)}</div></div>
                 <div><div class="stat-box-lbl">Расходы</div><div class="stat-box-val c-red">${money(sum.expenses)}</div></div>
                 <div><div class="stat-box-lbl">Налог (${sum.taxRate}%${sum.taxPaid ? ' · опл.' : ''})</div><div class="stat-box-val c-amber">${money(sum.tax)}</div></div>
@@ -1935,7 +1999,11 @@
               <div class="profit-label">Чистая прибыль за ${ui.finYear} год (${esc(pt.name)})</div>
               <div class="profit-value ${y.profit >= 0 ? 'c-green' : 'c-red'}">${money(y.profit)}</div>
               <div class="stat-grid">
-                <div><div class="stat-box-lbl">Доход за год</div><div class="stat-box-val c-green">${money(y.ozon)}</div></div>
+                <div>
+                  <div class="stat-box-lbl">Доход за год</div>
+                  <div class="stat-box-val c-green">${money(y.ozon)}</div>
+                  ${this.incomeSplitNote(y.ozonOnly, y.yandexOnly)}
+                </div>
                 <div><div class="stat-box-lbl">Зарплаты за год</div><div class="stat-box-val c-blue">${money(y.fot)}</div></div>
                 <div><div class="stat-box-lbl">Расходы за год</div><div class="stat-box-val c-red">${money(y.expenses)}</div></div>
                 <div><div class="stat-box-lbl">Налоги за год</div><div class="stat-box-val c-amber">${money(y.tax)}</div></div>
@@ -1958,6 +2026,8 @@
         financeAll(seg) {
           const isYear = ui.allScope === 'year';
           let sumOzon = 0;
+          let sumOzonOnly = 0;
+          let sumYandexOnly = 0;
           let sumFot = 0;
           let sumExp = 0;
           let sumTax = 0;
@@ -1968,6 +2038,8 @@
               ? calc.yearFinance(ui.finYear, pt.data)
               : calc.monthFinance(ui.finYear, ui.finMonth, pt.data);
             sumOzon += s.ozon;
+            sumOzonOnly += s.ozonOnly;
+            sumYandexOnly += s.yandexOnly;
             sumFot += s.fot;
             sumExp += s.expenses;
             sumTax += s.tax;
@@ -2019,7 +2091,11 @@
               <div class="profit-label">Общая чистая прибыль по всем пунктам</div>
               <div class="profit-value ${sumProfit >= 0 ? 'c-green' : 'c-red'}">${money(sumProfit)}</div>
               <div class="stat-grid">
-                <div><div class="stat-box-lbl">Общий доход</div><div class="stat-box-val c-green">${money(sumOzon)}</div></div>
+                <div>
+                  <div class="stat-box-lbl">Общий доход</div>
+                  <div class="stat-box-val c-green">${money(sumOzon)}</div>
+                  ${this.incomeSplitNote(sumOzonOnly, sumYandexOnly)}
+                </div>
                 <div><div class="stat-box-lbl">Все зарплаты</div><div class="stat-box-val c-blue">${money(sumFot)}</div></div>
                 <div><div class="stat-box-lbl">Все расходы</div><div class="stat-box-val c-red">${money(sumExp)}</div></div>
                 <div><div class="stat-box-lbl">Все налоги</div><div class="stat-box-val c-amber">${money(sumTax)}</div></div>
@@ -2250,7 +2326,7 @@
                 <span style="color:var(--muted);">↗</span>
               </div>
               <div class="list-row" data-act="trigger-import">
-                <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Поддерживает копии v1.0–v1.3</div></div>
+                <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Поддерживает копии v1.0–v1.4</div></div>
                 <span style="color:var(--muted);">↙</span>
               </div>
               <div class="list-row" data-act="ask-clear-all">
@@ -2259,7 +2335,7 @@
             </div>
 
             <div class="footer-brand">
-              PVZHelper · v1.3<br/>
+              PVZHelper · v1.4<br/>
               <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
             </div>
           `;
@@ -2565,11 +2641,26 @@
             expense: item ? 'Редактировать расход' : 'Расходы'
           };
 
+          if (type === 'ozon') {
+            ui.modalSource = item?.source === 'yandex' ? 'yandex' : 'ozon';
+          }
+
           let extra = '';
           let initAmt = item ? item.amount : '';
 
           if (type === 'ozon') {
-            extra = `<div style="margin-bottom:12px;"><button type="button" class="btn btn-secondary" style="padding:9px;font-size:13px;" data-act="fill-day25" data-date="${day25}">⚡ Быстро: доход за 25-е (${displayDate(day25)})</button></div>`;
+            const srcBtns = INCOME_SOURCES.map((s) => `
+              <button type="button" class="source-opt ${ui.modalSource === s.key ? 'active' : ''}" data-act="pick-inc-source" data-src="${s.key}">${s.label}</button>
+            `).join('');
+            extra = `
+              <div class="field">
+                <label>Источник дохода (налог 6% считается с общего дохода)</label>
+                <div class="source-pick">${srcBtns}</div>
+              </div>
+              <div style="margin-bottom:12px;">
+                <button type="button" class="btn btn-secondary" style="padding:9px;font-size:13px;" data-act="fill-day25" data-date="${day25}">⚡ Быстро: выплата за 25-е (${displayDate(day25)})</button>
+              </div>
+            `;
           } else if (type === 'fot') {
             const emps = d.employees.filter((e) => !e.isOwner);
             const p1 = d.settings.periodStart1 || 10;
@@ -2814,7 +2905,7 @@
           return /[;"\n]/.test(s) ? `"${s}"` : s;
         },
         exportCsv() {
-          const lines = ['\uFEFFПункт;Адрес;Тип;Дата/Период;Сумма;Категория;Сотрудник;График/Статус;Комментарий'];
+          const lines = ['\uFEFFПункт;Адрес;Тип;Дата/Период;Сумма;Категория/Источник;Сотрудник;График/Статус;Комментарий'];
           root.points.forEach((pt) => {
             const d = pt.data;
             const empMap = Object.fromEntries(d.employees.map((e) => [e.id, e]));
@@ -2833,7 +2924,8 @@
 
             d.finances.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach((f) => {
               const t = f.type === 'ozon' ? 'Доход' : (f.type === 'fot' ? 'Зарплаты' : 'Расход');
-              lines.push([pt.name, pt.address || '', t, f.date, f.amount, f.category || '', f.employeeName || '', '', f.comment || ''].map(this.csvCell).join(';'));
+              const catOrSrc = f.type === 'ozon' ? sourceLabel(f.source) : (f.category || '');
+              lines.push([pt.name, pt.address || '', t, f.date, f.amount, catOrSrc, f.employeeName || '', '', f.comment || ''].map(this.csvCell).join(';'));
             });
 
             Object.keys(d.taxPaid).sort().forEach((k) => {
@@ -3401,9 +3493,18 @@
             modals.finance(el.dataset.type, el.dataset.id || '');
             break;
 
+          case 'pick-inc-source':
+            ui.modalSource = el.dataset.src === 'yandex' ? 'yandex' : 'ozon';
+            document.querySelectorAll('.source-opt').forEach((btn) => {
+              btn.classList.toggle('active', btn === el);
+            });
+            break;
+
           case 'fill-day25':
             $('fin-date').value = el.dataset.date;
-            $('fin-comment').value = 'Доход за 25-е';
+            if (!$('fin-comment').value.trim()) {
+              $('fin-comment').value = `Доход ${sourceLabel(ui.modalSource)} за 25-е`;
+            }
             break;
 
           case 'fill-fot':
@@ -3416,7 +3517,7 @@
             const amt = Number(d.settings.categoryPresets?.[cat] || 0);
             if (!cat || amt <= 0) return;
             const date = $('fin-date')?.value || toIso(now);
-            d.finances.push({ id: uid(), date, type: 'expense', amount: amt, category: cat, employeeId: '', employeeName: '', comment: '' });
+            d.finances.push({ id: uid(), date, type: 'expense', amount: amt, category: cat, employeeId: '', employeeName: '', source: '', comment: '' });
             store.save();
             modals.close();
             render();
@@ -3432,14 +3533,15 @@
             const comment = $('fin-comment').value.trim();
             if (amount <= 0 || !date) return toast('Укажите сумму и дату');
 
-            const category = type === 'expense' ? ($('fin-cat')?.value || 'Прочее') : (type === 'fot' ? 'Зарплаты' : 'Доход');
+            const source = type === 'ozon' ? ui.modalSource : '';
+            const category = type === 'expense' ? ($('fin-cat')?.value || 'Прочее') : (type === 'fot' ? 'Зарплаты' : sourceLabel(source));
             const employeeName = type === 'fot' ? ($('fin-emp')?.value || 'Все сотрудники') : '';
 
             if (editId) {
               const i = d.finances.findIndex((x) => x.id === editId);
-              if (i >= 0) d.finances[i] = { ...d.finances[i], date, amount, category, employeeName, comment };
+              if (i >= 0) d.finances[i] = { ...d.finances[i], date, amount, category, source, employeeName, comment };
             } else {
-              d.finances.push({ id: uid(), date, type, amount, category, employeeId: '', employeeName, comment });
+              d.finances.push({ id: uid(), date, type, amount, category, source, employeeId: '', employeeName, comment });
             }
             store.save();
             modals.close();
