@@ -1144,7 +1144,7 @@
       const emptyRootState = () => {
         const firstId = 'pvz_1';
         return {
-          version: 4,
+          version: 5,
           activePointId: firstId,
           points: [{ id: firstId, name: 'Пункт выдачи 1', address: '', data: emptyPointData() }],
           meta: {
@@ -1166,7 +1166,7 @@
             if (!Array.isArray(parsed.points)) {
               const id = 'pvz_1';
               return {
-                version: 4,
+                version: 5,
                 activePointId: id,
                 points: [{ id, name: 'Пункт выдачи 1', address: '', data: normalizePointData(parsed) }],
                 meta: {
@@ -1192,7 +1192,7 @@
               : points[0].id;
 
             return {
-              version: 4,
+              version: 5,
               activePointId: activeId,
               points,
               meta: {
@@ -1372,6 +1372,36 @@
           const totalFot = rows.reduce((s, r) => s + r.totalPay, 0);
           const paidSum = rows.reduce((s, r) => s + (r.payout && !r.emp.isOwner ? r.totalPay : 0), 0);
           return { rows, totalShifts, totalFot, paidSum, remainSum: totalFot - paidSum };
+        },
+        fotPresets(d, year, month, empName) {
+          const p1 = d.settings.periodStart1 || 10;
+          const p2 = d.settings.periodStart2 || 25;
+          const per1 = this.reportPeriod(new Date(year, month, p1), 'half', d);
+          const per2 = this.reportPeriod(new Date(year, month, p2), 'half', d);
+          const st1 = this.periodStats(per1, d);
+          const st2 = this.periodStats(per2, d);
+          const secondLbl = p1 === 1 ? `${p2}–кон.` : `${p2}–${p1 - 1}`;
+
+          if (!empName) {
+            return {
+              first: { amt: st1.totalFot, label: `${p1}–${p2 - 1}: ${money(st1.totalFot)}`, comment: `Зарплаты (${per1.label})` },
+              second: { amt: st2.totalFot, label: `${secondLbl}: ${money(st2.totalFot)}`, comment: `Зарплаты (${per2.label})` },
+              singleShift: null
+            };
+          }
+
+          const emp = d.employees.find((e) => e.name === empName);
+          const r1 = st1.rows.find((r) => r.emp.name === empName);
+          const r2 = st2.rows.find((r) => r.emp.name === empName);
+          const amt1 = r1 ? Math.max(0, r1.totalPay) : 0;
+          const amt2 = r2 ? Math.max(0, r2.totalPay) : 0;
+          const shiftRate = emp && !emp.isOwner ? (emp.isIntern ? (Number(emp.internRate) || 0) : (Number(emp.rate) || 0)) : 0;
+
+          return {
+            first: { amt: amt1, label: `${p1}–${p2 - 1}: ${money(amt1)}${r1?.payout ? ' ✓' : ''}`, comment: `${empName} · ${per1.label}` },
+            second: { amt: amt2, label: `${secondLbl}: ${money(amt2)}${r2?.payout ? ' ✓' : ''}`, comment: `${empName} · ${per2.label}` },
+            singleShift: emp && !emp.isOwner ? { amt: shiftRate, label: `1 смена: ${money(shiftRate)}`, comment: `${empName} · 1 смена` } : null
+          };
         },
         monthFinance(year, month, d = curData()) {
           const prefix = `${year}-${pad2(month + 1)}`;
@@ -2326,7 +2356,7 @@
                 <span style="color:var(--muted);">↗</span>
               </div>
               <div class="list-row" data-act="trigger-import">
-                <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Поддерживает копии v1.0–v1.4</div></div>
+                <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Поддерживает копии v1.0–v1.5</div></div>
                 <span style="color:var(--muted);">↙</span>
               </div>
               <div class="list-row" data-act="ask-clear-all">
@@ -2335,7 +2365,7 @@
             </div>
 
             <div class="footer-brand">
-              PVZHelper · v1.4<br/>
+              PVZHelper · v1.5<br/>
               <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
             </div>
           `;
@@ -2663,26 +2693,21 @@
             `;
           } else if (type === 'fot') {
             const emps = d.employees.filter((e) => !e.isOwner);
-            const p1 = d.settings.periodStart1 || 10;
-            const p2 = d.settings.periodStart2 || 25;
-            const per1 = calc.reportPeriod(new Date(ui.finYear, ui.finMonth, p1), 'half', d);
-            const per2 = calc.reportPeriod(new Date(ui.finYear, ui.finMonth, p2), 'half', d);
-            const f1 = calc.periodStats(per1, d).totalFot;
-            const f2 = calc.periodStats(per2, d).totalFot;
-            const l1 = `${p1}–${p2 - 1}`;
-            const l2 = p1 === 1 ? `${p2}–кон.` : `${p2}–${p1 - 1}`;
+            const selectedEmp = item && item.employeeName && item.employeeName !== 'Все сотрудники' ? item.employeeName : '';
+            const fp = calc.fotPresets(d, ui.finYear, ui.finMonth, selectedEmp);
 
             extra = `
-              <div class="btn-row" style="margin:0 0 12px;">
-                <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${f1}" data-cmt="Зарплаты (${per1.label})">${l1}: ${money(f1)}</button>
-                <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${f2}" data-cmt="Зарплаты (${per2.label})">${l2}: ${money(f2)}</button>
-              </div>
               <div class="field">
                 <label>Сотрудник (необязательно)</label>
-                <select id="fin-emp" class="input">
+                <select id="fin-emp" class="input" data-change="fot-emp-change">
                   <option value="">Все сотрудники (общая выплата)</option>
-                  ${emps.map((e) => `<option value="${esc(e.name)}" ${item && item.employeeName === e.name ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
+                  ${emps.map((e) => `<option value="${esc(e.name)}" ${selectedEmp === e.name ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}
                 </select>
+              </div>
+              <div id="fot-quick-presets" class="btn-row" style="margin:0 0 12px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.first.amt}" data-cmt="${esc(fp.first.comment)}">${esc(fp.first.label)}</button>
+                <button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.second.amt}" data-cmt="${esc(fp.second.comment)}">${esc(fp.second.label)}</button>
+                ${fp.singleShift ? `<button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.singleShift.amt}" data-cmt="${esc(fp.singleShift.comment)}">${esc(fp.singleShift.label)}</button>` : ''}
               </div>
             `;
           } else {
@@ -3855,6 +3880,32 @@
         const d = curData();
 
         switch (el.dataset.change) {
+          case 'fot-emp-change': {
+            const empName = el.value;
+            const fp = calc.fotPresets(d, ui.finYear, ui.finMonth, empName);
+            const box = $('fot-quick-presets');
+            if (!box) break;
+
+            const btns = [
+              `<button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.first.amt}" data-cmt="${esc(fp.first.comment)}">${esc(fp.first.label)}</button>`,
+              `<button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.second.amt}" data-cmt="${esc(fp.second.comment)}">${esc(fp.second.label)}</button>`
+            ];
+            if (fp.singleShift) {
+              btns.push(
+                `<button type="button" class="btn btn-secondary" style="padding:8px;font-size:12px;" data-act="fill-fot" data-amt="${fp.singleShift.amt}" data-cmt="${esc(fp.singleShift.comment)}">${esc(fp.singleShift.label)}</button>`
+              );
+            }
+            box.innerHTML = btns.join('');
+
+            if (empName && $('fin-amount')) {
+              const suggested = fp.second.amt > 0 ? fp.second : fp.first;
+              if (suggested.amt > 0) {
+                $('fin-amount').value = suggested.amt;
+                $('fin-comment').value = suggested.comment;
+              }
+            }
+            break;
+          }
           case 'quick-rate': {
             const emp = d.employees.find((x) => x.id === el.dataset.id);
             if (!emp) return;
