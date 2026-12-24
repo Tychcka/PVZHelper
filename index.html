@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Xf/q3umG4mz4vtdDKEBYPOtQzMM00IIqVI4dHK8yQs='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ka4xHdHQnQEh7rgUwO8wB62tw1ghSZgPg1O7nglsZYQ='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PVZHelper</title>
@@ -1341,6 +1341,48 @@ body.locked .tabbar { display: none; }
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+.team-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team-heading .section-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.team-heading .mini-act {
+  flex-shrink: 0;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+textarea.schedule-preview {
+  height: clamp(140px, 30dvh, 310px);
+  resize: none;
+  line-height: 1.5;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.period-nav-btn:disabled { opacity: 0.35; }
+
+
+/* Не показываем содержимое страницы, пока сохраняется зашифрованная база. */
+body.backgrounded > *, body.locking > * { visibility: hidden !important; }
+
+
+.offline-label {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
 </style>
 </head>
 <body>
@@ -1560,6 +1602,73 @@ const ui = {
   modalIntern: false,
   modalSource: 'ozon',
   confirmCb: null
+};
+
+// src/offline.js
+const offline = {
+  status: 'Подготовка к работе без интернета…',
+
+  show(message) {
+    this.status = message;
+    const label = $('offline-status');
+    if (label) label.textContent = message;
+  },
+
+  async start() {
+    if (location.protocol === 'file:') return this.show('Автономный файл · интернет не нужен');
+    if (!document.querySelector?.('link[rel="manifest"]')) {
+      return this.show('Для запуска сайта без интернета используйте сборку index.html');
+    }
+    const unavailable = 'Офлайн-режим недоступен. Откройте приложение по HTTPS.';
+    if (!navigator.serviceWorker || !window.isSecureContext) return this.show(unavailable);
+
+    const worker = new URL('./sw.js', location.href);
+    const check = () => {
+      const current = navigator.serviceWorker.controller;
+      if (current?.scriptURL !== worker.href) return;
+      this.check(current);
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', check);
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {
+        scope: './', updateViaCache: 'none'
+      });
+      const active = registration.active || registration.installing || registration.waiting;
+      if (!active) throw new Error();
+      const update = () => {
+        if (active.state === 'activated') this.check(active);
+        if (active.state === 'redundant' && !registration.active) this.show('Не удалось сохранить приложение. Обновите страницу при наличии сети.');
+      };
+      active.addEventListener('statechange', update);
+      update();
+    } catch {
+      if (navigator.serviceWorker.controller?.scriptURL === worker.href) return check();
+      this.show('Офлайн-копия не создана. Проверьте подключение и файлы сайта.');
+    }
+  },
+
+  check(worker) {
+    if (worker === this.checking) return;
+    this.checking = worker;
+    // Готовность подтверждает сам обработчик после проверки кэша.
+    const channel = new MessageChannel();
+    const timeout = setTimeout(() => {
+      channel.port1.close();
+      if (worker !== this.checking) return;
+      this.checking = null;
+      this.show('Проверьте офлайн-режим при подключении к сети.');
+    }, 8000);
+    channel.port1.onmessage = event => {
+      clearTimeout(timeout);
+      channel.port1.close();
+      if (worker !== this.checking) return;
+      this.checking = null;
+      this.show(event.data?.ready
+        ? 'Готово к работе без интернета'
+        : 'Офлайн-копия недоступна. Обновите страницу при наличии сети.');
+    };
+    worker.postMessage({ type: 'check-offline' }, [channel.port2]);
+  }
 };
 
 // src/data/validation.js
@@ -2046,6 +2155,7 @@ const visibleTrash = entries => entries.filter(t => t.ts >= Date.now() - 30 * 86
 
 const store = {
   raw: null,
+  session: 0,
   problem: '',
   key: null,
   salt: null,
@@ -2098,6 +2208,7 @@ const store = {
   },
 
   load() {
+    this.session++;
     this.forget();
     this.problem = '';
     try {
@@ -3256,7 +3367,10 @@ const staffViews = {
       }).join('');
 
       body = `
-        <div class="section-title">Команда · ${esc(pt.name)}</div>
+        <div class="team-heading">
+          <div class="section-title">Команда · ${esc(pt.name)}</div>
+          ${active.length ? '<button class="mini-act" data-act="personal-open">Личный график ↗</button>' : ''}
+        </div>
         <div class="card">
           ${rows || '<div class="empty-box" style="padding:22px 16px;">Сотрудников пока нет. Добавьте первого сотрудника.</div>'}
           <div class="list-row" data-act="open-emp-modal">
@@ -3426,7 +3540,7 @@ const moreViews = {
       <div class="section-title">Управление данными</div>
       <div class="card data-links">
         <div class="list-row" data-act="pin-settings">
-          <div><div class="row-title">Защита входа</div><div class="row-sub">${store.key?'PIN-код · блокировка через 5 минут':'PIN-код и шифрование базы'}</div></div>
+          <div><div class="row-title">Защита входа</div><div class="row-sub">${store.key?'При сворачивании или через 5 минут бездействия':'Задайте PIN для блокировки при сворачивании'}</div></div>
           <span class="c-blue">${store.key?'Вкл':'Выкл'} ›</span>
         </div>
         ${store.key?'<div class="list-row" data-act="lock-now"><div class="row-title">Заблокировать сейчас</div><span class="c-blue">›</span></div>':''}
@@ -3447,7 +3561,7 @@ const moreViews = {
           <span style="color:var(--muted);">↗</span>
         </div>
         <div class="list-row" data-act="trigger-import">
-          <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Копии PVZHelper до версии 1.6</div></div>
+          <div><div class="row-title">Восстановить из JSON</div><div class="row-sub">Заменить данные из сохранённой копии</div></div>
           <span style="color:var(--muted);">↙</span>
         </div>
         <div class="list-row" data-act="ask-clear-all">
@@ -3456,7 +3570,8 @@ const moreViews = {
       </div>
 
       <div class="footer-brand">
-        PVZHelper · v1.6<br/>
+        <div class="offline-label" id="offline-status" role="status">${esc(offline.status)}</div>
+        PVZHelper · v1.7<br/>
         <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
       </div>
     `;
@@ -4201,7 +4316,7 @@ const io = {
     const name = `PVZHelper_backup_${today}${protectedFile ? '_locked' : ''}.json`;
     if (!(await this.share(name, content, 'application/json'))) return;
     // Не отмечаем отменённую выгрузку или другую версию базы как сохранённую.
-    if (expected !== store.raw) return;
+    if (store.problem || expected !== store.raw) return;
     await withWrite(async () => {
       await store.save({
         ...root,
@@ -4314,6 +4429,7 @@ const io = {
 const vault = {
   touched: Date.now(),
   busy: false,
+  lockRequested: false,
   attempts: 0,
   retryAt: 0,
   ...localCipher,
@@ -4338,7 +4454,7 @@ const vault = {
     if (!window.crypto?.subtle) return toast('Для PIN-кода нужен браузер с Web Crypto');
     const exists = !!store.key;
     modals.open(`<h2 class="sheet-title">${remove ? 'Отключить PIN-код' : exists ? 'Защита входа' : 'Установить PIN-код'}</h2>
-        <p class="hint">${remove ? 'После отключения база, корзина и автокопии будут храниться без шифрования.' : 'PIN шифрует базу, корзину и автокопии на этом устройстве. После 5 минут бездействия приложение заблокируется. Если забудете код, восстановить его нельзя. Сначала сохраните отдельную копию JSON.'}</p>
+        <p class="hint">${remove ? 'После отключения база, корзина и автокопии будут храниться без шифрования.' : 'PIN шифрует базу, корзину и автокопии на этом устройстве. При сворачивании, смене вкладки или после 5 минут бездействия потребуется PIN. Сохраните изменения перед выходом. Если забудете код, восстановить его нельзя. Сначала сохраните отдельную копию JSON.'}</p>
         ${exists ? this.field('pin-old', 'Текущий PIN-код') : ''}
         ${remove ? '' : this.field('pin-new', 'Новый PIN-код, от 6 до 12 цифр') + this.field('pin-again', 'Повторите новый PIN-код')}
         <div class="btn-row"><button class="btn btn-secondary" data-act="close-modal">Отмена</button>
@@ -4347,7 +4463,7 @@ const vault = {
   },
 
   async submit(kind) {
-    if (this.busy) return;
+    if (this.busy || this.lockRequested || document.hidden) return;
     if (!window.crypto?.subtle) return toast('Web Crypto недоступен');
     if (Date.now() < this.retryAt) return toast(`Повторите через ${Math.ceil((this.retryAt - Date.now()) / 1000)} с`);
     const unlock = kind === 'open';
@@ -4374,37 +4490,58 @@ const vault = {
           return toast('Неверный PIN-код или повреждены данные');
         }
       }
+      if (this.lockRequested) return;
       this.attempts = this.retryAt = 0;
       if (unlock) {
         if (store.raw !== original || localStorage.getItem(STORAGE_KEY) !== original) throw new Conflict();
         unlockDatabase(opened.data, opened.creds);
       } else {
         const credentials = kind === 'set' ? await this.credentials(next) : null;
+        if (this.lockRequested && store.key) return;
         if (store.raw !== original) throw new Conflict();
         await store.save(root, false, {
           mode: 'pin',
           credentials
         });
       }
+      if (this.lockRequested) return;
       this.touched = Date.now();
       modals.close();
       render();
       if (!unlock) toast(store.key ? 'PIN-код установлен' : 'PIN-код отключён');
     } finally {
       this.busy = false;
+      if (this.lockRequested) this.finishLock();
     }
   },
 
   lock() {
-    if (!store.key || this.busy) return;
-    if (store.pending) {
-      store.pending.then(() => this.lock(), () => this.lock());
-      return;
-    }
+    if (this.lockRequested || (!store.key && !this.busy && store.problem !== 'locked')) return;
+    this.lockRequested = true;
+    document.body.classList.add('locking');
     io.pending = null;
     clearToast();
+    modals.close();
+    $('main').replaceChildren();
+    $('paint-bar').replaceChildren();
+    const pin = $('unlock-pin');
+    if (pin) pin.value = '';
+
+    // Скрываем экран сразу. Запущенную запись завершаем, чтобы не потерять смену.
+    if (this.busy) return; // submit вызовет finishLock в finally
+    if (store.pending) {
+      const finish = () => this.finishLock();
+      store.pending.then(finish, finish);
+    } else {
+      this.finishLock();
+    }
+  },
+
+  finishLock() {
     ui.tab = 'calendar';
     reloadState();
+    this.lockRequested = false;
+    document.body.classList.remove('locking');
   },
 
   timedOut() {
@@ -4722,6 +4859,34 @@ const pdf = {
     const detail = finance ? `Зарплаты  ${money(sum.fot)}    /    Расходы  ${money(sum.expenses)}    /    Налог  ${money(sum.tax)}` : `Смен  ${stats.totalShifts}    /    Поправки включают премии, авансы и удержания`;
     const sizes = finance ? [70, 69, 117, 166, 97] : [132, 40, 89, 80, 89, 89];
     const numFrom = finance ? 4 : 1;
+    return this.table({
+      title, period, pt, columns, rows, sizes, numFrom, metrics, detail,
+      name: `PVZHelper_${finance ? 'finance' : 'payroll'}_${toIso(period.start)}_${toIso(period.end)}.pdf`
+    });
+  },
+
+  personal(plan, hours) {
+    const person = plan.employee.replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 42);
+    return this.table({
+      title: 'График смен', detailSize: 12,
+      period: { label: plan.label },
+      pt: { name: plan.point, address: plan.address },
+      metrics: [
+        ['Первая смена', plan.days[0].date],
+        ['Последняя смена', plan.days.at(-1).date],
+        ['Смен за месяц', String(plan.days.length)]
+      ],
+      detail: `Сотрудник   ${plan.employee}`,
+      columns: ['Дата', 'День недели', 'Время смены'],
+      rows: plan.days.map(day => [day.date, day.weekday, hours]),
+      sizes: [145, 182, 192],
+      numFrom: 2,
+      name: `PVZHelper_schedule_${person}_${plan.monthKey}.pdf`,
+      compact: plan.days.length > 20
+    });
+  },
+
+  table({ title, period, pt, columns, rows, sizes, numFrom, metrics, detail, name, compact, detailSize = 9 }) {
     const ink = '0.07 0.13 0.22',
       blue = '0.11 0.33 0.77',
       grey = '0.30 0.37 0.48',
@@ -4774,7 +4939,8 @@ const pdf = {
         x += sizes[i];
       });
     };
-    const rowsPerPage = 20;
+    const rowsPerPage = compact ? 31 : 20;
+    const rowHeight = compact ? 15 : 23;
     const pageCount = Math.max(1, Math.ceil(rows.length / rowsPerPage));
     check(pageCount <= 300, 'Слишком много строк для PDF. Используйте CSV');
     for (let n = 0; n < pageCount; n++) {
@@ -4789,15 +4955,16 @@ const pdf = {
       metrics.forEach(([label, v], i) => {
         const x = 51 + i * 173;
         text(x, 172, label, 9, 0, grey);
-        text(x, 199, money(v), 15, 1, i === 2 ? blue : ink, 147, false, true);
+        const amount = typeof v === 'number';
+        text(x, 199, amount ? money(v) : v, amount ? 15 : 12, 1, i === 2 ? blue : ink, 147, false, amount);
       });
-      text(38, 240, detail, 9, 0, grey, 519, false, true);
+      text(38, 240, detail, detailSize, 0, grey, 519, false, true);
       rect(38, 260, 519, 1, ink);
       line(columns, 278, true);
       rect(38, 287, 519, 0.7, grey);
       rows.slice(n * rowsPerPage, (n + 1) * rowsPerPage).forEach((row, i) => {
-        if (i % 2) rect(38, 288 + i * 23, 519, 23, '0.975 0.981 0.992');
-        line(row, 303 + i * 23);
+        if (i % 2) rect(38, 288 + i * rowHeight, 519, rowHeight, '0.975 0.981 0.992');
+        line(row, (compact ? 299 : 303) + i * rowHeight);
       });
       if (!rows.length) text(44, 313, 'Нет записей за этот период', 10, 0, grey);
       rect(38, 770, 519, 1, pale);
@@ -4821,8 +4988,7 @@ const pdf = {
     const bytes = new Uint8Array(out.length);
     for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i);
     return {
-      bytes,
-      name: `PVZHelper_${finance ? 'finance' : 'payroll'}_${toIso(period.start)}_${toIso(period.end)}.pdf`
+      bytes, name
     };
   },
 
@@ -4835,6 +5001,131 @@ const pdf = {
     }
   }
 };
+
+// src/personal.js
+const weekdays = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+
+// Текст и PDF получают только сведения, которые нужны сотруднику.
+function personalSchedule(point, employeeId, year, month) {
+  const employee = point.data.employees.find(e => e.id === employeeId && !e.archived);
+  if (!employee || !Number.isInteger(year) || year < MIN_YEAR || year > MAX_YEAR ||
+      !Number.isInteger(month) || month < 0 || month > 11) return null;
+
+  const days = [];
+  const last = new Date(year, month + 1, 0).getDate();
+  for (let day = 1; day <= last; day++) {
+    const date = new Date(year, month, day);
+    const iso = toIso(date);
+    if (point.data.shifts[iso]?.includes(employee.id)) {
+      days.push({ date: displayDate(iso), weekday: weekdays[date.getDay()] });
+    }
+  }
+
+  return {
+    employee: employee.name.replace(/\s+/g, ' '),
+    point: point.name.replace(/\s+/g, ' '),
+    address: (point.address || '').replace(/\s+/g, ' '),
+    label: `${MONTHS_FULL[month]} ${year}`,
+    monthKey: `${year}-${pad2(month + 1)}`,
+    start: employee.startTime,
+    end: employee.endTime,
+    days
+  };
+}
+
+function shiftHours(plan) {
+  return `${plan.start}–${plan.end}${plan.end < plan.start ? ' (+1 день)' : ''}`;
+}
+
+function scheduleMessage(plan) {
+  return [
+    `График смен · ${plan.label}`,
+    plan.employee,
+    `ПВЗ · ${plan.point}`,
+    ...(plan.address ? [plan.address] : []),
+    `Время · ${shiftHours(plan)}`,
+    `Смен · ${plan.days.length}`,
+    '',
+    ...plan.days.map(day => `${day.date} · ${day.weekday}`)
+  ].join('\n');
+}
+
+function openPersonal(id, year = ui.calYear, month = ui.calMonth) {
+  if (store.problem) return;
+  const point = getPoint();
+  const staff = point.data.employees.filter(e => !e.archived);
+  if (!staff.length) return toast('Сначала добавьте сотрудника');
+  const selected = id ?? staff[0].id;
+  const plan = personalSchedule(point, selected, year, month);
+  if (!plan) return toast('Проверьте сотрудника и месяц');
+  const choices = staff.map(e =>
+    `<option value="${esc(e.id)}"${e.id === selected ? ' selected' : ''}>${esc(e.name)}</option>`
+  ).join('');
+
+  modals.open(`
+    <h2 class="sheet-title">Личный график</h2>
+    <div class="field">
+      <label for="schedule-employee">Сотрудник · ${esc(point.name)}</label>
+      <select class="input" id="schedule-employee" data-change="schedule-employee"
+          data-year="${year}" data-month="${month}" data-point="${esc(point.id)}">${choices}</select>
+    </div>
+    <div class="period-bar">
+      <button class="period-nav-btn" data-act="personal-step" data-dir="-1" aria-label="Предыдущий месяц"
+        ${year === MIN_YEAR && month === 0 ? 'disabled' : ''}>‹</button>
+      <strong>${plan.label}</strong>
+      <button class="period-nav-btn" data-act="personal-step" data-dir="1" aria-label="Следующий месяц"
+        ${year === MAX_YEAR && month === 11 ? 'disabled' : ''}>›</button>
+    </div>
+    ${plan.days.length ? `
+      <textarea class="input schedule-preview" id="schedule-text" aria-label="Текст графика" readonly>${esc(scheduleMessage(plan))}</textarea>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-act="personal-copy">Копировать</button>
+        <button class="btn btn-secondary" data-act="personal-pdf">PDF</button>
+      </div>
+      ${typeof navigator.share === 'function' ? '<div class="btn-row"><button class="btn btn-blue" data-act="personal-share">Поделиться</button></div>' : ''}
+    ` : '<div class="empty-box">В этом месяце смен нет. Выберите другой месяц или сотрудника.</div>'}
+    <div class="btn-row"><button class="btn btn-primary" data-act="close-modal">Готово</button></div>
+  `);
+}
+
+function changePersonal(offset = 0) {
+  const field = $('schedule-employee');
+  if (!field || store.problem || getPoint().id !== field.dataset.point) return;
+  const date = new Date(Number(field.dataset.year), Number(field.dataset.month) + offset, 1);
+  openPersonal(field.value, date.getFullYear(), date.getMonth());
+}
+
+async function sendPersonal(mode) {
+  const field = $('schedule-employee');
+  const preview = $('schedule-text');
+  if (!field || !preview || store.problem || getPoint().id !== field.dataset.point) return;
+  const plan = personalSchedule(getPoint(), field.value, Number(field.dataset.year), Number(field.dataset.month));
+  if (!plan?.days.length) return;
+  const text = scheduleMessage(plan);
+  if (text !== preview.value) {
+    changePersonal();
+    return toast('График изменился. Проверьте его ещё раз');
+  }
+
+  try {
+    if (mode === 'pdf') {
+      const file = pdf.personal(plan, shiftHours(plan));
+      return await io.share(file.name, file.bytes, 'application/pdf');
+    }
+    if (mode === 'share' && navigator.share) {
+      await navigator.share({ text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    if (!store.problem) toast('График скопирован');
+  } catch (error) {
+    if (error?.name === 'AbortError' || store.problem || !preview.isConnected) return;
+    if (mode === 'pdf') return toast('Не удалось создать PDF');
+    preview.focus();
+    preview.select();
+    toast('Скопируйте выделенный график вручную');
+  }
+}
 
 // src/render.js
 const renderPaintBar = () => {
@@ -4950,6 +5241,7 @@ let writing = false;
 
 const withWrite = async action => {
   const expected = store.raw;
+  const session = store.session;
   if (writing) {
     await new Promise(resolve => writeQueue.push(resolve));
     if (store.problem || store.raw !== expected) {
@@ -4959,6 +5251,8 @@ const withWrite = async action => {
   }
   writing = true;
   const commit = async () => {
+    // Блокировка могла произойти, пока вкладка ожидала очередь на запись.
+    if (session !== store.session) return;
     if (expected !== store.raw || localStorage.getItem(STORAGE_KEY) !== expected) throw new Conflict();
     store.freshUndo = false;
     const before = toastTimer;
@@ -5077,6 +5371,8 @@ async function handleChange(input) {
   const { change, id } = input.dataset;
 
   switch (change) {
+    case 'schedule-employee':
+      return changePersonal();
     case 'rate-date':
       return showRates(data.employees.find(e => e.id === id), input.value);
     case 'quick-rate':
@@ -5122,9 +5418,6 @@ function bindEvents() {
   window.addEventListener('storage', e => {
     if (e.key === STORAGE_KEY || e.key === null) refreshFromDisk();
   });
-  window.addEventListener('pageshow', e => {
-    if (e.persisted) refreshFromDisk();
-  });
 
   // Расписание и напоминания остаются актуальными, если приложение открыто ночью.
   const updateDay = () => {
@@ -5134,13 +5427,22 @@ function bindEvents() {
     for (const pt of root.points) for (const emp of pt.data.employees) Object.assign(emp, readRates(emp));
     if (!$('modal-backdrop').classList.contains('open') && !document.activeElement?.matches('input, select')) render();
   };
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      vault.timedOut();
-      updateDay();
-      refreshFromDisk();
-    }
-  });
+  const hidePage = () => {
+    document.body.classList.add('backgrounded');
+    stopPress();
+    vault.lock();
+  };
+  const showPage = () => {
+    if (document.hidden) return;
+    vault.timedOut();
+    updateDay();
+    refreshFromDisk();
+    document.body.classList.remove('backgrounded');
+  };
+  // pagehide также срабатывает при уходе страницы в кэш переходов браузера.
+  document.addEventListener('visibilitychange', () => document.hidden ? hidePage() : showPage());
+  window.addEventListener('pagehide', hidePage);
+  window.addEventListener('pageshow', showPage);
   setInterval(updateDay, 60000);
   setInterval(() => vault.timedOut(), 5000);
   const touchSession = () => {
@@ -5206,7 +5508,7 @@ function bindEvents() {
     if (e.target.closest('[data-act="export-json"]')) e.preventDefault();
   });
   document.addEventListener('click', e => {
-    if (vault.busy || store.pending || vault.timedOut()) return;
+    if (document.hidden || vault.lockRequested || vault.busy || store.pending || vault.timedOut()) return;
     if (press?.held) {
       stopPress();
       e.preventDefault();
@@ -5970,6 +6272,26 @@ const financeActions = {
 
 // src/actions/staff.js
 const staffActions = {
+  'personal-open'() {
+    openPersonal();
+  },
+
+  'personal-step'(el) {
+    changePersonal(Number(el.dataset.dir));
+  },
+
+  'personal-share'() {
+    return sendPersonal('share');
+  },
+
+  'personal-copy'() {
+    return sendPersonal('copy');
+  },
+
+  'personal-pdf'() {
+    return sendPersonal('pdf');
+  },
+
   'staff-sub'(el) {
     ui.staffSub = el.dataset.sub;
     render();
@@ -7842,11 +8164,17 @@ const reportFonts = [
 // src/main.js
 loadDatabase();
 bindEvents();
+offline.start();
 const splashImg = $('splash-img');
 
 if (splashImg) {
   const hideIcon = () => {
-    splashImg.style.display = 'none';
+    if (location.protocol !== 'file:' && !splashImg.dataset.fallback) {
+      splashImg.dataset.fallback = '1';
+      splashImg.src = './icon.svg';
+    } else {
+      splashImg.style.display = 'none';
+    }
   };
   splashImg.addEventListener('error', hideIcon);
   if (splashImg.complete && !splashImg.naturalWidth) hideIcon();
