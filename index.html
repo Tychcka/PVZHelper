@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ka4xHdHQnQEh7rgUwO8wB62tw1ghSZgPg1O7nglsZYQ='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RN9DFTAx0wJi06QHIFkN/ctjt+2bFkX3fH0+MkRWLOU='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PVZHelper</title>
@@ -1383,6 +1383,421 @@ body.backgrounded > *, body.locking > * { visibility: hidden !important; }
   font-size: 13px;
   line-height: 1.4;
 }
+
+/* «Еще» → УСН. Стили ограничены внутренним экраном калькулятора. */
+.usn-entry {
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+  text-align: left;
+  font: inherit;
+}
+.usn-entry > span { min-width: 0; }
+.usn-entry .row-title, .usn-entry .row-sub { display: block; white-space: normal; }
+.usn-entry .c-blue { font-size: 21px; flex: none; }
+#pvz-usn {
+  --hint: #b6b6bf;
+  --link: #82b8ff;
+  --line: rgba(255,255,255,.11);
+  color-scheme: dark;
+  font: 15px/1.48 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#pvz-usn [hidden], #pvz-usn .empty:empty { display: none !important; }
+#pvz-usn :is(h1,h2,h3,p) { margin: 0; }
+#pvz-usn :is(h1,h2,h3) { line-height: 1.22; text-wrap: balance; }
+#pvz-usn h1 { font-size: 26px; letter-spacing: -.6px; }
+#pvz-usn h2 { font-size: 18px; letter-spacing: -.35px; }
+#pvz-usn h3 { font-size: 16px; }
+#pvz-usn :is(.flow p+p,.flow h3,.info p) { margin-top: 11px; }
+#pvz-usn :is(.flow h2,.tile h3,.sectionhead) { margin-bottom: 10px; }
+#pvz-usn :is(.sub,.small,small,footer) { color: var(--hint); font-size: 13px; }
+#pvz-usn .sub { margin-top: 7px; }
+#pvz-usn :is(.kicker,.usn-caption) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hint);
+  margin: 0 0 5px;
+}
+#pvz-usn .usn-caption { margin: 2px 2px 12px; }
+#pvz-usn .kicker { color: var(--link); }
+#pvz-usn .intro { margin: 20px 2px 14px; }
+#pvz-usn :is(.actions,.next,.between,.controls,.usn-tools) { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+#pvz-usn .between { justify-content: space-between; }
+#pvz-usn .between > * { min-width: 0; }
+#pvz-usn .usn-tools {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin-top: calc(-1 * var(--safe-top));
+  padding: calc(6px + var(--safe-top)) 0 10px;
+  background: var(--bg);
+  gap: 7px;
+}
+#pvz-usn button, #pvz-usn input, #pvz-usn select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-3);
+  padding: 10px;
+  min-height: 42px;
+  min-width: 0;
+  max-width: 100%;
+}
+#pvz-usn input, #pvz-usn select { font-size: 16px; width: 100%; }
+#pvz-usn input:invalid { border-color: var(--red); }
+#pvz-usn button { cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.22; }
+#pvz-usn button:active { opacity: .7; }
+#pvz-usn button:disabled { opacity: .45; }
+#pvz-usn button.usn-back { color: var(--link); padding: 4px; background: none; border: 0; margin-right: auto; font-size: 16px; }
+#pvz-usn .usn-tools button { white-space: nowrap; }
+#pvz-usn button.primary { color: #080808; background: #fff; }
+#pvz-usn button.subtle, #pvz-usn a { color: var(--link); }
+#pvz-usn :is(button,input,select,summary,a):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+#pvz-usn nav, #pvz-usn .memo-people {
+  display: grid;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  grid-template-columns: 1fr 1.13fr .94fr 1.21fr .68fr;
+  gap: 2px;
+}
+#pvz-usn nav button, #pvz-usn .memo-people button {
+  background: transparent;
+  border: 0;
+  color: #bcbcc4;
+  min-height: 38px;
+  padding: 8px 1px;
+  font-size: clamp(11px,3.35vw,13px);
+  white-space: nowrap;
+  border-radius: 10px;
+}
+#pvz-usn nav [aria-current=true], #pvz-usn .memo-people [aria-pressed=true] {
+  background: var(--text); color: var(--bg);
+}
+#pvz-usn .controls { width: 100%; flex-wrap: nowrap; }
+#pvz-usn .controls select:first-child { flex: 1.5; }
+#pvz-usn .controls select { flex: 1; }
+#pvz-usn :is(.panel,.hero,.box) {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+#pvz-usn .hero { background: linear-gradient(130deg,#142c53,#141e32); }
+#pvz-usn .hero .big { display: block; font-size: 32px; font-weight: 750; letter-spacing: -.8px; }
+#pvz-usn .hero .mini { font-size: 14px; color: #a5cdff; font-weight: 600; }
+#pvz-usn .hero > div+div { margin-top: 12px; }
+#pvz-usn .columns { display: grid; grid-template-columns: minmax(0,1fr); }
+#pvz-usn .columns > div { display: contents; }
+#pvz-usn #scheduleBlock { grid-row: 2; }
+#pvz-usn #workerBlock { grid-row: 3; }
+#pvz-usn #compareBlock { grid-row: 4; }
+#pvz-usn .grid, #pvz-usn .legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+#pvz-usn .pair { grid-template-columns: 1fr; }
+#pvz-usn label.field { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; margin: 0; gap: 6px; font-size: 13px; color: #e4e4e8; }
+#pvz-usn :is(.warn,.info,.note) { border-radius: 12px; margin: 13px 0; padding: 12px; font-size: 14px; }
+#pvz-usn .warn { color: #ffd9a1; background: #38291b; }
+#pvz-usn .info { color: #c3ddff; background: #172941; }
+#pvz-usn .note { color: #b4eed0; background: #112e25; }
+#pvz-usn .warn p+p { margin-top: 8px; }
+#pvz-usn :is(.panel,.flow) > :last-child { margin-bottom: 0; }
+#pvz-usn .actions button, #pvz-usn .next button { flex: 1 1 125px; }
+#pvz-usn .next { margin: 12px 0 18px; }
+#pvz-usn .usn-bridge { margin: 10px 0; }
+#pvz-usn #usnMapping, #pvz-usn #payMapping { margin: 0 0 12px; }
+#pvz-usn .line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  gap: 4px 10px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#pvz-usn .line b { text-align: right; max-width: 64%; }
+#pvz-usn .line:last-child { border: 0; }
+#pvz-usn .total, #pvz-usn .money, #pvz-usn .amount { color: #65e49c; font-weight: 680; }
+#pvz-usn .money, #pvz-usn .paycol { font-size: 22px; margin: 6px 0; }
+#pvz-usn .tag { background: #263d5a; color: #b4d6ff; font-size: 12px; border-radius: 8px; padding: 5px 8px; font-weight: 600; }
+#pvz-usn .stack { margin: 12px 0; }
+#pvz-usn .tile { border-radius: 12px; padding: 13px; background: #242428; min-width: 0; }
+#pvz-usn .opts { display: grid; gap: 7px; margin: 14px 0; }
+#pvz-usn .opt { display: flex; align-items: center; gap: 8px; text-align: left; }
+#pvz-usn .opt strong { margin-left: auto; white-space: nowrap; }
+#pvz-usn .opt[aria-pressed=true] { border-color: var(--accent); background: #192e4c; color: #c4deff; }
+#pvz-usn .legend { gap: 6px; }
+#pvz-usn .legend button { display: flex; justify-content: space-between; gap: 3px; border: 1px solid transparent; }
+#pvz-usn .legend [aria-pressed=true] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+#pvz-usn .dayhead, #pvz-usn .calendar { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+#pvz-usn .dayhead { color: var(--hint); font-size: 12px; margin-bottom: 7px; text-align: center; }
+#pvz-usn button.day { position: relative; border: 0; border-radius: 9px; padding: 5px 0; font-size: 14px; min-height: 45px; }
+#pvz-usn .day small { display: block; font-size: 11px; color: inherit; }
+#pvz-usn .day.fest::after { content: ""; position: absolute; right: 3px; top: 3px; width: 5px; height: 5px; border-radius: 100%; background: var(--amber); }
+#pvz-usn .c0 { background: #352848; color: #d7bcff; }
+#pvz-usn .c1 { background: #183259; color: #a8d1ff; }
+#pvz-usn .c2 { background: #143b30; color: #94efca; }
+#pvz-usn .c3 { background: var(--surface-3); color: #c1c1c9; }
+#pvz-usn summary { font-weight: 620; cursor: pointer; }
+#pvz-usn summary::marker { color: var(--link); }
+#pvz-usn details[open] summary { margin-bottom: 10px; }
+#pvz-usn details.more, #pvz-usn .faq { border-top: 1px solid var(--line); margin-top: 13px; padding-top: 13px; }
+#pvz-usn :is(ul,ol) { padding-left: 19px; }
+#pvz-usn li { margin: 8px 0; }
+#pvz-usn .mono, #pvz-usn .memo-speech, #pvz-usn .faq blockquote, #pvz-usn #transfers p { user-select: text; -webkit-user-select: text; }
+#pvz-usn .mono { white-space: pre-line; background: var(--surface); padding: 13px; font-size: 14px; border-radius: 10px; }
+#pvz-usn .event { display: grid; grid-template-columns: 65px minmax(0,1fr); gap: 9px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+#pvz-usn .event p, #pvz-usn .step p { margin-top: 6px; font-size: 13px; color: var(--hint); }
+#pvz-usn .date { font-weight: 650; color: var(--link); font-size: 13px; }
+#pvz-usn .progress { height: 5px; border-radius: 6px; background: #414145; margin: 13px 0; overflow: hidden; }
+#pvz-usn .progress span { display: block; background: var(--green); height: 100%; }
+#pvz-usn .step, #pvz-usn #fnsDocs label { display: flex; gap: 11px; padding: 15px 0; border-top: 1px solid var(--line); }
+#pvz-usn .step label, #pvz-usn #fnsDocs label { font-weight: 600; cursor: pointer; }
+#pvz-usn input[type=checkbox] { width: 20px; height: 20px; padding: 0; min-height: 0; margin: 2px 0 0; accent-color: var(--green); flex: none; }
+#pvz-usn #fnsDocs small { display: block; margin-top: 4px; font-weight: 400; }
+#pvz-usn .step input:checked+div label, #pvz-usn #fnsDocs input:checked+span { color: var(--green); }
+#pvz-usn .memo-people { grid-template-columns: 1fr 1fr; background: var(--surface-3); margin: 12px 0; }
+#pvz-usn .memo-title { display: flex; align-items: center; gap: 10px; }
+#pvz-usn .memo-title > span { background: #223b5c; color: #a1ccff; border-radius: 9px; padding: 7px; font-size: 13px; }
+#pvz-usn .memo-speech, #pvz-usn .faq blockquote { border-left: 3px solid var(--accent); margin: 12px 0; padding-left: 13px; }
+#pvz-usn .memo-speech p { user-select: text; -webkit-user-select: text; }
+#pvz-usn .memo-speech p+p { margin-top: 10px; }
+#pvz-usn .faq p, #pvz-usn #copyStatus { font-size: 14px; color: var(--hint); margin-top: 12px; }
+#pvz-usn #toggleQuestions, #pvz-usn .memo-reset { padding: 0; background: none; border: 0; color: var(--link); min-height: 34px; }
+#pvz-usn .memo-link { display: block; margin-top: 10px; font-weight: 600; font-size: 14px; }
+#pvz-usn .sourcegroup { font-size: 14px; }
+#pvz-usn .sourcegroup a { display: inline-block; margin: 4px 8px 4px 0; }
+#pvz-usn footer { margin: 16px 0 8px; }
+#pvz-usn footer p { margin-top: 8px; }
+@media screen and (max-width: 366px) {
+  #pvz-usn .panel { padding: 12px; }
+  #pvz-usn .usn-tools button { font-size: 12px; padding: 7px; }
+  #pvz-usn .grid { grid-template-columns: 1fr; }
+  #pvz-usn .line, #pvz-usn .opt { flex-wrap: wrap; }
+  #pvz-usn .line b { max-width: 100%; margin-left: auto; }
+}
+
+
+#pvz-usn .shift-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 14px 0 10px;
+  padding: 3px;
+  border-radius: 13px;
+  background: #101012;
+}
+#pvz-usn .shift-switch button {
+  min-height: 38px;
+  border: none;
+  padding: 9px 5px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #b6b6bf;
+  background: transparent;
+}
+#pvz-usn .shift-switch button[aria-pressed=true] {
+  background: #3a3a3e;
+  color: #fff;
+  box-shadow: 0 1px 3px #0005;
+}
+#pvz-usn #fillSchedule {
+  min-height: 38px;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+#pvz-usn .month-tools { margin-top: 12px; }
+#pvz-usn #emptySchedule, #pvz-usn #resetmonth { background: transparent; border: 0; padding: 5px 0; }
+#pvz-usn #shiftSummary {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 11px;
+}
+#pvz-usn .c4 {
+  background: linear-gradient(115deg, #193e68 0 49%, #125044 51% 100%);
+  color: #e2fbff;
+}
+#pvz-usn .legend button.c4 {
+  grid-column: 1 / -1;
+  background: linear-gradient(105deg, #193e68, #125044);
+  color: #d3faff;
+}
+#pvz-usn .calendar .c4 small { font-weight: 700; }
+@media screen and (max-width: 366px) {
+  #pvz-usn .legend button { font-size: 12px; padding: 8px; }
+  #pvz-usn #fillSchedule { font-size: 12px; padding-inline: 8px; }
+  #pvz-usn #scheduleBlock h2 { font-size: 16px; }
+  #pvz-usn .shift-switch button { font-size: 13px; }
+}
+
+/* Суммы рядом с календарём и в форме назначения смены. */
+.estimate-box {
+  --estimate-border: rgba(165,183,211,.13);
+  --estimate-muted: #b7bfcc;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: #f5f7fb;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.estimate-main, .estimate-scenario {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--estimate-border);
+  background: linear-gradient(160deg, #1d2739 0, #181b23 48%, #18181c 100%);
+}
+.estimate-main { margin-bottom: 65px; }
+.estimate-scenario { margin: 16px -6px 12px; padding: 13px; border-radius: 14px; }
+.estimate-day {
+  padding: 12px 14px 6px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #192437;
+}
+.estimate-heading, .estimate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.estimate-heading h2 { font-size: 19px; margin: 2px 0; letter-spacing: -.3px; }
+.estimate-heading > div > span { color: #9fbde5; font-size: 13px; }
+.estimate-heading .mini-act { min-height: 42px; font-size: 14px; }
+.estimate-badge {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #1b4238;
+  color: #99f0bf;
+  font-weight: 600;
+}
+.estimate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 5px;
+}
+.estimate-pair > div {
+  padding: 11px;
+  border-radius: 12px;
+  background: #143630;
+  color: #9ff0cc;
+}
+.estimate-pair > div + div { background: #3a3023; color: #ffd499; }
+.estimate-pair span { font-size: 13px; font-weight: 500; }
+.estimate-pair strong {
+  display: block;
+  font-size: clamp(17px, 4.9vw, 22px);
+  letter-spacing: -.45px;
+  margin-top: 4px;
+  line-height: 1.18;
+}
+.estimate-row {
+  padding: 9px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--estimate-border);
+}
+.estimate-row:last-child { border-bottom: 0; }
+.estimate-row > span { min-width: 0; flex: 1 1 44%; }
+.estimate-row > b { margin-left: auto; text-align: right; max-width: 100%; font-weight: 600; }
+.estimate-row small { display: block; margin-top: 2px; color: var(--estimate-muted); }
+.estimate-lines { color: #d3dae7; }
+.estimate-total { font-size: 16px; font-weight: 600; border: 0; padding: 10px 0 3px; }
+.estimate-total b { font-size: 18px; letter-spacing: -.25px; }
+.estimate-copy, #pvz-usn p.estimate-copy, .estimate-help p, #pvz-usn .estimate-help p {
+  margin: 6px 0 0;
+  color: var(--estimate-muted, #b7bfcc);
+  font-size: 13px;
+  line-height: 1.42;
+}
+.estimate-warning {
+  font-size: 13px;
+  padding: 10px;
+  margin: 10px 0 4px;
+  border-radius: 10px;
+  color: #ffdaaa;
+  background: #392b1e;
+}
+.estimate-help { margin-top: 10px; }
+.estimate-help summary, .estimate-link {
+  color: #94c2ff;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 8px 0;
+}
+.estimate-link {
+  background: none;
+  border: none;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--estimate-border);
+  width: 100%;
+  text-align: left;
+  min-height: 42px;
+}
+#pvz-usn #incomeNote { margin: 8px 0 12px; }
+#pvz-usn #usePersonal { margin-bottom: 12px; width: 100%; }
+.sheet .estimate-copy + .field { margin-top: 16px; }
+@media screen and (max-width: 380px) {
+  .estimate-main, .estimate-scenario { padding: 12px; }
+  .estimate-pair > div { padding: 9px; }
+  .estimate-pair span { font-size: 12px; }
+  .estimate-pair strong { font-size: 16px; }
+  .estimate-row { font-size: 13px; }
+}
+@media print {
+  #pvz-usn :is(.estimate-row,.estimate-pair) { break-inside: avoid; }
+}
+
+
+@media print {
+  @page { margin: 14mm; }
+  html.usn-open, body.usn-open, body.usn-open #app, body.usn-open #main {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #141414 !important;
+  }
+  body.usn-open > :not(#app), body.usn-open nav,
+  #pvz-usn :is(.noPrint,.actions,.next,#references,.legend,.progress,footer),
+  #pvz-usn button:not(.day):not(.opt), #pvz-usn .opt[aria-pressed=false],
+  #pvz-usn.onlyDraft > :not(.usn-pages),
+  #pvz-usn.onlyDraft .usn-pages > :not(#contract),
+  #pvz-usn.onlyDraft #contract > :not(#draftWrap),
+  #pvz-usn.onlyDraft #draftWrap > :not(#draft) { display: none !important; }
+  #pvz-usn, #pvz-usn * {
+    color-scheme: light;
+    background: white !important;
+    color: #141414 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+  #pvz-usn { font-size: 11pt; }
+  #pvz-usn .columns { display: block; }
+  #pvz-usn :is(.panel,.hero,.tile,.mono,.info,.note,.warn) { padding: 9px; }
+  #pvz-usn :is(.info,.note,.warn) { border-left: 2px solid; }
+  #pvz-usn :is(.calendar,.line,.grid,.step,.event,.hero,.faq,.tile,.warn,.note,.info,li,p) {
+    break-inside: avoid;
+  }
+  #pvz-usn button.day { border: 1px solid; }
+  #pvz-usn .day.fest::after { background: black; }
+  #pvz-usn :is(h1,h2,h3,summary,.dayhead) { break-after: avoid; }
+  #pvz-usn.onlyDraft :is(#draftWrap,#draft) { border: none; padding: 0; }
+}
 </style>
 </head>
 <body>
@@ -1584,6 +1999,7 @@ function clearToast() {
 
 const ui = {
   tab: 'calendar',
+  usnPage: 'calc',
   calYear: clampYear(now.getFullYear()),
   calMonth: now.getMonth(),
   reportMode: 'half',
@@ -1806,6 +2222,175 @@ function setRate(employee, from, amount, intern) {
   Object.assign(employee, readRates(employee));
 }
 
+// src/usn/state.js
+const documentKeys = ['contract', 'schedule', 'ozon', 'payments', 'npd'];
+
+function formNumber(value, min, max, integer = false) {
+  return String(num(value, min, max, integer));
+}
+
+function exactList(value, size) {
+  check(list(value, size).length === size, 'Неполные данные расчёта УСН');
+  return value;
+}
+
+// Все поля берём из белого списка, включая импорт из резервной копии.
+function normalizeUsn(value) {
+  const saved = record(value);
+  const fields = record(saved.inputs);
+  const inputs = {
+    yr: formNumber(fields.yr, 2026, 2027, true),
+    mo: formNumber(fields.mo, 1, 12, true),
+    pay: formNumber(fields.pay, 1, 20000),
+    hours: formNumber(fields.hours, 10, 12),
+    income: formNumber(fields.income, 0, 1200000),
+    npd: formNumber(fields.npd, 4, 6, true),
+    risk: formNumber(fields.risk, 0, 15)
+  };
+  if (fields.autoIncome !== undefined) inputs.autoIncome = flag(fields.autoIncome);
+  check(['10', '10.5', '11', '11.5', '12'].includes(inputs.hours));
+  check(['4', '6'].includes(inputs.npd));
+
+  const periods = readMap(saved.periods, 24, (item, key) => {
+    check(/^202[67]-(?:[1-9]|1[0-2])$/.test(key));
+    const [year, month] = key.split('-').map(Number);
+    const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const row = record(item);
+    const plan = exactList(row.plan, length).map(n => num(n, 0, 3, true));
+    const add = exactList(row.add, 4).map(n => formNumber(n, 0, 200000));
+    const dates = exactList(row.dates, 2).map(d => d === '' ? '' : day(d));
+    const staff = readUsnStaff(row.staff);
+    const result = { plan, add, dates, staff };
+    // В версии 1.8 была только расстановка по одному человеку.
+    if (row.jointPlan !== undefined) {
+      result.jointPlan = exactList(row.jointPlan, length).map(n => num(n, 0, 4, true));
+      result.jointStaff = readUsnStaff(row.jointStaff);
+      result.joint = flag(row.joint);
+    } else {
+      check(row.joint === undefined && row.jointStaff === undefined);
+    }
+    return result;
+  });
+
+  const people = [null];
+  exactList(saved.people, 3).slice(1).forEach(item => {
+    const source = record(item);
+    const person = {};
+    for (const key of ['hire', 'info']) {
+      if (source[key]) {
+        person[key] = day(source[key]);
+        check(/^202[67]-/.test(person[key]));
+      }
+    }
+    for (let i = 0; i < 7; i++) {
+      if (source[i] !== undefined) person[i] = flag(source[i]);
+    }
+    people.push(person);
+  });
+  const reviewed = exactList(saved.reviewed ?? [[], []], 2).map(row => {
+    list(row, 5).forEach(key => check(documentKeys.includes(str(key, 16))));
+    return documentKeys.filter(key => row.includes(key));
+  });
+  return { inputs, periods, people, reviewed, mode: num(saved.mode, 0, 2, true) };
+}
+
+function readUsnStaff(value) {
+  const ids = list(value ?? [], 2).map(idOf);
+  check(new Set(ids).size === ids.length, 'Сотрудник указан в расчёте дважды');
+  return ids;
+}
+
+// Коды 0–3 совпадают со старыми копиями. Только в графике «Вдвоём»
+// доступен код 4. Его храним в отдельном массиве, не меняя первый график.
+const usnSchedule = {
+  alternate(length, first = 1) {
+    return Array.from({ length }, (_, i) => i % 2 === 0 ? first : 3 - first);
+  },
+
+  select(row, joint) {
+    if (joint && !row.jointPlan) {
+      row.jointPlan = row.plan.slice();
+      row.jointStaff = (row.staff || []).slice();
+    }
+    if (row.jointPlan) row.joint = joint;
+  },
+
+  plan(row) {
+    return row.joint ? row.jointPlan : row.plan;
+  },
+
+  staff(row) {
+    return (row.joint ? row.jointStaff : row.staff) || [];
+  },
+
+  assign(row, plan, staff) {
+    if (row.joint) {
+      row.jointPlan = plan;
+      if (staff) row.jointStaff = staff;
+    } else {
+      row.plan = plan;
+      if (staff) row.staff = staff;
+    }
+  },
+
+  includes(value, worker) {
+    return value === worker || (value === 4 && (worker === 1 || worker === 2));
+  },
+
+  // По одной записи на человека, чтобы часы и надбавки учитывались у обоих.
+  shifts(plan, isHoliday) {
+    const shifts = [];
+    plan.forEach((value, i) => {
+      for (const worker of [1, 2]) {
+        if (this.includes(value, worker)) {
+          shifts.push({ worker, day: i + 1, holiday: isHoliday(i + 1) });
+        }
+      }
+    });
+    return shifts;
+  },
+
+  hasLongRun(plan, worker) {
+    let count = 0;
+    for (const value of plan) {
+      count = this.includes(value, worker) ? count + 1 : 0;
+      if (count >= 7) return true;
+    }
+    return false;
+  }
+};
+
+function usnShiftPlan(data, year, month) {
+  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const staff = [];
+  const plan = [];
+  const employees = new Map(data.employees.map(e => [e.id, e]));
+  let mixed = false;
+  for (let i = 1; i <= days; i++) {
+    const date = `${year}-${pad2(month)}-${pad2(i)}`;
+    const ids = new Set(data.shifts[date] || []);
+    const paid = [];
+    let owner = false;
+    for (const id of ids) {
+      const employee = employees.get(id);
+      if (!employee) return { error: 'Сотрудник не найден. Проверьте календарь ПВЗ.' };
+      if (employee.isOwner) {
+        owner = true;
+        continue;
+      }
+      if (!staff.includes(id)) staff.push(id);
+      if (staff.length > 2) return { error: 'В этом месяце больше двух сотрудников. Задайте сценарий вручную.' };
+      paid.push(staff.indexOf(id) + 1);
+    }
+    if (owner && paid.length) mixed = true;
+    if (paid.length === 2) plan.push(4);
+    else if (paid.length) plan.push(paid[0]);
+    else plan.push(owner ? 0 : 3);
+  }
+  if (plan.every(n => n === 3)) return { error: 'За выбранный месяц в календаре ПВЗ нет смен.' };
+  return { plan, staff, mixed };
+}
+
 // src/data/model.js
 const emptyPointData = () => ({
   employees: [],
@@ -1850,6 +2435,13 @@ const normalizePointData = raw => {
     }),
     remindSalaries: flag(ps.remindSalaries ?? true)
   };
+  if (ps.shiftEstimate !== undefined) {
+    const rules = record(ps.shiftEstimate);
+    settings.shiftEstimate = {
+      net: num(rules.net, 1, 20000),
+      risk: num(rules.risk, 0, 15)
+    };
+  }
   const staff = new Set();
   const employees = list(raw.employees, 1500).map((obj, index) => {
     const e = record(obj);
@@ -1953,7 +2545,8 @@ const normalizePointData = raw => {
     payouts,
     finances,
     taxPaid,
-    settings
+    settings,
+    ...(raw.usn == null ? {} : { usn: normalizeUsn(raw.usn) })
   };
 };
 
@@ -2023,7 +2616,7 @@ const emptyRootState = () => {
   };
 };
 
-const hasData = data => data.points.length > 1 || data.points.some(p => p.address || p.name !== 'Пункт выдачи 1' || p.data.employees.length || p.data.finances.length || Object.keys(p.data.taxPaid).length || JSON.stringify(p.data.settings) !== JSON.stringify(emptyPointData().settings));
+const hasData = data => data.points.length > 1 || data.points.some(p => p.data.usn || p.address || p.name !== 'Пункт выдачи 1' || p.data.employees.length || p.data.finances.length || Object.keys(p.data.taxPaid).length || JSON.stringify(p.data.settings) !== JSON.stringify(emptyPointData().settings));
 
 // src/data/encryption.js
 // Версия формата задаёт все параметры. Работа с ключом только через Web Crypto.
@@ -2797,6 +3390,265 @@ const estimate = (data, year, month, custom = null, today = now) => {
     profit:income-wages-sum.expenses-upcoming-tax};
 };
 
+// src/usn/payroll.js
+// Сценарий ИП на УСН 6%. Суммы в рублях. Основная ведомость ПВЗ здесь не меняется.
+const usnPayroll = {
+  round(value) {
+    return Math.round((value + 1e-8) * 100) / 100;
+  },
+
+  // Оплата задана на руки. Подбираем начисление с учётом НДФЛ в полных
+  // рублях за период, а не умножаем округлённый налог за одну смену.
+  grossForNet(net) {
+    const kopecks = Math.round(net * 100);
+    return (kopecks + 100 * Math.round(kopecks * 13 / 8700)) / 100;
+  },
+
+  tax(gross) {
+    return Math.round(Math.round(gross * 100) * 13 / 10000);
+  },
+
+  festive(month, day) {
+    return [101,102,103,104,105,106,107,108,223,308,501,509,612,1104].includes(month * 100 + day);
+  },
+
+  employee({ id, rate, shifts, extras, hours, risk, newTaxYear, targetNet = null }) {
+    const halves = extras.map(() => ({ shifts: 0, hol: 0 }));
+    for (const shift of shifts) {
+      if (shift.worker !== id) continue;
+      const half = halves[shift.day <= 15 ? 0 : 1];
+      half.shifts++;
+      if (shift.holiday) half.hol++;
+    }
+
+    // Доплаты вводятся до налога. При переходе через Новый год каждую
+    // выплату считаем отдельно, в пределах одного года — нарастающим итогом.
+    let units = 0;
+    let previousBase = 0;
+    for (const [index, half] of halves.entries()) {
+      if (index && newTaxYear) {
+        units = 0;
+        previousBase = 0;
+      }
+      const days = half.shifts + half.hol;
+      units += days;
+      const base = targetNet === null ? this.round(rate * days) : this.grossForNet(units * targetNet);
+      const pay = targetNet === null ? base : base - previousBase;
+      half.gross = this.round(pay + extras[index]);
+      previousBase = base;
+    }
+
+    const [first, second] = halves;
+    const gross = this.round(first.gross + second.gross);
+    first.tax = this.tax(first.gross);
+    second.tax = newTaxYear ? this.tax(second.gross) : this.tax(gross) - first.tax;
+    for (const half of halves) half.net = this.round(half.gross - half.tax);
+
+    const n = first.shifts + second.shifts;
+    return {
+      id, gross, n, halves,
+      hours: n * hours,
+      hol: first.hol + second.hol,
+      sv: this.round(gross * 0.30),
+      acc: this.round(gross * risk / 100),
+      tax: first.tax + second.tax,
+      net: this.round(first.net + second.net)
+    };
+  },
+
+  budget(employees, { year, monthlyIncome, oldRate }) {
+    const total = field => this.round(employees.reduce((sum, e) => sum + e[field], 0));
+    const wage = total('gross');
+    const sv = total('sv');
+    const acc = total('acc');
+    const cost = this.round(wage + sv + acc);
+
+    // Для сравнения считаем, что доход и затраты выбранного месяца повторяются весь год.
+    const inc = monthlyIncome * 12;
+    const fixed = year === 2027 ? 61154 : 57390;
+    const own = fixed + Math.max(0, inc - 300000) * 0.01;
+    const before = Math.max(0, inc * 0.06 - own);
+    const after = inc * 0.06 - Math.min(inc * 0.03, own + (sv + acc) * 12);
+    const base = total('n') * oldRate;
+    const diff = cost - base + (after - before) / 12;
+    return { cost, net: total('net'), tax: total('tax'), sv, acc, inc, own, before, after, base, diff, wage };
+  }
+};
+
+// src/usn/estimate.js
+function estimateMoney(value) {
+  if (Number.isInteger(value)) return money(value);
+  return value.toLocaleString('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ₽';
+}
+
+// Подсказка к календарю. Читает график и поступления, не создаёт платежей.
+const shiftEstimate = {
+  rules(data) {
+    return data.settings.shiftEstimate || { net: 3000, risk: 0.2 };
+  },
+
+  // month — как в Date (январь = 0). Отсутствие записей отличается от нулевого дохода.
+  income(data, year, month) {
+    const totals = calc.monthFinance(year, month, data);
+    return {
+      amount: totals.items.some(f => f.type === 'ozon') ? usnPayroll.round(totals.ozon) : null,
+      rate: Number(totals.taxRate),
+      recorded: totals.taxPaid ? totals.tax : null
+    };
+  },
+
+  totals(people, income) {
+    const cents = usnPayroll.round;
+    const sum = key => cents(people.reduce((total, person) => total + person[key], 0));
+    const net = sum('net');
+    const tax = sum('tax');
+    const social = sum('sv');
+    const accident = sum('acc');
+    const payrollTax = cents(tax + social + accident);
+    const usn = income.recorded != null ? cents(income.recorded) :
+      income.amount == null ? null : cents(income.amount * income.rate / 100);
+    const taxes = cents(payrollTax + (usn ?? 0));
+    return { net, tax, social, accident, payrollTax, usn, taxes, cost: cents(net + taxes) };
+  },
+
+  month(data, year, month) {
+    const rules = this.rules(data);
+    const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    const prefix = year + '-' + pad2(month + 1) + '-';
+    const team = new Map(data.employees.map(e => [e.id, e]));
+    const workers = new Map();
+    const shifts = [];
+    let differentRates = false;
+    for (let day = 1; day <= last; day++) {
+      const iso = prefix + pad2(day);
+      for (const id of data.shifts[iso] || []) {
+        const emp = team.get(id);
+        if (!emp || emp.isOwner) continue;
+        workers.set(id, emp);
+        if (workers.size > 2) {
+          return { error: 'В этом месяце у ПВЗ больше двух оплачиваемых сотрудников. Расчёт для двоих не показан.' };
+        }
+        if (calc.shiftPay(emp, iso) !== rules.net) differentRates = true;
+        shifts.push({ worker: id, day, holiday: usnPayroll.festive(month + 1, day) });
+      }
+    }
+
+    const people = Array.from(workers, ([id, emp]) => ({
+      name: emp.name,
+      ...usnPayroll.employee({
+        id, shifts, targetNet: rules.net, risk: rules.risk, hours: 12,
+        extras: [0, 0], newTaxYear: month === 11
+      })
+    }));
+    if (people.some(p => p.gross > 200000)) {
+      return { error: 'Начисление за месяц у одного сотрудника выше 200 000 ₽. Для расчёта проверьте годовую базу НДФЛ и взносов.' };
+    }
+    const income = this.income(data, year, month);
+    return { people, rules, income, differentRates, totals: this.totals(people, income) };
+  },
+
+  caption(n) {
+    const last = n % 10;
+    const word = n % 100 >= 11 && n % 100 <= 14 ? 'смен' :
+      last === 1 ? 'смена' : last >= 2 && last <= 4 ? 'смены' : 'смен';
+    return n + ' ' + word;
+  },
+
+  row(label, value, extra = '') {
+    return `<div class="estimate-row ${extra}"><span>${esc(label)}</span><b>${esc(value)}</b></div>`;
+  },
+
+  // Одинаковая разбивка для реальных смен и для отдельного сценария УСН.
+  breakdown({people, income, totals, risk, source, scenario = false}) {
+    const t = totals || this.totals(people, income);
+    const rate = value => Number(value).toLocaleString('ru-RU', {maximumFractionDigits: 4}) + '%';
+    const unknown = t.usn === null;
+    const recorded = income.recorded != null;
+    const usnLabel = recorded ? 'УСН · отмечено в финансах' : 'УСН ' + rate(income.rate) + ' до вычетов';
+    const names = people.filter(p => p.n || p.gross).map(p => {
+      const days = this.caption(p.n) + (p.hol ? ' · из них в праздники ' + p.hol : '');
+      return `<div class="estimate-row estimate-worker">
+        <span>${esc(p.name)}<small>${days}</small></span><b>${estimateMoney(p.net)}</b>
+      </div>`;
+    }).join('');
+    const base = income.amount == null ? '' : 'Доход ' + estimateMoney(income.amount) + ' · ' + source;
+    return `
+      <div class="estimate-pair" aria-live="polite" aria-atomic="true">
+        <div><span>На руки</span><strong>${estimateMoney(t.net)}</strong></div>
+        <div><span>${unknown ? 'НДФЛ и взносы' : 'Налоги и взносы'}</span><strong>${estimateMoney(t.taxes)}</strong></div>
+      </div>
+      ${names || '<div class="estimate-copy">Назначьте смену сотруднику. Выходы ИП в зарплату не входят.</div>'}
+      <div class="estimate-lines">
+        ${this.row('НДФЛ из зарплаты · 13%', estimateMoney(t.tax))}
+        ${this.row('Взносы за сотрудников', estimateMoney(usnPayroll.round(t.social + t.accident)))}
+        ${this.row(usnLabel, unknown ? 'Нет данных' : estimateMoney(t.usn))}
+      </div>
+      ${this.row(unknown ? 'Всего без УСН' : 'Всего за месяц', estimateMoney(t.cost), 'estimate-total')}
+      <p class="estimate-copy">${unknown
+        ? (scenario ? 'УСН пока не включён. Укажите доход или внесите его в «Финансы».' :
+          'Добавьте поступления в «Финансы», и здесь появится сумма УСН.')
+        : esc(base || 'Для УСН взята сумма, отмеченная оплаченной в «Финансах».')}</p>
+      <details class="estimate-help">
+        <summary>Как получились суммы</summary>
+        ${this.row('До удержания налога', estimateMoney(usnPayroll.round(t.net + t.tax)))}
+        ${this.row('Страховые взносы · 30%', estimateMoney(t.social))}
+        ${this.row('Травматизм · ' + rate(risk), estimateMoney(t.accident))}
+        <p>НДФЛ уже входит в начисленную зарплату. Сотрудники получают остаток, а взносы вы платите дополнительно.</p>
+        <p>Здесь НДФЛ оценён по ставке 13% без вычетов, взносы рассчитаны по общему тарифу. За работу в праздник без отгула учтена двойная ставка. Сверьте тариф травматизма и выплаты с начала года.</p>
+        <p>${recorded ? 'Для УСН использована ваша отметка об оплате.' :
+          'Смены меняют зарплату и взносы. УСН зависит от дохода. Сумма до уменьшения на взносы служит ориентиром для бюджета.'}
+          Взносы ИП за себя не включены. Из итога не вычитаются уже сделанные переводы.</p>
+      </details>`;
+  },
+
+  calendar(data, year, month) {
+    if (year < 2026 || year > 2027) return '';
+    const info = this.month(data, year, month);
+    const { net, risk } = this.rules(data);
+    return `<section class="estimate-box estimate-main" aria-label="Расчёт зарплаты и налогов">
+      <div class="estimate-heading">
+        <div><span>${MONTHS_FULL[month]} ${year} · оценка</span><h2>Зарплата и налоги</h2></div>
+        <button type="button" class="mini-act" data-act="edit-estimate">Условия</button>
+      </div>
+      <p class="estimate-copy">Трудовой договор · ${estimateMoney(net)} на руки за смену</p>
+      ${info.error ? `<p class="estimate-warning">${esc(info.error)}</p>` : `
+        ${info.differentRates ? '<p class="estimate-warning">В карточках есть другие ставки. Здесь применяется общая сумма из «Условий». Отчёты и выплаты по карточкам не изменены.</p>' : ''}
+        ${this.breakdown({ ...info, risk, source: 'из «Финансов»' })}
+        <button type="button" class="estimate-link" data-act="estimate-finance">Открыть финансы за месяц ›</button>`}
+    </section>`;
+  },
+
+  day(data, iso) {
+    const [year, month] = iso.split('-').map(Number);
+    if (year < 2026 || year > 2027) return '';
+    const info = this.month(data, year, month - 1);
+    if (info.error) return `<p class="estimate-warning">${esc(info.error)}</p>`;
+    const t = info.totals;
+    return `<section class="estimate-box estimate-day" aria-live="polite">
+      <p class="estimate-copy">${MONTHS_FULL[month-1]} · за месяц при ${estimateMoney(info.rules.net)} на руки</p>
+      ${this.row('Сотрудникам', estimateMoney(t.net))}
+      ${this.row(t.usn === null ? 'НДФЛ и взносы без УСН' : 'Налоги и взносы с УСН', estimateMoney(t.taxes))}
+    </section>`;
+  },
+
+  form(data) {
+    const {net, risk} = this.rules(data);
+    return `<h2 class="sheet-title">Расчёт по сменам</h2>
+      <p class="estimate-copy">Общая ставка для двух сотрудников по трудовым договорам. За работу в праздник без отгула считаем две ставки.</p>
+      <div class="field"><label for="estimate-net">На руки за обычную смену, ₽</label>
+        <input type="number" inputmode="decimal" id="estimate-net" class="input" min="1" max="20000" step=".01" value="${net}">
+      </div>
+      <div class="field"><label for="estimate-risk">Взносы на травматизм, %</label>
+        <input type="number" inputmode="decimal" id="estimate-risk" class="input" min="0" max="15" step="any" value="${risk}">
+      </div>
+      <p class="estimate-copy">Проверьте процент по уведомлению СФР. Оценка обновится за все месяцы этого ПВЗ. Ставки в карточках, доплаты в отчётах и данные финансов остаются прежними.</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-act="close-modal">Отмена</button>
+        <button class="btn btn-primary" data-act="save-estimate">Сохранить</button>
+      </div>`;
+  }
+};
+
 // src/views/common.js
 const commonViews = {
   pointBar() {
@@ -2910,6 +3762,8 @@ const calendarViews = {
         <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
         <div class="cal-grid">${cells}</div>
       </div>
+
+      ${data.employees.some(e => !e.isOwner) ? shiftEstimate.calendar(data, ui.calYear, ui.calMonth) : ''}
 
       ${!activeEmps.length ? `
         <div class="card" style="margin-top:14px;">
@@ -3500,6 +4354,24 @@ const moreViews = {
         </div>
       </div>
 
+      <div class="section-title">Сотрудники и налоги</div>
+      <div class="card data-links">
+        <button type="button" class="list-row usn-entry" data-act="open-usn" data-page="calc">
+          <span>
+            <span class="row-title">Калькулятор УСН 6%</span>
+            <span class="row-sub">Смены, трудовой договор, приём и выплаты</span>
+          </span>
+          <span class="c-blue" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="list-row usn-entry" data-act="open-usn" data-page="fns">
+          <span>
+            <span class="row-title">Пояснения для ФНС</span>
+            <span class="row-sub">ГПХ, самозанятые и проверка документов</span>
+          </span>
+          <span class="c-blue" aria-hidden="true">›</span>
+        </button>
+      </div>
+
       <div class="section-title">Налоги · ${esc(pt.name)}</div>
       <div class="period-bar" style="margin-bottom:8px;">
         <button class="period-nav-btn" data-act="tax-year-step" data-dir="-1">‹</button>
@@ -3571,7 +4443,7 @@ const moreViews = {
 
       <div class="footer-brand">
         <div class="offline-label" id="offline-status" role="status">${esc(offline.status)}</div>
-        PVZHelper · v1.7<br/>
+        PVZHelper · v1.10<br/>
         <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
       </div>
     `;
@@ -3700,6 +4572,7 @@ const staffModals = {
     this.open(`
       <h2 class="sheet-title">Смены на ${displayDate(iso)}</h2>
       <div style="margin-bottom:14px;">${rows}</div>
+      ${shiftEstimate.day(data, iso)}
       <div class="btn-row">
         ${store.undo && JSON.stringify(JSON.parse(store.undo.image).points.find(p=>p.id===root.activePointId)?.data.shifts[iso] || [])!==JSON.stringify(assigned) ? '<button class="btn btn-secondary" aria-label="Отменить последнее действие" data-act="undo" style="width:48px">↶</button>' : ''}
         ${assigned.length ? `<button class="btn btn-danger" data-act="clear-day" data-iso="${esc(iso)}">Выходной</button>` : ''}
@@ -3761,7 +4634,7 @@ const staffModals = {
       </div>
       <div class="field">
         <label>Ставка за смену (₽)</label>
-        <input type="number" inputmode="decimal" id="emp-rate" class="input" value="${emp ? emp.rate : ''}" placeholder="Например, 3000" />
+        <input type="number" inputmode="decimal" id="emp-rate" class="input" value="${emp ? emp.rate : shiftEstimate.rules(data).net}" placeholder="Например, 3000" />
       </div>
       ${emp && emp.graduatedDate && !emp.isIntern ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 12px 2px;">Основная ставка с ${displayDate(emp.graduatedDate)} (ранее ${money(emp.internRate)})</div>` : ''}
       <div class="toggle-row" data-act="toggle-emp-owner">
@@ -5127,6 +6000,1095 @@ async function sendPersonal(mode) {
   }
 }
 
+// src/usn/markup.js
+const usnMarkup = `
+<section id="pvz-usn" aria-label="УСН и оформление сотрудников">
+  <div class="usn-tools noPrint">
+    <button type="button" class="usn-back" data-act="usn-back">‹ Еще</button>
+    <button type="button" id="print" class="subtle">Печать / PDF</button>
+    <button type="button" id="save" class="primary">Сохранить</button>
+  </div>
+  <div class="usn-caption"><span id="usnPoint"></span> · УСН 6%</div>
+<nav aria-label="Разделы">
+  <button data-go="calc" aria-current="true" aria-controls="calc">Расчёт</button>
+  <button data-go="contract" aria-controls="contract">Договор</button>
+  <button data-go="hire" aria-controls="hire"><span>Приём</span></button>
+  <button data-go="payments" aria-controls="payments">Выплаты</button>
+  <button data-go="fns" aria-controls="fns" aria-label="Для ФНС"><span>ФНС</span></button>
+</nav>
+<div class="usn-pages">
+<section id="calc" class="page">
+<div class="between intro"><div><div class="kicker">Оценка расходов · 2026–2027</div><h1>Два сотрудника ПВЗ</h1></div><div class="controls"><select id="mo" aria-label="Месяц"></select><select id="yr" aria-label="Год"><option>2026</option><option selected>2027</option></select></div></div>
+<div class="info noPrint" id="startHint" style="margin-top:0"><b>Пример для ИП на УСН 6%.</b> Для расчёта с нуля нажмите «Очистить даты». Для рабочего графика нажмите «Взять смены ПВЗ». Здесь можно пробовать разные варианты без записи в «Финансы».</div>
+<div class="usn-bridge noPrint">
+  <div class="actions">
+    <button class="subtle" id="takeShifts">Взять смены ПВЗ</button>
+    <button class="subtle" id="takeIncome">Доход из финансов</button>
+  </div>
+  <p id="usnImportNotice" class="info empty" role="status"></p>
+</div>
+<div class="sub empty" id="usnMapping"></div>
+<div id="incomeNote" class="sub"></div>
+<div id="msg" class="warn empty" role="alert"></div>
+<div class="hero" id="hero" aria-live="polite"></div>
+<div class="columns"><div>
+<div class="panel"><div class="between"><h2>Оплата за смену</h2><span class="tag">09:00 – 21:00</span></div>
+<div class="grid"><label class="field">За одну смену, ₽<input inputmode="decimal" id="pay" type="number" step=".01" min="1" max="20000" required value="3000"></label>
+<label class="field">Часов к оплате<select id="hours"><option value="12">12 часов</option><option value="11.5">11 ч 30 мин</option><option value="11">11 часов</option><option value="10.5">10 ч 30 мин</option><option value="10">10 часов</option></select></label></div>
+<p class="small">Одна ставка для обоих сотрудников. Справа показано, сколько получит каждый за обычный день.</p>
+<div class="opts" id="modes">
+<button class="opt" data-mode="0" aria-pressed="false">До вычета налога<strong></strong></button>
+<button class="opt" data-mode="1" aria-pressed="false">Как при НПД<strong></strong></button>
+<button class="opt" data-mode="2" aria-pressed="true">На руки<strong></strong></button>
+</div>
+<div class="note" id="rateInfo"></div>
+<button type="button" class="subtle noPrint" id="usePersonal">Мои условия</button>
+<details class="more"><summary>Доход, взносы и сравнение с НПД</summary>
+<div class="grid"><label class="field">Доход ИП в месяц, ₽<input type="number" id="income" min="0" max="1200000" step="any" placeholder="Из финансов"></label>
+<label class="field">Тариф травматизма, %<input type="number" id="risk" min="0" max="15" step="any" value="0.2" required></label>
+<label class="field">НПД для сравнения<select id="npd"><option value="6">6% без вычета</option><option value="4">4% с вычетом</option></select></label>
+<label class="field">Общий тариф взносов<input value="30% без льгот" readonly></label></div>
+<p class="small">Доход из «Финансов» меняется вместе с месяцем. Ручная сумма действует для всех месяцев в калькуляторе. Проверьте тариф на травматизм по уведомлению СФР. Ставка НПД 4% при оплате от ИП действует, пока хватает вычета.</p>
+</details>
+<details class="more"><summary>Добавить начисления по табелю</summary><p class="small">Укажите доплаты до НДФЛ за соответствующую половину месяца. Вводите только суммы, которые облагаются НДФЛ и всеми взносами по обычным ставкам. Праздничные уже учтены.</p>
+<div class="grid" id="extras"></div></details>
+</div>
+<div class="panel" id="workerBlock"><h2>Расходы по сотрудникам</h2><div id="workers"></div><div class="next"><button class="primary" data-go="payments">Кому и когда платить →</button></div></div>
+</div>
+<div>
+<div class="panel" id="scheduleBlock">
+  <div class="between">
+    <h2>Кто работает</h2>
+    <button class="subtle" type="button" id="fillSchedule">Чередовать 1/1</button>
+  </div>
+  <div class="shift-switch noPrint" role="group" aria-label="Режим графика двух сотрудников">
+    <button type="button" id="singleSchedule" aria-pressed="true" aria-controls="calendar">По очереди</button>
+    <button type="button" id="jointSchedule" aria-pressed="false" aria-controls="calendar">Вдвоём</button>
+  </div>
+  <p class="sub noPrint" id="shiftHint"></p>
+  <div class="legend" id="legend" role="group" aria-label="Кого назначить на выбранные даты"></div>
+  <p id="shiftSummary" class="small" aria-live="polite"></p>
+<div class="dayhead"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+<div class="calendar" id="calendar"></div>
+<section class="estimate-box estimate-scenario" aria-label="Автоматический расчёт по выбранным сменам">
+  <div class="estimate-heading"><h3>По выбранным сменам</h3><span class="estimate-badge">Авто</span></div>
+  <div id="shiftMoney"></div>
+</section>
+<p class="sub"><span style="color:var(--amber)">●</span> Нерабочий праздник. За полную смену сотруднику начисляются две дневные ставки без отгула.</p>
+<div class="small" id="norm" style="margin-top:10px"></div>
+<div id="checks" class="warn empty"></div>
+<div class="between noPrint month-tools">
+  <button type="button" class="subtle" id="emptySchedule">Очистить даты</button>
+  <button type="button" class="subtle" id="resetmonth">Сбросить месяц</button>
+</div>
+</div>
+<div class="panel" id="compareBlock"><h2>Разница с ГПХ и налог УСН</h2><div id="usn"></div><details class="more"><summary>Сравнить три варианта оплаты</summary><div id="comparison"></div></details><p class="sub">Доход и тариф травматизма меняются в настройках ставки. Сравнение предполагает законное применение НПД. Оно не подтверждает прежнее оформление.</p><div class="actions noPrint" style="margin-top:12px"><button class="subtle" data-go="fns">Как пояснить работу по ГПХ →</button></div></div>
+</div></div>
+<details class="box flow"><summary>Какие расходы ещё проверить</summary><p>Это оценка для двух совершеннолетних налоговых резидентов РФ без льгот и вычетов. Каждому сотруднику за день работы начисляется полная дневная ставка. Если в этот день назначены двое, ставка учитывается у каждого. НДФЛ оценён по ставке 13% без вычетов в пределах 2,4 млн ₽ в год на человека. Если у кого-то неполная смена, есть премии, работы в личный выходной или сверхурочные, сверьте табель и расчёт в зарплатной программе. Перенос общих выходных не делает каждый такой день оплачиваемым вдвойне при скользящем графике.</p>
+<p>Программа отдельно не считает отпускные, компенсации, больничные, подмены, кадровые расходы, НДС и предыдущие периоды. В режиме «На руки» начисление подбирается для нужной выплаты. Фактический результат по фиксированной ставке договора может немного отличаться из-за округления НДФЛ и предыдущих выплат. Здесь учтены только суммы выбранного месяца. Расчёт не включает доход, ранее выплаченный в текущем году. Итог следует сверить с налоговым регистром.</p>
+<p>В оценке УСН доход постоянный весь год. Для сравнения без сотрудников предполагается право полностью вычесть собственные взносы в пределах налога. Взносы за работников экстраполируются из выбранного месяца на год, при этом все взносы считаются уплаченными в этом году, а дополнительный 1% учитывается однократно в этом же году. Ставка и параметры налогов общие для всех месяцев. Если меняете их, расчёты прошлых месяцев также обновятся. Оценка не заменяет расчёт авансов по фактическим данным.</p></details>
+<div class="next"><button class="subtle" id="resetall">Сбросить калькулятор</button><button class="primary" data-go="contract">Как оформить договор →</button></div>
+</section>
+<section class="page" id="contract" hidden>
+<div class="intro"><div class="kicker">Трудовой договор · По одному на каждого</div><h1>Как оформить оператора ПВЗ</h1><p class="sub lead">Для постоянной работы с приёмом, выдачей и возвратами возьмите за основу бессрочный трудовой договор. Когда вы сами подменяете сотрудников, неполное рабочее время можно согласовать с каждым отдельно.</p></div>
+<div class="panel flow"><h2>Сначала разберите прошлые смены</h2>
+<p>Если исполнители уже работают у вас по ГПХ, сохраните договоры, переписку, акты, чеки и переводы. Оцените с трудовым юристом, с какого дня фактически начались трудовые отношения. Новая подпись не меняет прошлые периоды.</p>
+<details class="more"><summary>Что делать с действующими договорами</summary>
+<p>Если ГПХ был самостоятельным оказанием услуг, закройте его по реальным условиям, рассчитайтесь за услуги и оформите трудовой договор до начала новой работы. Не выплачивайте часть зарплаты от своего ИП чеками самозанятого. Снятие с НПД для работы с другими заказчиками не требуется.</p>
+<p>Если работа по сути уже была трудовой и продолжается, заказчик может признать отношения трудовыми по письменному заявлению исполнителя. Начало отношений тогда отсчитывается от фактического допуска. Оформите трудовой договор письменно не позднее трёх рабочих дней после признания, если суд не установил иное. Дату подписания указывайте настоящую. С бухгалтером проверьте корректировки отчётов, НДФЛ, взносов и прав на отпуск. После окончания отношений их признание трудовыми производится судом.</p>
+</details></div>
+<div class="panel flow"><h2>Что заполнить в договоре</h2>
+<ol><li><b>Данные сторон.</b> ФИО, ИНН и паспортные данные ИП, данные паспорта и ФИО работника, место и дата подписания, подписи. Отдельно укажите адрес ПВЗ, должность и дату начала работы.</li>
+<li><b>Условия работы.</b> Запишите трудовую функцию, место работы, условия труда по фактическим документам о спецоценке, обязательное соцстрахование. Для нового места до спецоценки опишите рабочее место и оборудование, после неё внесите уточнения. Укажите гарантии и характер работы, если применимы.</li>
+<li><b>График.</b> Зафиксируйте норму часов в неделю, рабочие и выходные дни, начало, окончание и перерыв. При неполном времени укажите конкретную продолжительность и режим. Если норму нельзя выдержать за день или неделю, установите суммированный учёт в надлежащем порядке и укажите учётный период.</li>
+<li><b>Оплата.</b> Запишите начисленную ставку в рублях, порядок доплат, премий и сроки выплат. В договоре не должно быть штрафов за опоздания, невыход или жалобы. Не переносите автоматически полную материальную ответственность или удержания за штрафы площадки.</li>
+<li><b>Отдых и гарантии.</b> Для обычного взрослого работника основной отпуск составляет 28 календарных дней. При неполном времени продолжительность основного отпуска сохраняется. Проверьте право на дополнительные гарантии.</li></ol>
+<div class="info"><b>Где взять форму.</b> Проверьте себя в <a href="https://rmsp.nalog.ru/">реестре МСП ФНС</a>. Если ИП относится к микропредприятиям и отказывается от части локальных актов по ст. 309.2 ТК РФ, используйте <a href="https://www.consultant.ru/document/cons_doc_LAW_204023/">типовую форму по постановлению № 858</a> и включите в неё регулируемые этими актами условия. В остальных случаях проверьте полный перечень по <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/2debf15d9e8f632d1a9626d60877f94e84c1cb7c/">ст. 57 ТК РФ</a>.</div></div>
+<div class="panel flow" id="draftWrap"><div class="between sectionhead"><h2>Пример пунктов с вашей ставкой</h2><button class="subtle" id="printdraft">Печать пунктов</button></div>
+<p class="small" style="margin-bottom:13px">Ставка и часы связаны с расчётом. Замените поля в квадратных скобках и удалите неподходящие варианты. Это фрагмент для переноса в полную форму.</p>
+<div id="draft" class="mono"></div>
+<div class="actions" style="margin-top:14px"><button class="primary" id="download">Скачать пункты в TXT</button><button class="subtle" data-go="calc">Изменить ставку</button></div>
+</div>
+<div class="panel flow"><h2>Как согласовать график без лишних рисков</h2><p>Если один человек обслуживает пункт с 09:00 до 21:00, а в другие дни выходят коллеги, проверьте вариант рабочей недели с выходными по скользящему графику. При сменной работе по ст. 103 ТК РФ действуют специальные правила, включая доведение графика до работников обычно минимум за месяц и запрет двух смен подряд.</p>
+<p>Для обычного работника ориентиры — не более 40 часов в неделю, непрерывный еженедельный отдых обычно от 42 часов. При суммированном учёте контролируйте норму за весь учётный период. Учитывайте открытие и закрытие ПВЗ, обязательные чек-листы, обучение и другую фактическую работу за пределами часов выдачи.</p>
+<p>Если сотрудник не может отойти и обязан обслуживать клиентов во время еды, не вычитайте это время как свободный перерыв. Организуйте возможность поесть в рабочее время и закрепите порядок. При настоящем неоплачиваемом перерыве от 30 минут до двух часов обеспечьте подмену.</p></div>
+<div class="next"><button class="primary" data-go="hire">Перейти к приёму →</button></div></section>
+
+<section class="page" id="hire" hidden>
+<div class="intro"><div class="kicker">Оформление у ИП</div><h1>Как принять двух сотрудников</h1><p class="sub lead">Имена сотрудников в ЕГРИП не добавляют. Работодателем выступаете вы как ИП. Оформите каждого у себя и передайте сведения о приёме в Социальный фонд России (СФР).</p></div>
+<div class="panel"><div class="between"><h2>Мой список действий</h2><div class="controls"><select id="person" aria-label="Для кого отмечать шаги"><option value="1">Сотрудник 1</option><option value="2">Сотрудник 2</option></select></div></div>
+<p class="sub">Отметки ведутся отдельно по каждому. Для сохранения после закрытия нажмите «Сохранить». Приложение не отправляет отчётность.</p>
+<div class="grid pair"><label class="field">Дата документа о приёме<input type="date" id="hiredate" min="2026-01-01" max="2027-12-31"></label><label class="field">Дата получения сведений для пособий<input id="infodate" type="date" min="2026-01-01" max="2027-12-31"></label></div>
+<div class="info" id="hireDates" aria-live="polite"></div><div class="between"><span id="score" class="small"></span><button id="clearChecks" class="subtle">Снять отметки</button></div>
+<div class="progress"><span id="meter"></span></div><div id="steps"></div></div>
+<div class="panel flow"><h2>Как передать ЕФС-1</h2><ol>
+<li>Возьмите действующую <a href="https://sfr.gov.ru/employers/lk_insurer/baza_znanij/efs_1">форму и порядок СФР</a>. В программе для сдачи отчётности выберите ИП, отчёт «ЕФС-1» и кадровое мероприятие «ПРИЕМ».</li>
+<li>Заполните титульный лист с ИНН, ФИО и регистрационным номером страхователя в СФР. В подразделе 1 раздела 1 укажите персональные данные работника, включая СНИЛС, в подразделе 1.1 — дату приёма, должность и код занятия по ОКЗ по фактическим обязанностям, реквизиты документа-основания и предусмотренные формой коды. Для неполного времени проверьте коды «НЕПД» и «НЕПН» по <a href="https://sfr.gov.ru/employers/general_information/reporting/faq_sub_1">пояснениям СФР</a>.</li>
+<li>Направьте сведения на обоих работников в территориальный орган СФР. Можно отправить через оператора электронной отчётности с квалифицированной электронной подписью. При численности до 10 застрахованных включительно допускается бумажная ЕФС-1. Сохраните положительный протокол или отметку о приёме. Если получили отказ, исправьте ошибки сразу.</li>
+<li>Первичная регистрация ИП как работодателя в СФР по трудовым договорам проходит по сведениям о приёме. Проверьте уведомление и тариф травматизма. Для обмена сведениями о пособиях настройте социальный электронный документооборот (СЭДО).</li>
+</ol><p class="note">Отдельно проверьте необходимость уведомления Роскомнадзора об обработке персональных данных, проведения медосмотров и иных процедур по условиям работы. Для иностранцев, несовершеннолетних и совместителей нужны дополнительные проверки. Этот список рассчитан на обычный приём взрослых граждан РФ по основному месту работы.</p></div>
+<div class="next"><button class="primary" data-go="payments">Посмотреть выплаты →</button></div></section>
+
+<section class="page" id="payments" hidden>
+<div class="between intro"><div><div class="kicker" id="payperiod"></div><h1>Кому и когда платить</h1></div><button data-go="calc" class="subtle">Изменить месяц и смены</button></div>
+<div class="warn empty" id="payError"></div>
+<div id="payResults">
+<p id="payMapping" class="sub empty"></p>
+<div class="panel flow"><h2>Переводы сотрудникам</h2><p class="small">За 1–15-е число платим 25-го, за оставшуюся часть месяца — 10-го следующего месяца. Ниже даты с переносами по федеральной пятидневке. Сверьте с графиком и банком. Для нового работника отдельно проверьте срок первой выплаты.</p>
+<div class="grid pair" id="transfers"></div><div id="splitFunds"></div>
+<div class="small">Показаны только начисления выбранного месяца. Например, выплата 10-го за предыдущий месяц отображается в разделе предыдущего месяца. Суммы ориентировочные, перед переводом сверьте их с расчётным листком.</div></div>
+<div class="panel flow"><h2>Деньги и отчёты по этому месяцу</h2>
+<p class="small">Сроки включительно. Уведомления и платежи по НДФЛ относятся к фактической дате перевода. Если выплатили раньше или позже, измените даты ниже.</p>
+<details class="more noPrint"><summary>Уточнить фактические даты выплат</summary><div class="grid pair"><label class="field">Первая часть<input type="date" id="dateA"></label><label class="field">Вторая часть<input type="date" id="dateB"></label></div><button class="subtle" id="normalDates">Вернуть даты по договору</button><p class="sub">Изменение даты пересчитывает сроки НДФЛ. Оно не меняет условия договора и не разрешает задержку зарплаты.</p></details>
+<div id="deadlineMsg" class="warn empty"></div><div id="events"></div></div>
+</div>
+<div class="panel flow"><h2>Порядок действий в банке и ФНС</h2>
+<ol><li><b>Сверьте табель.</b> Посчитайте время и причитающиеся доплаты каждому за 1–15-е число, затем за весь месяц. Первая выплата зависит от фактической работы за первую половину. При окончательном расчёте зачтите уже начисленную часть.</li>
+<li><b>Перечислите зарплату.</b> В банке ИП выберите зарплатный проект или зарплатный перевод на указанный работником счёт. Для обычной зарплаты проверьте <a href="https://www.consultant.ru/law/podborki/kod_dohoda_pri_perechislenii/">код вида дохода 1</a> в поле 20 платёжного поручения или в реестре. Удержите НДФЛ при каждой выплате. В назначении укажите зарплату, период и реквизиты трудового договора. При окончательном расчёте выдайте расчётный листок с начислениями, удержаниями и суммой на руки.</li>
+<li><b>Передайте уведомление.</b> В личном кабинете ИП или программе отчётности откройте «Уведомление об исчисленных суммах» (КНД 1110355). Для НДФЛ сложите удержанный налог по обоим людям и всем другим выплатам за тот же интервал. Проверьте год, период, КБК, ОКТМО и квитанцию. Зарплата НПД не облагается, чеки на неё не нужны.</li>
+<li><b>Пополните единый налоговый счёт (ЕНС).</b> Проведите единый налоговый платёж (ЕНП) со счёта ИП через банк или <a href="https://www.nalog.gov.ru/rn77/ens/">сервисы ФНС</a>. Учитывайте уже имеющийся остаток и другие обязательства. Одного перевода денег недостаточно, когда нужно подать уведомление или расчёт. Проверьте сальдо и списания.</li>
+<li><b>Взносы платите за свой счёт.</b> Их не вычитают из зарплаты. За периоды 2026 года взносы на травматизм перечисляйте отдельно в СФР. С начислений за январь 2027 года они идут через ЕНП в ФНС. Для декабря 2026 года проверьте переходные реквизиты в СФР.</li></ol>
+<details class="more"><summary>Все основные сроки и исключения</summary>
+<p><b>Зарплата.</b> Не реже чем каждые полмесяца и не позднее 15 календарных дней со дня окончания оплачиваемого периода. Если день выплаты выпадает на выходной или нерабочий праздник, платите накануне. Календарь и расчёт используют обычный порядок уведомлений без предварительных уведомлений на будущие периоды.</p>
+<p><b>НДФЛ.</b> С выплат 1–22-го уведомление подают до 25-го включительно, налог платят до 28-го включительно в этом же месяце. С 23-го до конца месяца сроки — 3-е и 5-е следующего месяца. За 23–31 декабря обе обязанности исполняют не позднее последнего рабочего дня года. Налоговые сроки, выпадающие на нерабочий день, обычно переносят на следующий рабочий день.</p>
+<p><b>Взносы.</b> Единые взносы платите до 28-го следующего месяца. За первый и второй месяцы квартала подайте уведомление до 25-го следующего месяца. За третий — своевременный расчёт по страховым взносам (РСВ). Для травматизма за 2026 год действует отдельный срок 15-го следующего месяца и раздел 2 ЕФС-1 за отчётный период до 25-го следующего месяца.</p>
+<p><b>Отчётность в ФНС.</b> Персонифицированные сведения о физлицах — ежемесячно до 25-го следующего месяца. За последний месяц квартала можно не дублировать данные, если принят РСВ с ними. РСВ — до 25-го числа после квартала. Расчёт 6-НДФЛ за I квартал, полугодие и девять месяцев — до 25-го числа следующего месяца, за год со справками — до 25 февраля. Следите за периодом фактической выплаты дохода.</p>
+<p>Календарь показывает события только в отношении выбранной зарплаты. По другим выплатам, кадровым изменениям, особым периодам стажа и собственным налогам ИП могут быть дополнительные отчёты и сроки. Платёжные реквизиты берите на день перевода.</p>
+</details></div>
+<div class="next"><button data-go="calc" class="subtle">Вернуться к расчёту</button><button class="primary" data-go="fns">Пояснения для ФНС →</button></div></section>
+<section class="page" id="fns" aria-labelledby="fnsTitle" hidden>
+  <div class="intro">
+    <div class="kicker">ПВЗ Ozon · Договоры с самозанятыми</div>
+    <h1 id="fnsTitle">Пояснения для налоговой</h1>
+    <p class="sub lead">Эта памятка относится к периоду работы по гражданско-правовым договорам (ГПХ). Зарплата и график из калькулятора сюда не переносятся.</p>
+  </div>
+
+  <div class="memo-layout">
+    <div class="memo-main">
+      <article class="panel" id="fnsExample">
+        <h2 class="memo-title"><span>01</span>Как объяснить порядок работы</h2>
+        <div class="warn" id="fnsCondition"><b>Сначала сверьте факты.</b> Пример подходит, только если исполнители действительно выбирали даты, а расчёты и условия работы совпадали с описанием. Если вы назначали обязательные смены или контролировали работу, укажите, как это происходило.</div>
+        <blockquote class="memo-speech" id="fnsSpeech">
+          <p>Я индивидуальный предприниматель. В проверяемый период я вёл пункт выдачи заказов Ozon. Для обслуживания пункта я привлекал двух исполнителей, зарегистрированных как плательщики налога на профессиональный доход (НПД).</p>
+          <p>Каждый исполнитель самостоятельно выбирал удобные для него дни. Конкретные даты мы согласовывали вместе.</p>
+          <p>Пункт работал с 09:00 до 21:00 по условиям Ozon. Требования к качеству обслуживания определяли стандарты маркетплейса.</p>
+          <p>Фиксированного месячного оклада в договорах не было. Вознаграждение мы рассчитывали по числу фактически отработанных смен. Основанием для расчётов служили акты оказанных услуг.</p>
+          <p>При выборе гражданско-правовых договоров я исходил из того, что исполнители сами выбирали даты, а сумма вознаграждения зависела от объёма оказанных услуг.</p>
+        </blockquote>
+        <div class="actions memo-actions">
+          <button type="button" class="primary" id="copySpeech">Скопировать пример</button>
+          <button type="button" class="subtle" id="downloadMemo">Вся памятка в TXT</button>
+        </div>
+        <p id="copyStatus" class="small empty noPrint" role="status"></p>
+      </article>
+
+      <article class="panel" id="fnsQuestions">
+        <div class="between">
+          <h2 class="memo-title"><span>02</span>Вопросы инспектора</h2>
+          <button class="subtle" id="toggleQuestions" type="button">Раскрыть все</button>
+        </div>
+        <p class="sub" id="answerHint">Ниже приведены примеры ответов. Для каждого исполнителя проверьте договор и то, как вы работали на практике.</p>
+        <details class="faq" open>
+          <summary>Почему у вас установлен график работы?</summary>
+          <blockquote>Режим работы пункта с 09:00 до 21:00 установил Ozon. Исполнители выбирали удобные для них дни и согласовывали их со мной.</blockquote>
+          <p><b>Что проверить.</b> Найдите условия Ozon для вашей точки и сообщения о выборе дат. Расскажите, кто составлял график и мог ли человек его менять.</p>
+        </details>
+        <details class="faq">
+          <summary>Почему вы платили дважды в месяц, как зарплату?</summary>
+          <blockquote>В договорах мы согласовали два расчёта в месяц. Сумма каждой выплаты зависела от количества смен за соответствующий период.</blockquote>
+          <p><b>Что проверить.</b> Сопоставьте условия договора с датами, актами и суммами переводов. Если платили одинаковые суммы вне зависимости от смен, объясните причину.</p>
+        </details>
+        <details class="faq">
+          <summary>Почему вы не удерживали НДФЛ и не начисляли страховые взносы?</summary>
+          <blockquote>На момент расчётов я исходил из того, что исполнители применяли НПД и доход от этих услуг подпадал под этот режим. По каждой выплате я могу уточнить, какие документы у меня есть.</blockquote>
+          <p><b>Что проверить.</b> Сверьте статус на дату каждой выплаты, применимость НПД к этому доходу и наличие чека. Если чека нет или его аннулировали, сообщите об этом и разберите выплату с бухгалтером.</p>
+        </details>
+        <details class="faq">
+          <summary>Зачем в договорах предусмотрены штрафы?</summary>
+          <blockquote>В договорах мы предусмотрели ответственность за нарушение согласованных обязательств. Я сам отвечал перед Ozon за соблюдение режима работы пункта.</blockquote>
+          <p><b>Применяли ли вы штрафы?</b> Ответьте по фактам. Если применяли, уточните, за что, когда и в каком размере. Сверьте пункт договора, переписку и фактическую сумму перевода.</p>
+        </details>
+        <details class="faq">
+          <summary>Мог ли исполнитель отказаться от смены?</summary>
+          <blockquote>До согласования конкретной даты исполнитель сам решал, готов ли он в этот день оказывать услуги.</blockquote>
+          <p><b>Что уточнить.</b> Отдельно расскажите, что происходило после согласования даты. Если требовалось искать замену или отказ имел последствия, укажите это.</p>
+        </details>
+        <details class="faq">
+          <summary>Почему вы выбрали именно договоры ГПХ?</summary>
+          <blockquote>Я учитывал, что исполнители самостоятельно выбирали даты, не получали гарантированную месячную сумму и были зарегистрированы как плательщики НПД.</blockquote>
+          <p><b>Что проверить.</b> Кто давал указания в течение дня, следил за выполнением работы и определял обязанности? Опишите реальный порядок, даже если в договоре он изложен иначе.</p>
+        </details>
+      </article>
+
+      <article class="panel" id="fnsProtocol">
+        <h2 class="memo-title"><span>03</span>Если нужно уточнить ответ</h2>
+        <p class="sub">Если вы не помните сумму, дату или условие договора, не угадывайте.</p>
+        <blockquote class="memo-speech">Чтобы ответить точно, мне нужно сверить документы, переписку и расчёты за этот период. После проверки я смогу дать пояснения.</blockquote>
+        <div class="info"><b>Перед подписанием протокола</b>
+          <p>Прочитайте протокол полностью. Проверьте даты, суммы и запись ваших ответов. Если что-то изложено неточно, укажите конкретное место и предложите исправление.</p>
+          <p>По <a href="https://nalog.garant.ru/fns/nk/bab13c3f029f87b90e0f9dad5e0f916b/">п. 3 ст. 99 НК РФ</a> участники действия налогового контроля и присутствовавшие при нём лица вправе сделать замечания. Их должны внести в протокол или приобщить к делу.</p>
+        </div>
+      </article>
+    </div>
+
+    <aside class="memo-side" aria-label="Подготовка к разговору">
+      <section class="panel noPrint" id="fnsChecklist">
+        <h2>Что сверить до встречи</h2>
+        <p class="sub">Отметьте, какие материалы вы уже проверили по каждому человеку.</p>
+        <div id="fnsPeople" class="memo-people" role="group" aria-label="Выберите исполнителя">
+          <button data-executor="0" aria-pressed="true" type="button">Исполнитель 1</button>
+          <button data-executor="1" aria-pressed="false" type="button">Исполнитель 2</button>
+        </div>
+        <div class="between"><span id="fnsCount" class="small" role="status"></span><button class="memo-reset" id="clearDocs" type="button">Снять отметки</button></div>
+        <div class="progress" aria-hidden="true"><span id="fnsMeter"></span></div>
+        <div id="fnsDocs">
+          <label><input type="checkbox" value="contract"><span>Договор и приложения<small>Обязанности, оплата, порядок отказа и ответственность.</small></span></label>
+          <label><input type="checkbox" value="schedule"><span>График и переписка<small>Кто предлагал даты и как согласовывали замены.</small></span></label>
+          <label><input type="checkbox" value="ozon"><span>Условия Ozon<small>Режим работы именно этого пункта и стандарты обслуживания.</small></span></label>
+          <label><input type="checkbox" value="payments"><span>Акты и переводы<small>Даты, объём услуг и суммы по каждому периоду.</small></span></label>
+          <label><input type="checkbox" value="npd"><span>Статус НПД и чеки<small>Статус на дату выплаты, сумма и действительность чека.</small></span></label>
+        </div>
+        <p class="sub">Нажмите «Сохранить», чтобы записать отметки для этого ПВЗ. Загружать документы не нужно.</p>
+      </section>
+      <section class="panel flow" id="fnsRules">
+        <h2>Когда нужна проверка</h2>
+        <p><b>Характер работы.</b> Обязательный график, постоянная работа под вашим управлением и регулярные выплаты могут указывать на трудовые отношения. Даже если даты выбирали сами исполнители, оцените все обстоятельства вместе.</p>
+        <p><b>Право на НПД.</b> Доходы от услуг по ГПХ для текущего работодателя или бывшего работодателя, если после увольнения прошло меньше двух лет, под НПД не подпадают.</p>
+        <p><b>Подтверждение оплаты.</b> Чтобы не начислять страховые взносы на выплаты физлицу без статуса ИП, проверьте, что доход подпадает под НПД и у вас есть чек на эту выплату. Акт сам по себе чек не заменяет.</p>
+        <div class="note">Если факты расходятся с документами, разберите прошлые периоды с бухгалтером и специалистом по трудовому праву.</div>
+        <a class="memo-link" href="https://npd.nalog.ru/check-status/">Проверить статус НПД на сайте ФНС ↗</a>
+      </section>
+    </aside>
+  </div>
+  <div class="next">
+    <button class="subtle" data-go="contract">К трудовому договору</button>
+    <button class="primary" data-go="calc">Вернуться к расчёту</button>
+  </div>
+</section>
+
+<details class="box flow sourcegroup" id="references"><summary>Нормы, разъяснения и сервисы</summary>
+<p>Параметры расчёта относятся к 2026 и 2027 годам. Перед оформлением уточните актуальные формы, сроки и региональный минимум. Для перехода по ссылкам нужен интернет.</p>
+<h3>Пояснения для налоговой</h3>
+<div id="fnsSources">
+  <a href="https://npd.nalog.ru/check-status/">ФНС · Статус НПД на выбранную дату</a>
+  <a href="https://www.nalog.gov.ru/rn73/news/activities_fts/16622818/">ФНС · Признаки трудовых отношений</a>
+  <a href="https://www.nalog.gov.ru/rn10/news/activities_fts/13093317/">ФНС · НДФЛ, чеки и страховые взносы</a>
+  <a href="https://npd.nalog.ru/faq/">ФНС · Вопросы о НПД</a>
+  <a href="https://www.consultant.ru/document/cons_doc_LAW_311977/27164c06aa904117df15dede95fb55764e9054e7/">Закон № 422-ФЗ, ст. 6 · Какие доходы исключены</a>
+  <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/823fdde09a529d3735916aa9fc1fe8d29ee04afb/">ТК РФ, ст. 15 · Трудовые отношения</a>
+  <a href="https://nalog.garant.ru/fns/nk/bab13c3f029f87b90e0f9dad5e0f916b/">НК РФ, ст. 99 · Замечания к протоколу</a>
+</div>
+<h3>Трудовой договор и приём</h3><div id="lawLinks"></div>
+<h3>Формы СФР и действия ИП</h3><div id="sfrLinks"></div>
+<h3>Как считаются налоги и взносы</h3>
+<a href="https://www.nalog.gov.ru/rn64/news/activities_fts/16654690/">ФНС · Ставки НДФЛ</a>
+<a href="https://www.nalog.gov.ru/rn77/news/activities_fts/16577139/">ФНС · Тарифы взносов</a>
+<a href="https://www.nalog.gov.ru/rn91/ifns/ifns_simph/info/16608587/">ФНС · Авансы по УСН</a>
+<h3>Расчёты и сроки</h3><div id="taxLinks"></div></details>
+<footer class="noPrint">Московская область · ИП на УСН 6% · 2026–2027
+  <p>Перед выходом нажмите «Сохранить». Расчёт и отметки хранятся в базе выбранного ПВЗ. Сохраните изменения перед сворачиванием, если включён PIN.</p>
+</footer>
+</div>
+</section>`;
+
+// src/usn/calculator.js
+function mountCalculator(panel, scroller, point, firstPage, commit) {
+  const $ = id => panel.querySelector('#' + id);
+  const all = selector => Array.from(panel.querySelectorAll(selector));
+  const value = id => $(id).value;
+  const num = id => Number(value(id));
+  const months='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+  const gen='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+  const names = ['ИП', 'Сотрудник 1', 'Сотрудник 2', 'Закрыто', 'Оба сотрудника'];
+  const shortNames = ['ИП', '№1', '№2', '–', '1+2'];
+  const fmt=(n,d=2)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
+  const rub=n=>fmt(n)+' ₽',rounded=n=>fmt(Math.round(n))+' ₽', sign=n=>(n>=.5?'+':'')+rounded(n);
+  const pluralRules = new Intl.PluralRules('ru');
+  const plural = number => ({one: 'смена', few: 'смены', many: 'смен'})[pluralRules.select(number)];
+  const jointLabel = number => ({
+    one: 'общий день', few: 'общих дня', many: 'общих дней'
+  })[pluralRules.select(number)];
+  const cents = usnPayroll.round;
+  const sum=(list,fn)=>cents(list.reduce((t,v)=>t+fn(v),0));
+  const line=(a,b,t=false)=>'<div class="line'+(t?' total':'')+'"><span>'+a+'</span><b>'+b+'</b></div>';
+  const put=(id,t)=>{$(id).innerHTML=t};
+  const write=(id,t)=>{$(id).textContent=t};
+  const idate=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+  const shift=(a,n)=>new Date(a.getTime()+n*86400000);
+  const key=d=>d.toISOString().slice(0,10);
+  const from=str=>new Date(str+'T00:00:00Z');
+  const mm=d=>d.getUTCMonth()+1,yy=d=>d.getUTCFullYear(),dd=d=>d.getUTCDate();
+  const nice=(d,full=true)=>dd(d)+' '+gen[mm(d)-1]+(full?' '+yy(d):'');
+  const last=(y,m)=>dd(idate(y,m+1,0));
+  const stamp=d=>mm(d)*100+dd(d);
+  const festive = d => usnPayroll.festive(mm(d), dd(d));
+  const off={2026:[109,309,511,1231],2027:[222,503,510,614,1105,1231]};
+  const shorter={2026:[430,508,611,1103],2027:[220,430,611,1103]};
+  function work(date) {
+    if (yy(date) === 2027 && stamp(date) === 220) return true;
+    return !festive(date) && !(off[yy(date)] || []).includes(stamp(date))
+      && ![6, 0].includes(date.getUTCDay());
+  }
+
+  function adjust(date, direction = 1) {
+    while (!work(date)) date = shift(date, direction);
+    return date;
+  }
+
+  function later(date, days) {
+    while (days > 0) {
+      date = shift(date, 1);
+      if (work(date)) days--;
+    }
+    return date;
+  }
+
+  function norm(year, month) {
+    let hours = 0;
+    for (let day = 1; day <= last(year, month); day++) {
+      const date = idate(year, month, day);
+      if (work(date)) hours += shorter[year].includes(stamp(date)) ? 7 : 8;
+    }
+    return hours;
+  }
+
+  function ndflDates(date) {
+    const y = yy(date);
+    const m = mm(date);
+    if (dd(date) <= 22) return [adjust(idate(y, m, 25)), adjust(idate(y, m, 28))];
+    if (m === 12) {
+      const end = adjust(idate(y, 12, 31), -1);
+      return [end, end];
+    }
+    return [adjust(idate(y, m + 1, 3)), adjust(idate(y, m + 1, 5))];
+  }
+
+  const todos=[
+  ['Проверить, как фактически началась работа','Разберите прежний ГПХ и согласуйте дату начала, функцию оператора, ставку и график. Для продолжающихся трудовых отношений важна фактическая дата допуска. См. раздел «Договор».'],
+  ['Собрать документы','Проверьте паспорт, документ о регистрации в системе индивидуального учёта со СНИЛС, трудовую книжку и/или сведения о трудовой деятельности, если применимо. Для военнообязанных и призывников — документы воинского учёта. Документы о квалификации требуются, если этого требует работа. Получите заявление с реквизитами для зарплаты.'],
+  ['Подготовить рабочее место и правила','До подписания ознакомьте работника под подпись с применимыми локальными актами и коллективным договором, если он есть. Проверьте охрану труда, инструктажи, обучение и спецоценку условий труда. Организуйте обязательный предварительный медосмотр, если он нужен.'],
+  ['Подписать трудовой договор','Оформите два экземпляра на бумаге до планового начала работы. Передайте один человеку, а на вашем экземпляре получите подпись о получении. Приказ о приёме можно оформить по договору. Если ведёте бумажную трудовую книжку, внесите требуемую запись.'],
+  ['Отправить ЕФС-1 и проверить приём','Срок — не позднее рабочего дня после оформления документа или принятия решения о приёме. Не ждите первого выхода, если документ издан раньше. Сохраните подтверждение приёма СФР. Подробный порядок ниже.'],
+  ['Передать сведения для пособий','Получите сведения о застрахованном лице. Направьте их в СФР через СЭДО не позднее трёх рабочих дней после получения. Проверьте ответ.'],
+  ['Включить сотрудника в расчёт зарплаты','Заведите карточку у себя в программе учёта. Внесите данные договора, график и реквизиты. Организуйте учёт фактически отработанного времени, отпусков и выплат. Подключите сдачу отчётности в ФНС и СФР.']
+  ];
+  const personal = shiftEstimate.rules(point.data);
+  let mode = 2;
+  let autoIncome = true;
+  let monthIncome = null;
+  let paint = 1;
+  let periods = {};
+  let people = [null, {}, {}];
+  let current = '';
+  let draft = '';
+  let selected = 'calc';
+
+  const common = ['yr', 'mo', 'pay', 'hours', 'income', 'npd', 'risk'];
+  const more = ['extra10', 'extra11', 'extra20', 'extra21'];
+  const yr = () => num('yr');
+  const mo = () => num('mo');
+  const period = () => yr() + '-' + mo();
+  const record = () => periods[current];
+
+  const activePlan = () => usnSchedule.plan(record());
+
+  function newMonth(year, month) {
+    return {
+      plan: usnSchedule.alternate(last(year, month)),
+      add: ['0','0','0','0'],
+      dates: ['',''],
+      staff: []
+    };
+  }
+
+  function standard() {
+    return [adjust(idate(yr(), mo(), 25), -1), adjust(idate(yr(), mo() + 1, 10), -1)];
+  }
+
+  function setDates() {
+    const defaults = standard();
+    ['dateA', 'dateB'].forEach((id, i) => {
+      $(id).min = key(idate(yr(), mo(), i === 0 ? 16 : last(yr(), mo()) - 3));
+      $(id).max = key(idate(yr(), mo() + 1, i === 0 ? 10 : 28));
+      $(id).value = record().dates[i] || key(defaults[i]);
+    });
+  }
+
+  function openMonth() {
+    const continueJoint = Boolean(record()?.joint);
+    current = period();
+    if (!periods[current]) {
+      periods[current] = newMonth(yr(), mo());
+      if (continueJoint) usnSchedule.select(record(), true);
+    }
+    loadIncome();
+    paint = record().joint ? 4 : 1;
+    more.forEach((id, i) => { $(id).value = record().add[i]; });
+    setDates();
+    renderDays();
+    recalc();
+  }
+
+  function updatePlan() {
+    change();
+    renderDays();
+    recalc();
+  }
+
+  function switchSchedule(joint) {
+    if (Boolean(record().joint) === joint) return;
+    usnSchedule.select(record(), joint);
+    paint = joint ? 4 : 1;
+    updatePlan();
+  }
+
+  function fillSchedule() {
+    const row = record();
+    const length = activePlan().length;
+    const first = paint === 2 ? 2 : 1;
+    const next = row.joint ? Array(length).fill(4) : usnSchedule.alternate(length, first);
+    const question = row.joint
+      ? 'Назначить обоих сотрудников на каждый день месяца?'
+      : 'Чередовать сотрудников через день, начиная с №' + first + '?';
+    if (!confirm(question + ' Изменится только график в выбранном режиме за ' +
+        months[mo() - 1].toLowerCase() + ' ' + yr() + '. Доплаты и даты выплат сохранятся.')) return;
+    usnSchedule.assign(row, next);
+    paint = row.joint ? 4 : first;
+    updatePlan();
+  }
+
+  function renderDays() {
+    showMapping();
+    const joint = Boolean(record().joint);
+    const plan = activePlan();
+    const buttons = joint ? [1, 2, 4, 0, 3] : [1, 2, 0, 3];
+    $('singleSchedule').setAttribute('aria-pressed', String(!joint));
+    $('jointSchedule').setAttribute('aria-pressed', String(joint));
+    write('fillSchedule', joint ? 'Весь месяц вдвоём' : 'Чередовать 1/1');
+    write('shiftHint', joint
+      ? 'Выберите «Оба сотрудника» и нажмите на общие даты. За день с отметкой 1+2 каждый получит полную смену.'
+      : 'Выберите, кто начнёт месяц, и нажмите «Чередовать 1/1». Отдельные дни можно менять вручную.');
+
+    const count = code => plan.filter(value => usnSchedule.includes(value, code)).length;
+    put('legend', buttons.map(code => `
+      <button type="button" class="c${code}" data-brush="${code}" aria-pressed="${paint === code}">
+        <span>${names[code]}</span><b>${count(code)}</b>
+      </button>`).join(''));
+    const total = count(1) + count(2);
+    const jointDays = count(4);
+    const modeLabel = joint ? 'Вдвоём' : 'По очереди';
+    write('shiftSummary', modeLabel + ' · ' + total + ' ' + plural(total) +
+      (joint ? ' · ' + jointDays + ' ' + jointLabel(jointDays) : ''));
+
+    const blanks = (idate(yr(), mo(), 1).getUTCDay() + 6) % 7;
+    const days = plan.map((code, index) => {
+      const date = idate(yr(), mo(), index + 1);
+      const holiday = festive(date);
+      const title = nice(date) + ', ' + names[code] + (holiday ? ', праздник' : '');
+      return `<button type="button" class="day c${code}${holiday ? ' fest' : ''}"
+        data-day="${index}" aria-label="${title}">${index + 1}<small>${shortNames[code]}</small></button>`;
+    });
+    put('calendar', '<div></div>'.repeat(blanks) + days.join(''));
+  }
+
+  function go(where) {
+    selected = ui.usnPage = where;
+    all('.page').forEach(el => { el.hidden = el.id !== where; });
+    all('nav button').forEach(el => el.setAttribute('aria-current', String(el.dataset.go === where)));
+    write('copyStatus', '');
+    scroller.scrollTop = 0;
+    const heading = $(where).querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+  }
+
+  function printPage(onlyDraft = false) {
+    panel.classList.toggle('onlyDraft', onlyDraft);
+    if (!onlyDraft) preparePrint();
+    try {
+      window.print();
+    } catch {
+      finishPrint();
+      toast('Печать в этом браузере недоступна');
+    }
+  }
+
+  function loadPerson(){
+   let p=people[num('person')];$('hiredate').value=p.hire||'';$('infodate').value=p.info||'';
+   put('steps',todos.map(([label,txt],i)=>'<div class="step"><input type="checkbox" id="step'+i+'" data-ck="'+i+'" '+(p[i]?'checked':'')+'><div><label for="step'+i+'">'+(i+1)+'. '+label+'</label><p class="small">'+txt+'</p></div></div>').join(''));
+   progress()
+  }
+  function progress(){
+   const p=people[num('person')],done=todos.filter((_,i)=>p[i]).length;
+   $('meter').style.width=(done/todos.length*100)+'%';write('score','Готово '+done+' из '+todos.length);
+   const deadline=(id,k)=>{if(!value(id))return 'укажите дату выше';if(!$(id).checkValidity())return 'выберите дату в 2026 или 2027 году';
+   const dt=later(from(value(id)),k);return nice(dt)+(yy(dt)>2027?' · предварительно, уточните переносы':'')};
+   put('hireDates','<b>ЕФС-1 о приёме</b> — '+deadline('hiredate',1)+'<br><b>Сведения для пособий</b> — '+deadline('infodate',3)+'<br><small>Сроки рассчитаны по пятидневке. При другом рабочем календаре безопаснее отправить сведения в день оформления.</small>');
+  }
+  function makeDraft(g,h){
+   const b=Math.round((12-h)*60);
+   const rest=b?'Перерыв для отдыха и питания с [чч:мм] до [чч:мм], '+b+' мин., в рабочее время не включается. На этот период работник свободен от обязанностей.':'Если по условиям работы предоставить свободный перерыв невозможно, работодатель обеспечивает возможность отдыха и приёма пищи в рабочее время [указать место и порядок, закрепить в правилах].';
+   draft=[
+   'Пункты для трудового договора оператора ПВЗ',
+   'Рабочий образец. Не является полным договором. Уточнить индивидуальные условия и заполнить пропуски.',
+   '1. Работник принимается к индивидуальному предпринимателю [ФИО] на должность оператора пункта выдачи заказов по адресу [населённый пункт и адрес]. Договор заключён на неопределённый срок. Дата начала работы [дата]. Работа является основной.',
+   '2. Работник принимает и размещает отправления, выдаёт заказы клиентам, оформляет возвраты, ведёт учёт операций и обеспечивает порядок в зоне обслуживания.',
+   '3. Работнику устанавливается [полное или неполное] рабочее время, [число] часов в неделю. Рабочие и выходные дни чередуются [указать порядок и график]. Начало работы в 09:00, окончание в 21:00. '+rest+' Продолжительность работы за полный выход составляет '+fmt(h)+' ч. [Указать порядок учёта и, если применяется суммированный учёт, его период.]',
+   '4. Дневная тарифная ставка за полную рабочую смену составляет '+g.toFixed(2).replace('.',',')+' руб. до удержания НДФЛ. Оплата производится за фактически отработанное время. Компенсационные и стимулирующие выплаты [указать виды, размеры, условия либо применимые положения]. Работа в нерабочие праздничные дни оплачивается в порядке ст. 153 ТК РФ.',
+   '5. Заработная плата перечисляется на указанный работником банковский счёт. За период с 1-го по 15-е число выплата производится 25-го числа текущего месяца. За период с 16-го по последнее число месяца окончательный расчёт производится 10-го числа следующего месяца. При совпадении дня выплаты с выходным или нерабочим праздничным днём выплата производится накануне.',
+   '6. Ежегодный основной оплачиваемый отпуск составляет 28 календарных дней. [Проверить право на удлинённый и дополнительный отпуск.] Работник подлежит обязательному социальному страхованию в соответствии с законодательством РФ.',
+   'Для завершения заполните все условия по ст. 57 ТК РФ, в том числе сведения о сторонах, условиях труда на рабочем месте, гарантиях, месте и дате заключения. Подпишите полную форму с каждым сотрудником отдельно.'
+   ].join('\n\n');
+   write('draft',draft);$('download').disabled=$('printdraft').disabled=false
+  }
+
+  function invalidate(message){
+   write('shiftMoney',message);
+   write('msg',message);write('payError',message+' Исправьте данные в разделе «Расчёт».');
+   $('hero').hidden=true;$('payResults').hidden=true;
+   for(let id of ['workers','usn','comparison','rateInfo','checks'])write(id,'');
+   draft='';write('draft','Сначала проверьте значения в разделе «Расчёт».');$('download').disabled=$('printdraft').disabled=true;
+   all('.opt strong').forEach(el=>el.textContent='—')
+  }
+  function recalc(){
+   const y=yr(),m=mo(),p=activePlan(),gross=num('pay'),h=num('hours'),risk=num('risk');
+   write('incomeNote','');
+   write('payperiod',months[m-1]+' '+y+' · Зарплата и отчёты');
+   if(['pay','risk',...more].some(id=>!$(id).checkValidity()||!value(id))){
+   all('#calc details').forEach(d=>{if(d.querySelector('input:invalid'))d.open=true});
+   return invalidate('Проверьте выделенные поля. Ставка от 1 до 20 000 ₽, взносы на травматизм от 0 до 15%, доплаты от 0 до 200 000 ₽.')}
+   const rates=[gross,cents(gross*(1-num('npd')/100)/.87),cents(gross/.87)],g=rates[mode];
+
+   const shifts = usnSchedule.shifts(p, day => festive(idate(y, m, day)));
+   const newTaxYear = Boolean(value('dateA') && value('dateB') &&
+     value('dateA').slice(0, 4) !== value('dateB').slice(0, 4));
+   const payroll = (rate, method) => [1, 2].map(id => usnPayroll.employee({
+     targetNet: method === 2 ? gross : null,
+     id, rate, shifts, hours: h, risk, newTaxYear,
+     extras: [num('extra' + id + '0'), num('extra' + id + '1')]
+   }));
+   const budget = employees => usnPayroll.budget(employees, {
+     year: y, monthlyIncome: num('income'), oldRate: gross
+   });
+   const list = payroll(g, mode);
+
+   if(list.some(x=>x.gross>200000))return invalidate('У одного из сотрудников начисления выше 200 000 ₽ за месяц. Для точного расчёта проверьте годовую базу НДФЛ и взносов в зарплатной программе.');
+   const invalidIncome = !autoIncome && (!value('income') || !$('income').checkValidity());
+   const incomeAmount = autoIncome ? monthIncome : invalidIncome ? null : num('income');
+   const knownIncome = incomeAmount !== null;
+   const annualOk = knownIncome && incomeAmount <= 1200000;
+   const source = autoIncome ? 'из «Финансов»' : 'введён вручную';
+   const selectedStaff = usnSchedule.staff(record());
+   const peopleForSummary = list.map(person => {
+     const emp = point.data.employees.find(e => e.id === selectedStaff[person.id - 1]);
+     return { ...person, name: emp?.name || names[person.id] };
+   });
+   put('shiftMoney', shiftEstimate.breakdown({
+     people: peopleForSummary, income: { amount: incomeAmount, rate: 6 },
+     risk, source, scenario: true
+   }));
+   write('incomeNote', knownIncome ? 'Доход для УСН · ' + rub(incomeAmount) + ' · ' + source :
+     invalidIncome ? 'Проверьте доход. Введите от 0 до 1 200 000 ₽ или нажмите «Доход из финансов».' :
+     'Поступлений за месяц пока нет. Зарплата и взносы уже считаются.');
+   $('usePersonal').hidden = mode === 2 && gross === personal.net && risk === personal.risk && autoIncome;
+   const t=budget(list);write('msg','');write('payError','');$('hero').hidden=false;$('payResults').hidden=false;
+   all('.opt').forEach((el,i)=>{el.setAttribute('aria-pressed',String(i===mode));el.querySelector('strong').textContent=rub(cents(rates[i]*.87))});
+   const count = list[0].n + list[1].n;
+   put('hero', '<div class="mini">Зарплата и взносы за двоих</div>' +
+     '<strong class="big">' + rub(t.cost) + '</strong>' +
+     '<small>' + months[m-1] + ' ' + y + ' · ' + count + ' ' + plural(count) + ' · без УСН</small>' +
+     '<div>' + line('Сотрудникам на руки', rub(t.net)) +
+     line('НДФЛ и взносы', rub(cents(t.tax + t.sv + t.acc))) + '</div>');
+   const baseInfo = mode === 2
+     ? 'За одну обычную смену каждый получает ' + rub(gross) +
+       ' на руки. Начисление до налога за одну смену — около ' + rub(g) + '.'
+     : 'Ставка до налога — ' + rub(g) + ' за смену, в среднем ' + rub(cents(g/h)) + ' в час.';
+   write('rateInfo', baseInfo + (h === 12 ? ' Проверьте время отдыха и питания.' : ' Уточните, кто подменит сотрудника в перерыв.'));
+   put('workers', list.map(x => {
+     const extras = cents(num('extra'+x.id+'0') + num('extra'+x.id+'1'));
+     const components = mode === 2
+       ? line('За смены на руки', rub(cents(x.n * gross))) +
+         line('За праздники дополнительно на руки', rub(cents(x.hol * gross)))
+       : line('За смены до налога', rub(cents(x.n*g))) + line('Доплата за праздники', rub(cents(x.hol*g)));
+     return '<div class="stack"><div class="tile"><div class="between"><h3>' + names[x.id] +
+       '</h3><span class="tag">' + x.n + ' ' + plural(x.n) + ' · ' + fmt(x.hours) + ' ч</span></div>' +
+       components + (extras ? line('Прочие доплаты до налога', rub(extras)) : '') +
+       line('Начислено до налога', rub(x.gross)) + line('НДФЛ из зарплаты', rub(x.tax)) +
+       line('Перевести сотруднику', rub(x.net), true) + line('Взносы за счёт ИП', rub(cents(x.sv+x.acc))) +
+       '</div></div>';
+   }).join(''));
+   if (!knownIncome) {
+     write('usn', 'Чтобы оценить УСН и возможное уменьшение налога, добавьте поступление в «Финансы» или укажите доход вручную.');
+   } else if (!annualOk) {
+     write('usn', 'Поступления выше 1 200 000 ₽ в месяц. Сравнение за год выходит за пределы модели. Проверьте условия применения УСН.');
+   } else {
+   put('usn',line('Выплаты по прежней ставке',rub(t.base))+line('Изменение до учёта УСН',sign(t.cost-t.base))+line('Изменение УСН за месяц',sign((t.after-t.before)/12))+line('Итоговая разница за месяц',sign(t.diff),true)+'<details class="more"><summary>Как получилась сумма</summary>'+line('Доход ИП за год',rounded(t.inc))+line('УСН 6% до уменьшения',rounded(t.inc*.06))+line('Взносы ИП за себя',rounded(t.own))+line('УСН без работников',rounded(t.before))+line('УСН с сотрудниками',rounded(t.after))+'<p class="sub">С работниками общий вычет не превышает половины налога. За себя учтены фиксированные взносы и 1% от годового дохода свыше 300 000 ₽. Период сравнения — 12 таких месяцев. В реальности число праздничных выходов меняется.</p></details>');
+   }
+   const namesOpt=['Ставка до НДФЛ','Как раньше после НПД','Вся ставка на руки'];
+   put('comparison',rates.map((r,i)=>{
+   const option = payroll(r, i);
+   const alt = budget(option);
+   if (option.some(row => row.gross > 200000)) return '<p class="sub">'+namesOpt[i]+' · проверьте годовую базу НДФЛ.</p>';
+   return '<div class="stack"><div class="tile"><b>'+namesOpt[i]+'</b>'+line('Ставка в договоре',rub(r))+line('Зарплата и взносы',rub(alt.cost))+(annualOk ? line('Разница с учётом УСН',sign(alt.diff),true) : '')+'</div></div>'}).join(''));
+   let alerts=[];
+   for(const x of list){
+   if(x.hours>norm(y,m))alerts.push(names[x.id]+' превышает норму полной пятидневки за месяц. Проверьте график и норму за учётный период.');
+   if(x.n>0&&x.n*g<(y===2026?27800:28935))alerts.push(names[x.id]+'. Сверьте оплату с минимумом с учётом режима работы и выполнения нормы.');
+   if(usnSchedule.hasLongRun(p, x.id))alerts.push(names[x.id]+'. Семь или более выходов подряд. Проверьте еженедельный отдых.');
+   }
+   if(list.some(x=>x.hol))alerts.push('Учтена двойная дневная ставка в праздники. Если работник выбрал другой день отдыха, пересчитайте оплату отдельно.');
+   if(p.some((v,i)=>[1,2,4].includes(v)&&(shorter[y].includes(stamp(idate(y,m,i+1)))||festive(idate(y,m,i+2))&&!festive(idate(y,m,i+1)))))alerts.push('Есть предпраздничные выходы. Проверьте сокращение смены или компенсацию переработки отдельно.');
+   if(!list[0].n||!list[1].n)alerts.push('Не у всех назначены смены. Ноль по календарю не отменяет гарантий по действующему трудовому договору.');
+   put('checks',alerts.map(a=>'<p>'+a+'</p>').join(''));
+   write('norm','Норма 40-часовой пятидневки — '+norm(y,m)+' ч. '+(y===2026?'Минимум по соглашению Московской области на полную норму — 27 800 ₽ для охваченных им работодателей.':'Федеральный МРОТ — 28 935 ₽. Перед выплатой проверьте действующее соглашение Московской области. Региональный минимум может быть выше.')+' Календарь не проверяет все требования к графику.');
+   makeDraft(g,h);renderPay(list,t)
+  }
+  function renderPay(list,t){
+   const y=yr(),m=mo(),days=last(y,m),def=standard(),ds=['dateA','dateB'].map(id=>value(id)?from(value(id)):null);
+   const invalid=ds.some((d,i)=>!d||!$(['dateA','dateB'][i]).checkValidity())||ds[0]>ds[1];
+   if(invalid){write('deadlineMsg','Проверьте даты. Укажите сначала выплату за 1–15-е, затем окончательный расчёт за этот же месяц.');write('events','');write('splitFunds','');write('transfers','Для расчёта укажите корректные даты ниже.');return}
+   let warn=[];
+   if(ds.some((d,i)=>key(d)!==key(def[i])))warn.push('Применены введённые даты банковских выплат. Срок выплаты по договору от этого не меняется.');
+   if(ds.some((d,i)=>d>def[i]))warn.push('Проверьте задержку выплаты и возможную компенсацию по ст. 236 ТК РФ.');
+   if(ds.some(d=>!work(d)))warn.push('Фактическая дата выпадает на нерабочий день пятидневки. Сверьте дату зачисления.');
+   if(m===12)warn.push('При досрочном расчёте перед январскими праздниками проверьте оставшиеся декабрьские смены и необходимость перерасчёта. Заранее обеспечьте средства на ЕНС.');
+   if(y===2027&&m>=10)warn.push('События 2028 года предварительные. Переносы выходных на 2028 год не заложены.');
+   put('deadlineMsg',warn.map(s=>'<p>'+s+'</p>').join(''));
+   let events=[],groups={},quarters=new Set();
+   const add=(d,name,desc,amount)=>events.push({d,name,desc,amount});
+   const blocks=ds.map((d,i)=>{
+   const half=list.map(x=>x.halves[i]),net=sum(half,x=>x.net),tax=sum(half,x=>x.tax),period=i?'16–'+days:'1–15';
+   const memo='Заработная плата за '+period+' '+gen[m-1]+' '+y+' г. по трудовому договору № [номер] от [дата].';
+   if(tax>0){
+   const win=ndflDates(d),k=key(win[0])+'_'+key(win[1]);
+   if(!groups[k])groups[k]={win,tax:0};
+   groups[k].tax+=tax;
+   }
+   if(net>0||tax>0){
+   add(d,i?'Расчёт за вторую половину':'Зарплата за первую половину','На счета работников. НДФЛ удержите в день выплаты.',net);
+   quarters.add(yy(d)+'-'+Math.ceil(mm(d)/3))
+   }
+   return '<div class="tile"><span class="tag">'+nice(d)+'</span><div class="money">'+rub(net)+'</div><h3>За '+period+' '+gen[m-1]+'</h3>'+half.map((a,j)=>line(names[j+1]+' · '+a.shifts+' '+plural(a.shifts),rub(a.net))).join('')+line('Удержать НДФЛ',rub(tax))+'<details class="more"><summary>Расшифровка и назначение</summary>'+half.map((a,j)=>'<p class="small">'+names[j+1]+'. Начислено '+rub(a.gross)+', НДФЛ '+rub(a.tax)+', перевод '+rub(a.net)+'.</p>').join('')+'<p class="small">'+memo+'</p><p class="small">По договору с переносом — '+nice(def[i])+'.</p></details></div>'
+   });
+   put('transfers',blocks.join(''));
+   put('splitFunds','<div class="note"><b>Как распределить '+rub(t.cost)+'</b>'+line('На счета сотрудников',rub(t.net))+line('Через ЕНС за эти выплаты',rub(cents(t.tax+t.sv+(y===2027?t.acc:0))))+(y===2026?line('Отдельно в СФР',rub(t.acc)):'')+'<p>НДФЛ уже входит в начисленную зарплату. Суммы в уведомлениях не прибавляйте к платежам.</p></div>');
+   Object.values(groups).forEach(({win,tax})=>{
+   add(win[0],'Уведомление об НДФЛ','ФНС · Сумма от выбранных выплат. Прибавьте прочий НДФЛ за этот интервал. Это отчёт, повторно деньги не переводите.',tax);
+   add(win[1],'Уплата НДФЛ','ФНС · Обеспечьте сальдо ЕНС через единый налоговый платёж.',tax)
+   });
+   const form=adjust(idate(y,m+1,25)),payday=adjust(idate(y,m+1,28)),q=m%3===0,contr=cents(t.sv+(y===2027?t.acc:0));
+   if(q){
+   add(form,'Расчёт по страховым взносам','ФНС · Подайте РСВ за период с начала года. Проверьте раздел 3 на обоих работников. За этот месяц отдельное уведомление по взносам при своевременном РСВ не нужно.');
+   if(y===2026)add(form,'Раздел 2 ЕФС-1','СФР · Сведения о взносах на травматизм за отчётный период 2026 года.');
+   }else{
+   add(form,'Персонифицированные сведения','ФНС · Форма КНД 1151162. Укажите каждого сотрудника и начисления.');
+   if(contr>0)add(form,'Уведомление о взносах','ФНС · Укажите исчисленные суммы по видам взносов. Это отчёт, а не второй платёж.',contr)
+   }
+   if(contr>0)add(payday,'Уплата взносов через ЕНП','ФНС · Общий тариф '+rub(t.sv)+(y===2027?', на травматизм '+rub(t.acc)+'.':' без травматизма.'),contr);
+   if(y===2026&&t.acc>0)add(adjust(idate(y,m+1,15)),'Взносы на травматизм','Отдельным платежом в СФР за месяц 2026 года.',t.acc);
+   quarters.forEach(k=>{const [yrX,n]=k.split('-').map(Number),end=adjust(n===4?idate(yrX+1,2,25):idate(yrX,n*3+1,25));add(end,'6-НДФЛ за '+['','I квартал','полугодие','9 месяцев','год'][n]+' '+yrX,'ФНС · Учтите выплаты по дате получения дохода.'+(n===4?' За год приложите справки о доходах.':''))});
+   events.sort((a,b)=>a.d-b.d);
+   put('events',events.map(e=>'<div class="event"><div class="date">'+nice(e.d,false)+'<br><small>'+yy(e.d)+'</small></div><div><div class="between"><strong>'+e.name+'</strong>'+(e.amount!==undefined?'<span class="amount">'+rub(e.amount)+'</span>':'')+'</div><p>'+e.desc+'</p></div></div>').join(''));
+  }
+  const links=(id,ls)=>put(id,ls.map(([title,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a>').join(' · '));
+  const law=(code,p)=>'https://www.consultant.ru/document/cons_doc_LAW_'+code+'/'+p+'/';
+  links('lawLinks',Object.entries({
+  '19.1':'dba397c0021ffd3e62706480495a4a53ea74f0ce','57':'2debf15d9e8f632d1a9626d60877f94e84c1cb7c','65':'b618fae23b33471d3e7e3e373dd93fcced4356b8','67':'6078748fd8dbb18fea7eae954601330d205c3c79','68':'1d91a5e82050178caef5d0eea647ee6caf4effd1','91':'bd14cccf0a1f074ef104e82522f7e2dea04d651f','93':'4fc377218364ee95162e6c077045035d75c92c6d','100':'02ad99e78ac94a0f130d9ff5d327da9da98adfa3','103':'4dc217c1ded3bd6df5a59e56010ad2c9a4a15a4a','104':'c766865a1d47b422da9cbd77354b410b3d7f4a86','108':'b25591b628cf4c13d185a767e6c1d04842257a16','110':'8aaacb3f7252bdc9e1755eb3bba8776b637acc5b','115':'7c366ded2c0c00fa6bcf8f2ca11917e7075f9cef','133.1':'21264b50a8508dce4414c35e619178fd443755c5','136':'a0a891ee650687026ef53d5d1194983419be6793','153':'a6a0176ee414c56cbffecc3d3fe9c161603a3b35','192':'3a3bad3e8cac339021393236fd85d5a46a357735','214':'4fe318e6d09155659a4381ef26a85e7df9ebcf94','309.2':'28f61805b0c4f50a788b59ff21544fed110168b2'
+  }).map(([n,s])=>['ТК РФ, ст. '+n,law(34683,s)]).concat([['Соглашение МО на 2026 год','https://mosreg.ru/download/document/1340219'],['Минимальная оплата по регионам','https://www.consultant.ru/document/cons_doc_LAW_291114/'],['МРОТ-2027',law(550042,'c7f026b7764e8984216a49254aa592fda4abd50b')],['Календарь 2026','https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2026/'],['Календарь 2027','https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2027/']]));
+  links('sfrLinks',[['Регистрация ИП','https://sfr.gov.ru/branches/kuzbass/info/~2026/03/28/14605?info_category=2'],['ЕФС-1','https://sfr.gov.ru/employers/lk_insurer/baza_znanij/efs_1'],['Как заполнить','https://sfr.gov.ru/employers/lk_insurer/baza_znanij/efs_1_1/'],['Способы сдачи','https://sfr.gov.ru/branches/sakhalin/info/~/15047'],['СЭДО и пособия','https://sfr.gov.ru/branches/tambov/info/~2026/05/12/15587?info_category=2'],['Сроки травматизма за 2026 год','https://sfr.gov.ru/branches/yaroslavl/info/~2026/06/18/15440?info_category=2'],['Страховые тарифы','https://sfr.gov.ru/employers/insurance_premiums_tariffs~8297']]);
+  links('taxLinks',[['Взносы с 2027 года','https://www.nalog.gov.ru/rn33/news/seminar/16681729/'],['Переход между годами',law(546013,'404ea78e23093de3954fd96e5faa13c02e6dbeb6')],['РСВ и персведения','https://www.nalog.gov.ru/rn38/ifns/imns38_08/events/16675993/'],['НДФЛ для ИП','https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/ndfl_people/'],['Взносы ИП за себя','https://www.nalog.gov.ru/rn49/news/activities_fts/16629277/'],['НПД и вычет','https://www.nalog.gov.ru/rn87/news/activities_fts/16643940/'],['НПД и трудовые отношения',law(311977,'27164c06aa904117df15dede95fb55764e9054e7')],['НК РФ, ст. 6.1',law(19671,'14139b16d4f3091c91b334a13073c34237f8e4c4')],['ст. 58',law(19671,'16beab15150ef95aab09458473185ea218811e56')],['ст. 224',law(28165,'3e4bbd6dd9fb5dd4e9394f447653506e1d6fa3a9')],['ст. 226',law(28165,'ecfd690acbabfd266e9d5c4ac0275726d4d0a7c1')],['ст. 346.21',law(28165,'22c21f60902851e312e9a7ebc582ba92ecea94a6')],['ст. 425',law(28165,'a3f603ffd57b1431ed51e1693ba710093347235d')]]);
+  put('mo',months.map((s,i)=>'<option value="'+(i+1)+'">'+s+'</option>').join(''));
+  put('extras',more.map((id,i)=>'<label class="field">№'+(i<2?'1':'2')+' · '+(i%2===0?'1–15-е':'с 16-го')+', ₽<input type="number" step=".01" id="'+id+'" min="0" max="200000" value="0" required></label>').join(''));
+  let edits = 0;
+  let savedEdits = 0;
+  let pending = false;
+
+  function markChanged() {
+    edits++;
+    write('save', 'Сохранить •');
+  }
+
+  function restore() {
+    write('usePersonal', 'Мои условия · ' + rub(personal.net) + ' на руки');
+    if (!point.data.usn) {
+      $('pay').value = String(personal.net);
+      $('risk').value = String(personal.risk);
+      $('yr').value = String(Math.max(2026, Math.min(2027, ui.calYear)));
+      $('mo').value = String(ui.calMonth + 1);
+      return;
+    }
+    // Меняем черновик, не затрагивая данные до явного сохранения.
+    const item = normalizeUsn(point.data.usn);
+    common.forEach(id => { $(id).value = item.inputs[id]; });
+    periods = item.periods;
+    people = item.people;
+    reviewed = item.reviewed;
+    mode = item.mode;
+    // У старых расчётов мог быть свой доход, оставляем его и показываем источник.
+    autoIncome = item.inputs.autoIncome === true;
+  }
+
+  async function save(clear = false) {
+    if (pending || !panel.isConnected || store.problem) return;
+    let state = null;
+    if (!clear) {
+      try {
+        const inputs = Object.fromEntries(common.map(id => [id, value(id)]));
+        inputs.autoIncome = autoIncome;
+        if (autoIncome) inputs.income = '0';
+        state = normalizeUsn({ inputs, periods, people, mode, reviewed });
+      } catch {
+        return toast('Проверьте суммы, даты и доплаты в калькуляторе');
+      }
+    }
+    const version = edits;
+    pending = true;
+    $('save').disabled = true;
+    try {
+      if (await commit(state) && !clear && panel.isConnected) {
+        savedEdits = version;
+        if (savedEdits === edits) write('save', 'Сохранить');
+        toast(savedEdits === edits ? 'Данные калькулятора сохранены' : 'Есть новые изменения');
+      }
+    } finally {
+      pending = false;
+      $('save').disabled = false;
+    }
+  }
+
+  function staffLabels(staff) {
+    return staff.map((id, i) => {
+      const emp = point.data.employees.find(e => e.id === id);
+      return '№' + (i + 1) + ' · ' + (emp?.name || 'карточка удалена');
+    }).join('  /  ');
+  }
+
+  function showMapping() {
+    const mapping = staffLabels(usnSchedule.staff(record()));
+    $('startHint').hidden = Boolean(mapping);
+    write('usnMapping', mapping);
+    write('payMapping', mapping);
+  }
+
+  $('takeShifts').onclick = () => {
+    const result = usnShiftPlan(point.data, yr(), mo());
+    if (result.error) {
+      write('usnImportNotice', result.error);
+      return;
+    }
+    const mapping = staffLabels(result.staff);
+    const extras = record().add.some(v => Number(v) > 0) ?
+      '\nДоплаты сохранятся за номерами. Проверьте их после переноса.' : '';
+    const joint = result.plan.includes(4) || Boolean(record().joint);
+    const target = joint ? 'Вдвоём' : 'По очереди';
+    const ownerNotice = result.mixed
+      ? '\nВ дни, когда ИП работает с сотрудниками, в расчёт попадут только сотрудники.'
+      : '';
+    if (!confirm('Заменить график «' + target + '» за ' + months[mo() - 1].toLowerCase() + ' ' + yr() +
+        ' данными ПВЗ? Дни без смен станут закрытыми, выходы вне ФОТ будут отмечены как ИП. Основной календарь не изменится.' +
+        (mapping ? '\n' + mapping : '') + ownerNotice + extras)) return;
+    usnSchedule.select(record(), joint);
+    usnSchedule.assign(record(), result.plan, result.staff);
+    paint = joint ? 4 : 1;
+    updatePlan();
+    write('usnImportNotice', 'График перенесён в режим «' + target + '». Проверьте номера, ставку и часы.' + ownerNotice);
+  };
+
+  function loadIncome() {
+    if (!autoIncome) return;
+    const ledger = shiftEstimate.income(point.data, yr(), mo() - 1);
+    monthIncome = ledger.amount;
+    $('income').value = monthIncome === null ? '' : String(monthIncome);
+    $('income').max = String(Math.max(monthIncome || 0, 1200000));
+  }
+
+  $('takeIncome').onclick = () => {
+    if (!autoIncome && !confirm('Использовать поступления из «Финансов» вместо ручной суммы для каждого месяца?')) return;
+    autoIncome = true;
+    loadIncome();
+    change();
+    recalc();
+    write('usnImportNotice', monthIncome === null ? 'Поступлений пока нет.' : 'Поступления Ozon и Яндекса учтены.');
+  };
+
+  $('usePersonal').onclick = () => {
+    mode = 2;
+    $('pay').value = String(personal.net);
+    $('risk').value = String(personal.risk);
+    autoIncome = true;
+    loadIncome();
+    change();
+    recalc();
+    write('usnImportNotice', 'Выбрана ставка на руки и доход из «Финансов». Смены не изменились.');
+  };
+
+  function change() {
+    markChanged();
+    write('usnImportNotice', '');
+  }
+
+  $('singleSchedule').onclick = () => switchSchedule(false);
+  $('jointSchedule').onclick = () => switchSchedule(true);
+  $('fillSchedule').onclick = fillSchedule;
+  $('emptySchedule').onclick = () => {
+    if (!confirm('Очистить даты только в выбранном варианте расчёта? Сохранённые смены ПВЗ и другой вариант останутся без изменений.')) return;
+    usnSchedule.assign(record(), Array(activePlan().length).fill(3));
+    paint = record().joint ? 4 : 1;
+    updatePlan();
+  };
+  $('resetmonth').onclick = () => {
+    if (!confirm('Сбросить оба варианта графика, доплаты и даты выплат за ' +
+        months[mo() - 1].toLowerCase() + ' ' + yr() + '? Остальные месяцы и календарь ПВЗ сохранятся.')) return;
+    periods[current] = newMonth(yr(), mo());
+    change();
+    openMonth();
+  };
+
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const data = button.dataset;
+    if (data.go) return go(data.go);
+    if (data.mode !== undefined) {
+      mode = Number(data.mode);
+      change();
+      recalc();
+    } else if (data.brush !== undefined) {
+      paint = Number(data.brush);
+      renderDays();
+      panel.querySelector('[data-brush="' + paint + '"]')?.focus({preventScroll: true});
+    } else if (data.day !== undefined) {
+      const dayIndex = Number(data.day);
+      if (activePlan()[dayIndex] === paint) return;
+      activePlan()[dayIndex] = paint;
+      updatePlan();
+      panel.querySelector('[data-day="' + dayIndex + '"]')?.focus({preventScroll: true});
+    }
+  });
+  ['yr','mo'].forEach(id=>$(id).addEventListener('change',()=>{change();openMonth()}));
+  [...common.slice(2),...more].forEach(id=>$(id).addEventListener('input',()=>{
+   if (id === 'income') {
+     autoIncome = false;
+     $('income').max = '1200000';
+   }
+   change();if(more.includes(id))record().add[more.indexOf(id)]=value(id);recalc()
+  }));
+  ['dateA','dateB'].forEach((id,i)=>$(id).addEventListener('change',()=>{record().dates[i]=value(id);change();recalc()}));
+  $('normalDates').onclick=()=>{record().dates=['',''];setDates();change();recalc()};
+  $('person').onchange=loadPerson;
+  $('steps').addEventListener('change',e=>{people[num('person')][e.target.dataset.ck]=e.target.checked;change();progress()});
+  ['hiredate','infodate'].forEach((id,i)=>$(id).addEventListener('change',()=>{people[num('person')][i?'info':'hire']=value(id);change();progress()}));
+  $('clearChecks').onclick=()=>{if(confirm('Снять отметки только у выбранного сотрудника?')){todos.forEach((v,i)=>delete people[num('person')][i]);change();loadPerson()}};
+  $('save').onclick = () => save();
+  $('resetall').onclick = () => {
+    if (confirm('Сбросить расчёты и отметки для этого ПВЗ за все месяцы? Основной график, финансы и остальные пункты сохранятся.')) return save(true);
+  };
+  $('print').onclick=()=>printPage();$('printdraft').onclick=()=>printPage(true);
+
+  // Проверка документов по ГПХ ведётся отдельно от шагов трудоустройства.
+  const fnsQuestions = all('#fnsQuestions .faq');
+  const docBoxes = all('#fnsDocs input');
+  let executor = 0;
+  let reviewed = [[], []];
+
+  function showReviews() {
+    const values = reviewed[executor];
+    all('#fnsPeople button').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.executor) === executor));
+    });
+    docBoxes.forEach(box => { box.checked = values.includes(box.value); });
+    write('fnsCount', 'Сверено ' + values.length + ' из ' + docBoxes.length);
+    $('fnsMeter').style.width = (100 * values.length / docBoxes.length) + '%';
+    $('clearDocs').disabled = !values.length;
+  }
+
+  all('#fnsPeople button').forEach(button => {
+    button.onclick = () => {
+      executor = Number(button.dataset.executor);
+      showReviews();
+    };
+  });
+
+  $('fnsDocs').addEventListener('change', () => {
+    reviewed[executor] = docBoxes.filter(box => box.checked).map(box => box.value);
+    markChanged();
+    showReviews();
+  });
+
+  $('clearDocs').onclick = () => {
+    if (!confirm('Снять отметки проверки документов только у исполнителя № ' + (executor + 1) + '?')) return;
+    reviewed[executor] = [];
+    markChanged();
+    showReviews();
+  };
+
+  function updateQuestions() {
+    const expanded = fnsQuestions.every(item => item.open);
+    write('toggleQuestions', expanded ? 'Свернуть все' : 'Раскрыть все');
+  }
+
+  fnsQuestions.forEach(item => item.addEventListener('toggle', updateQuestions));
+  $('toggleQuestions').onclick = () => {
+    const expand = !fnsQuestions.every(item => item.open);
+    fnsQuestions.forEach(item => { item.open = expand; });
+    updateQuestions();
+  };
+
+  // Включаем в печать пояснения и ответы, даже если на экране они свёрнуты.
+  let printState = null;
+  function preparePrint() {
+    if (printState || panel.classList.contains('onlyDraft')) return;
+    const sections = all('#' + selected + ' details').filter(el => !el.classList.contains('noPrint'));
+    printState = sections.map(el => ({ el, open: el.open }));
+    sections.forEach(el => { el.open = true; });
+  }
+
+  function finishPrint() {
+    panel.classList.remove('onlyDraft');
+    if (!printState) return;
+    printState.forEach(({el, open}) => { el.open = open; });
+    printState = null;
+    updateQuestions();
+  }
+
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', finishPrint);
+
+  const plainText = el => el.textContent.trim().replace(/\s+/g, ' ');
+  const speechText = () => all('#fnsSpeech p').map(plainText).join('\n\n');
+
+  $('copySpeech').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(speechText());
+      write('copyStatus', 'Пример скопирован. Перед использованием проверьте каждое утверждение.');
+    } catch {
+      const selection = window.getSelection?.();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents($('fnsSpeech'));
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      write('copyStatus', 'Браузер ограничил доступ к буферу обмена. Скопируйте текст примера вручную.');
+    }
+  };
+
+  function memoText() {
+    const sections = [
+      'ПВЗ Ozon · Памятка для разговора с налоговой',
+      '1. Порядок работы. Пример пояснения',
+      plainText($('fnsCondition')),
+      speechText(),
+      '2. Вопросы инспектора',
+      plainText($('answerHint'))
+    ];
+    fnsQuestions.forEach((item, i) => {
+      sections.push([
+        (i + 1) + '. ' + plainText(item.querySelector('summary')),
+        plainText(item.querySelector('blockquote')),
+        plainText(item.querySelector('p'))
+      ].join('\n'));
+    });
+    sections.push(
+      '3. Если нужно уточнить ответ',
+      plainText($('fnsProtocol').querySelector('blockquote')),
+      'Перед подписанием протокола',
+      ...all('#fnsProtocol .info p').map(plainText),
+      'Что сверить по каждому исполнителю',
+      ...all('#fnsDocs label').map(label => '• ' + label.querySelector('span').firstChild.textContent.trim() + ' — ' + plainText(label.querySelector('small'))),
+      'Когда нужна проверка',
+      ...all('#fnsRules p').map(plainText),
+      plainText($('fnsRules').querySelector('.note')),
+      'Источники и сервисы',
+      ...all('#fnsSources a').map(link => plainText(link) + '\n' + link.href)
+    );
+    return sections.join('\n\n');
+  }
+
+  function downloadText(filename, text) {
+    const url = URL.createObjectURL(new Blob(['\uFEFF', text], {type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  $('downloadMemo').onclick = () => downloadText('PVZ-FNS.txt', memoText());
+  $('download').onclick = () => { if (draft) downloadText('PVZ-punkty-dogovora.txt', draft); };
+
+  all('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+  write('usnPoint', point.name);
+  restore();
+  openMonth();
+  loadPerson();
+  showReviews();
+  updateQuestions();
+  go(firstPage);
+  return {
+    get dirty() { return edits !== savedEdits; },
+    get pending() { return pending; },
+    dispose() {
+      window.removeEventListener('beforeprint', preparePrint);
+      window.removeEventListener('afterprint', finishPrint);
+    }
+  };
+}
+
+// src/usn/controller.js
+let currentUsn = null;
+
+function canExitUsn() {
+  if (!currentUsn) return true;
+  if (currentUsn.pending) return false;
+  return !currentUsn.dirty || confirm('В калькуляторе есть несохранённые изменения. Выйти без сохранения?');
+}
+
+function closeUsn() {
+  if (!currentUsn) return;
+  currentUsn.dispose();
+  currentUsn = null;
+  document.documentElement?.classList.remove('usn-open');
+  document.body.classList.remove('usn-open');
+}
+
+async function commitUsn(pointId, state) {
+  let saved = false;
+  await withWrite(async () => {
+    if (store.problem || getPoint().id !== pointId || ui.tab !== 'usn') return;
+    const data = { ...getPoint().data };
+    if (state === null) delete data.usn;
+    else data.usn = normalizeUsn(state);
+    const points = root.points.map(p => p.id === pointId ? { ...p, data } : p);
+    await store.save({ ...root, points });
+    saved = true;
+  });
+  return saved;
+}
+
+function renderUsn(main) {
+  if (currentUsn) return;
+  const point = getPoint();
+  document.documentElement?.classList.add('usn-open');
+  document.body.classList.add('usn-open');
+  main.innerHTML = usnMarkup;
+  const panel = main.querySelector('#pvz-usn');
+  const save = async state => {
+    const ok = await commitUsn(point.id, state);
+    if (!ok || !panel.isConnected || store.problem) return false;
+    if (state === null) {
+      closeUsn();
+      ui.usnPage = 'calc';
+      renderUsn(main);
+      toast('Расчёт и отметки этого ПВЗ сброшены');
+    }
+    return true;
+  };
+  currentUsn = mountCalculator(panel, main, point, ui.usnPage, save);
+}
+
 // src/render.js
 const renderPaintBar = () => {
   const active = curData().employees.filter(e => !e.archived);
@@ -5184,12 +7146,13 @@ const renderRecovery = () => {
 };
 
 const render = () => {
+  if (store.problem || ui.tab !== 'usn') closeUsn();
   document.body?.classList.toggle('locked', store.problem === 'locked');
   if (store.problem === 'locked') return vault.screen();
   if (store.problem) return renderRecovery();
   $('nav-day-num').textContent = now.getDate();
   document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.tab === ui.tab);
+    b.classList.toggle('active', b.dataset.tab === (ui.tab === 'usn' ? 'more' : ui.tab));
   });
   const fab = $('fab-pencil');
   const bar = $('paint-bar');
@@ -5202,6 +7165,7 @@ const render = () => {
     bar.style.display = 'none';
   }
   const main = $('main');
+  if (ui.tab === 'usn') return renderUsn(main);
   if (ui.tab === 'calendar') {
     main.innerHTML = views.calendar();
   } else if (ui.tab === 'reports') {
@@ -5217,6 +7181,8 @@ const render = () => {
 };
 
 const resetSelection = () => {
+  closeUsn();
+  if (ui.tab === 'usn') ui.tab = 'more';
   ui.paintMode = false;
   ui.paintEmpId = null;
   ui.showArchived = false;
@@ -5408,7 +7374,7 @@ function bindEvents() {
       reloadState();
       return;
     }
-    if ($('modal-backdrop').classList.contains('open') || document.activeElement?.matches('input, select')) {
+    if (ui.tab === 'usn' || $('modal-backdrop').classList.contains('open') || document.activeElement?.matches('input, select')) {
       toast('Данные изменились в другой вкладке');
       return;
     }
@@ -5460,6 +7426,7 @@ function bindEvents() {
       withWrite(() => vault.submit('open'));
       return;
     }
+    if (ui.tab === 'usn') return;
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.code === 'KeyZ' && !store.problem && store.undo && !e.target.matches('input,textarea,select') && !$('modal-backdrop').classList.contains('open')) {
       e.preventDefault();
       withWrite(() => recovery.undo());
@@ -5594,12 +7561,28 @@ function bindEvents() {
 }
 
 // src/actions/navigation.js
+function navigateTo(tab) {
+  if (!canExitUsn()) return;
+  ui.tab = tab;
+  if (tab !== 'calendar') ui.paintMode = false;
+  render();
+  $('main').scrollTop = 0;
+}
+
 const navigationActions = {
-  'tab'(el) {
-    ui.tab = el.dataset.tab;
-    if (ui.tab !== 'calendar') ui.paintMode = false;
+  'open-usn'(el) {
+    ui.usnPage = el.dataset.page === 'fns' ? 'fns' : 'calc';
+    ui.tab = 'usn';
     render();
     $('main').scrollTop = 0;
+  },
+
+  'usn-back'() {
+    navigateTo('more');
+  },
+
+  'tab'(el) {
+    navigateTo(el.dataset.tab);
   },
 
   'close-modal'() {
@@ -5722,6 +7705,34 @@ function clearDay(shifts, iso) {
 }
 
 const calendarActions = {
+  'estimate-finance'() {
+    ui.finYear = ui.calYear;
+    ui.finMonth = ui.calMonth;
+    ui.finView = 'month';
+    ui.paintMode = false;
+    ui.tab = 'finance';
+    render();
+    $('main').scrollTop = 0;
+  },
+
+  'edit-estimate'() {
+    modals.open(shiftEstimate.form(curData()));
+  },
+
+  async 'save-estimate'() {
+    const net = readAmount($('estimate-net'), false, 20000);
+    const risk = readAmount($('estimate-risk'), false, 15);
+    if (!Number.isFinite(net) || net < 1 || Math.abs(net - Math.round(net * 100) / 100) > 1e-8) {
+      return toast('Укажите от 1 до 20 000 ₽ с точностью до копейки');
+    }
+    if (!Number.isFinite(risk)) return toast('Проверьте процент взносов на травматизм');
+    curData().settings.shiftEstimate = { net, risk };
+    await store.save();
+    modals.close();
+    render();
+    toast('Условия расчёта сохранены для этого ПВЗ');
+  },
+
   'cycle-open'() {
     schedule.open();
   },
@@ -6670,7 +8681,7 @@ const actions = {
 const writeActions = new Set([
   'confirm-ok', 'undo', 'apply-pin', 'unlock', 'select-point', 'save-point',
   'dismiss-alert', 'snooze-backup', 'pay-sched', 'go-reports',
-  'day-click', 'toggle-day-emp', 'clear-day',
+  'day-click', 'toggle-day-emp', 'clear-day', 'save-estimate',
   'save-adj', 'toggle-payout', 'confirm-payout', 'unmark-payout', 'send-fot',
   'open-point-fin', 'quick-exp', 'save-fin', 'del-fin',
   'save-emp', 'save-graduate', 'archive-emp',
