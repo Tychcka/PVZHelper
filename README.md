@@ -1,96 +1,131 @@
 <p align="center">
-  <a href="https://tychcka.github.io/PVZHelper/"><img src="icon.svg" width="82" height="82" alt="PVZHelper"></a>
+  <a href="https://github.com/Tychcka/PVZHelper/blob/main/icon.png">
+    <img src="https://github.com/Tychcka/PVZHelper/raw/main/icon.png" width="104" height="104" alt="PVZHelper">
+  </a>
 </p><h1 align="center">PVZHelper</h1><p align="center">
-  <strong>Кто выходит завтра? Сколько заплатить команде? Какая прибыль у каждого ПВЗ?</strong><br>
-  Смены, зарплаты и финансы в одном приложении для iPhone.
+  Смены, зарплаты, УСН и прибыль по каждому ПВЗ.<br>
+  Shift planning, payroll, simplified tax estimates and profit tracking for pickup points.
 </p><p align="center">
-  <a href="https://tychcka.github.io/PVZHelper/"><strong>Открыть приложение ↗</strong></a>
-  &nbsp; · &nbsp; <a href="#русский">Русский</a>
-  &nbsp; · &nbsp; <a href="#english">English</a>
-</p><p align="center"><kbd>v1.12</kbd> &nbsp; <kbd>iPhone · PWA</kbd> &nbsp; <kbd>Офлайн</kbd> &nbsp; <kbd>Без регистрации</kbd></p>Русский
-PVZHelper помогает вести один или несколько пунктов выдачи. У каждой точки свой календарь, сотрудники, ставки и операции. В разделе «Все ПВЗ» можно сравнить результаты точек за месяц или год.
-<p align="center">
-  <img src="docs/shifts.png" width="30%" alt="Календарь смен двух сотрудников за декабрь">
-  &nbsp;
-  <img src="docs/calculator.png" width="30%" alt="Калькулятор со вкладками и совместным графиком">
-  &nbsp;
-  <img src="docs/finance.png" width="30%" alt="Доходы, расходы и прибыль ПВЗ">
-</p>
-<p align="center"><sub>Смены &nbsp; · &nbsp; Калькулятор &nbsp; · &nbsp; Финансы<br>Пример с вымышленными данными</sub></p>Новое в 1.12 · Своя ставка для каждого
-Откройте «Еще» → «Калькулятор УСН 6%» → «Сотрудники и ставки». Выберите месяц, два имени и суммы за смену. В режиме «На руки» укажите, сколько должен получить каждый человек после удержания НДФЛ.
-<p align="center">
-  <img src="docs/rates.png" width="300" alt="Две ставки за смену в калькуляторе УСН">
-</p>Пример	Ставка на руки	Обычные смены	К выплате
-№1 · Анна	3 000 ₽	10	30 000 ₽
-№2 · Иван	3 500 ₽	12	42 000 ₽
-Вместе		22	72 000 ₽
-- Кто работает. Если в ПВЗ два активных сотрудника, в новом расчёте оба имени подставятся автоматически. Для большой команды выберите двоих и нажмите «Взять смены ПВЗ». За день 1+2 каждый получит свою ставку.
-- Сколько переводить. После изменения смен или ставок обновятся выплаты по именам, НДФЛ и взносы. В разделе «Договор» можно выбрать, для кого подготовить пример.
-- Что сохраняется. Нажмите «Сохранить». Ставки привязаны к карточкам внутри расчёта за месяц. В новом месяце они подставляются из открытого варианта. Изменения не затрагивают другие сохранённые месяцы. В расчётах из 1.11 обе строки начинают с прежней общей суммы.
-[!TIP]
-Если сотрудника ещё нет в команде, оставьте «Без привязки» для пробного расчёта. Чтобы выбрать имя, сначала заведите карточку во вкладке «Сотрудники». Ставки в калькуляторе не меняют карточки, рабочий календарь, отчёты или «Финансы».
+  <a href="https://tychcka.github.io/PVZHelper/"><strong>Открыть приложение / Live Demo</strong></a>
+  · <a href="#русский">Русский</a>
+  · <a href="#english">English</a>
+</p>Русский
+PVZHelper помогает составить график смен, рассчитать выплаты сотрудникам и посмотреть, сколько заработал каждый ПВЗ. У приложения тёмная тема и интерфейс под iPhone. Оно работает в браузере без регистрации и подписки. Данные остаются на устройстве.
+График двух сотрудников в v1.9
+Откройте «Еще» → «Калькулятор УСН 6%» → «Расчёт» → «Кто работает». Переключатель позволяет сравнить два графика за один месяц.
+- По очереди. В новом месяце сотрудники выходят через день, без обязательных смен ИП. Чтобы поменять очерёдность, выберите первого сотрудника и нажмите «Чередовать 1/1». Для отдельной даты выберите сотрудника, «ИП» или «Закрыто» и нажмите на день.
+- Вдвоём. При первом переключении копируется текущая расстановка. Выберите «Оба сотрудника» и отметьте общие дни. В ячейке появится 1+2. Кнопка «Весь месяц вдвоём» назначает двоих на все даты после подтверждения. Можно заменить любую дату одиночной сменой или выходным.
+Один день с отметкой 1+2 даёт по полной смене каждому. Например, если оба вышли в понедельник, а во вторник только №1, в сумме получится три смены. Общие дни уже учтены в счётчиках обоих сотрудников. Праздничные доплаты, часы и выплаты считаются для каждого отдельно.
 
-На экране iPhone
-- Больше места для смен. Убрали карточку под календарём. Нажмите на дату, чтобы увидеть оценку выплат и налогов. Расшифровка открывается по кнопке «Подробнее за месяц».
-- Вкладки калькулятора остаются на экране. «Расчёт», «Договор», «Приём», «Выплаты» и «ФНС» находятся рядом с действиями. Прокручивается только выбранный раздел. На широком экране в альбомной ориентации кнопка печати подписана «PDF».
-- Нижнее меню больше не закрывает записи. Для него и карандаша выделено отдельное место. В альбомной ориентации панель становится компактнее. Учтены вырез экрана и нижняя полоска iPhone.
-Первый запуск
-1. Откройте PVZHelper в Safari. В меню «Поделиться» выберите «На экран „Домой“», затем «Добавить».
-2. Запустите приложение с иконки при подключённом интернете. Внизу вкладки «Еще» дождитесь надписи «Готово к работе без интернета».
-3. В «Еще» → «Управление пунктами и адресами» укажите название и адрес. Добавьте команду во вкладке «Сотрудники».
-4. Откройте «Смены», выберите дату и отметьте тех, кто работает. Для нескольких дат подряд используйте карандаш или «Автографик».
-Пять вкладок на каждый день
-Вкладка	Что можно сделать
-Смены	Расставить выходы, назначить нескольких человек на день, проверить график на следующий месяц.
-Отчеты	Посчитать смены за период, добавить премию, аванс или удержание, отметить выплату и скопировать расчёт.
-Финансы	Внести доходы Ozon и Яндекса, зарплаты и расходы. Посмотреть прибыль, прогноз и итоги за год.
-Сотрудники	Изменить ставку с нужной даты, учесть стажировку, отправить личный график текстом или в PDF.
-Еще	Настроить периоды выплат и напоминания, открыть калькулятор, включить PIN, сохранить копию или выгрузить CSV.
-Быстрая оценка из основного календаря
-Для подсказки в окне даты действует общая ставка. В «Еще» → «Расчёт по сменам» задайте сумму на руки и тариф взносов на травматизм. Для разных ставок откройте калькулятор УСН. Начальная ставка для оценки — 3 000 ₽ на руки за обычную смену каждому. Ставки в карточках сотрудников задаются отдельно.
+Нажмите «Сохранить», чтобы записать оба графика и выбранный режим. При переключении показывается расчёт только активного варианта. Ставка, оплачиваемые часы, доплаты и даты выплат общие для двух вариантов одного месяца. Сохранённые в v1.8 графики открываются без перераспределения смен.
+Калькулятор и оформление сотрудников
+Откройте нужный ПВЗ и выберите «Еще» → «Калькулятор УСН 6%». Здесь можно оценить, сколько обойдётся оформление двух сотрудников. Для разговора с инспектором есть быстрый вход «Еще» → «Пояснения для ФНС».
+Раздел	Что можно сделать
+Расчёт	Распределить смены между ИП и двумя сотрудниками в 2026–2027 годах. Сравнить три варианта ставки, сумму на руки, праздничные доплаты, взносы и изменение УСН.
+Договор	Подставить ставку и часы в пример пунктов трудового договора. Сохранить текст или распечатать его отдельно.
+Приём	Отметить семь шагов оформления по каждому сотруднику. Проверить документы и рассчитать сроки подачи сведений в СФР.
+Выплаты	Посмотреть суммы за обе половины месяца, пример назначения платежа и календарь налогов и отчётности.
+ФНС	Разобрать шесть вопросов о работе с самозанятыми, сверить документы отдельно по каждому исполнителю и сохранить памятку в TXT. Примеры ответов подходят только при совпадении с фактическими обстоятельствами.
+Как рассчитать свой месяц
+1. Выберите год и месяц. Нажмите «Взять смены ПВЗ» или заполните календарь вручную. Если за день работают два сотрудника, приложение предложит перенести месяц в режим «Вдвоём». Проверьте номера сотрудников. Пустые дни считаются закрытыми. Смены вне ФОТ отнесены к ИП. При одновременном выходе ИП и сотрудников в расчёт попадут только сотрудники. Поддерживаются до двух оплачиваемых сотрудников за месяц.
+2. Укажите общую дневную ставку и оплачиваемые часы. Кнопка «Взять доход ПВЗ» подставит сумму поступлений Ozon и Яндекса за месяц. Для годовой оценки этот доход считается одинаковым каждый месяц.
+3. Нажмите «Сохранить» перед выходом, печатью или сворачиванием. Смены, доплаты и даты выплат сохраняются по месяцам. Ставка, часы, доход, тарифы и отметки относятся ко всему выбранному ПВЗ. Рабочий график, отчёты и финансовые операции остаются без изменений.
+4. Для печати текущего раздела нажмите «Печать / PDF». Сохранение в PDF зависит от браузера. Все шесть ответов для ФНС раскроются на время печати. Для перехода к внешним источникам нужна сеть.
+Границы расчёта. Сценарий рассчитан на ИП на УСН «Доходы» 6% и использует ориентиры для Московской области. Ставка налога из основных настроек ПВЗ на него не влияет. Сверьте региональные условия, применимые тарифы, документы и сроки. Пункты договора нужно дополнить индивидуальными условиями. Приложение не отправляет отчётность и не проводит платежи.
 
-Например, за весь месяц два сотрудника вышли вместе на один обычный день. При начальных настройках в расчёте получится следующее.
-За этот месяц	Сумма
-Сотрудникам на руки	6 000 ₽
-НДФЛ из начисленной зарплаты	896 ₽
-Взносы работодателя	2 082,60 ₽
-Общие расходы без УСН	8 978,60 ₽
-Добавьте поступления в «Финансы», чтобы в оценке появился УСН. Если за месяц работало больше двух оплачиваемых сотрудников, приложение пропустит эту оценку. Все смены останутся в графике и отчётах.
-[!NOTE]
-Оценка рассчитана на 2026–2027 годы и два трудовых договора. Выходы ИП исключены. Праздничная смена без отгула в модели оплачивается вдвойне. Суммы служат для планирования. Перед выплатой сверьте ставки, вычеты и начисления с данными учёта.
+Сохранённые расчёты и отметки входят в общую резервную копию JSON. При включённом PIN они защищены вместе с базой. Перед обновлением сделайте копию и закройте старые вкладки. Старая версия при записи может удалить новые поля. Данные прежнего отдельного калькулятора автоматически не переносятся.
+Офлайн-режим, личный график и PIN
+- Запуск без интернета. Откройте приложение по HTTPS и дождитесь надписи «Готово к работе без интернета» внизу вкладки «Еще». Теперь можно закрыть приложение, отключить сеть и запустить его снова с того же адреса. Для ярлыка на iPhone проверьте готовность именно в приложении с домашнего экрана.
+- Личный график. Откройте «Сотрудники» → «Смены» → «Личный график». Выберите человека и месяц. Поделитесь текстом, скопируйте его или сохраните PDF. В графике указаны ПВЗ, адрес, имя, даты и время смен. Данных коллег, телефонов и сумм выплат в нём нет.
+- Блокировка при сворачивании. Включите PIN в «Еще» → «Защита входа». Когда страница станет скрытой, приложение закроет открытые формы и запросит код при возврате. Сохраните изменения перед выходом.
+Для размещения на GitHub Pages загрузите вместе index.html, sw.js, manifest.webmanifest и icon.svg из одной сборки. Оставьте свой icon.png в той же папке. Офлайн-копия приложения хранится в браузере отдельно от базы. После очистки кэша снова откройте приложение с интернетом.
+Возможности версии 1.6
+Функция	Как пользоваться
+Автографик	В разделе «Смены» нажмите «Автографик». Выберите сотрудника, первый рабочий день и цикл 2/2, 3/3, 5/2, 1/3 или свой. Нажмите «Проверить», затем «Применить».
+История ставок	В карточке сотрудника выберите дату, с которой действует новая ставка. Если повысить ставку с 15-го числа, смены по 14-е включительно сохранят прежнюю стоимость.
+Прогноз прибыли	Откройте текущий месяц в «Финансах» и нажмите «Прогноз на конец месяца». Введите ожидаемый доход, чтобы увидеть прибыль с учётом зарплат, расходов, плановых платежей и налога. Записи в финансах не изменятся.
+Отчёты в PDF	Для ведомости выберите «Отчеты» → «•••» → «Ведомость в PDF». Для списка операций нажмите «PDF» рядом с заголовком «Операции за месяц» в «Финансах».
+Отмена действия	Нажмите «Отменить» в уведомлении или «Еще» → «Отменить последнее действие». Так можно отменить и весь автографик за один раз.
+Корзина	В разделе «Еще» → «Корзина» выберите удалённую запись и нажмите «Вернуть». Доступны до 40 последних записей за 30 дней.
+Автокопии	В разделе «Еще» → «Автокопии» хранится до пяти локальных копий всей базы. Приложение создаёт их перед первым изменением за день и перед заменой базы.
+Вход по PIN-коду	Включите «Еще» → «Защита входа» и задайте от 6 до 12 цифр. База, корзина и автокопии хранятся в зашифрованном виде. Блокировка срабатывает после пяти минут бездействия.
+Повседневная работа
+- Пункты выдачи. В одной базе можно вести до 200 ПВЗ. У каждого свои сотрудники, календарь и платежи. В разделе «Все ПВЗ» видны общая прибыль и результат каждой точки за месяц или год.
+- Смены и команда. Назначайте нескольких сотрудников на один день, заполняйте календарь карандашом, задавайте ставку стажёра и дату перехода на основную ставку. Карточку ушедшего сотрудника можно перенести в архив.
+- Зарплаты. По умолчанию периоды идут с 10-го по 24-е и с 25-го по 9-е следующего месяца. Границы можно изменить. Добавляйте премии, авансы и удержания, копируйте расчётный листок или общую ведомость. При отметке «Выплачено» можно сразу записать расход в «Финансы».
+- Быстрая выплата. В разделе «Финансы» → «Зарплаты» выберите сотрудника. Приложение предложит суммы за оба периода и за одну смену, подставит сумму и комментарий.
+- Доходы и расходы. Учитывайте поступления от Ozon и Яндекса по отдельности. Налог считается с общего дохода по ставке ПВЗ, по умолчанию 6%. При вводе дохода можно быстро выбрать 25-е число. Для регулярных расходов задайте сумму и день платежа. Напоминания о платежах, зарплатах и резервных копиях появятся на вкладке «Смены».
+- Выгрузка. В разделе «Еще» выберите «Экспорт всех ПВЗ в CSV», чтобы открыть данные в Excel или Numbers. Для переноса базы на другое устройство используйте JSON.
+Как добавить на iPhone
+1. Откройте PVZHelper в Safari.
+2. Нажмите «Поделиться» → «На экран „Домой“».
+3. Нажмите «Добавить» и запустите приложение с домашнего экрана.
+Хранение данных и резервные копии
+Записи и автокопии хранятся в браузере на этом устройстве (localStorage). Синхронизации между устройствами нет. При очистке данных сайта можно потерять и базу, и автокопии.
 
-Как сравнить два графика
-Откройте «Еще» → «Калькулятор УСН 6%» и выберите месяц. Нажмите «Взять смены ПВЗ» для переноса рабочего графика или «Очистить даты», чтобы начать с пустого календаря.
-По очереди	Вдвоём
-Отмечайте ИП, одного сотрудника или закрытый день. Для смен через день есть кнопка «Чередовать 1/1».	Выберите «Оба сотрудника» и отметьте общие дни. Метка 1+2 добавит по одной смене каждому.
-Проверьте доход, часы и обе ставки. Нажмите «Сохранить», чтобы вернуться к обоим вариантам позже. Эксперименты в калькуляторе не меняют рабочий календарь и не создают платежей.
-<details>
-<summary><strong>Что ещё есть в калькуляторе</strong></summary>- Договор — пример пунктов с выбранной оплатой и печать черновика.
-- Приём — список шагов и отдельные отметки для каждого сотрудника.
-- Выплаты — суммы, сроки и примеры назначения платежа.
-- ФНС — вопросы, документы и ссылки на источники. Примеры про ГПХ и НПД применимы только к фактическим обстоятельствам такого сотрудничества.
-</details>Данные и резервная копия
-Записи хранятся в браузере на устройстве. Синхронизации между телефонами нет. «Еще» → «Защита входа» включает PIN и блокировку при сворачивании. Сохраняйте изменения перед переключением приложений.
-[!IMPORTANT]
-Перед обновлением сайта, очисткой браузера или сменой телефона сохраните «Еще» → «Резервная копия (JSON)» в «Файлы» или iCloud Drive. Удерживайте кнопку для копии с паролем. Обычный JSON, CSV и PDF выгружаются без пароля. Восстановление из JSON заменит данные всех точек.
+Перед обновлением, сменой устройства или включением PIN сохраните отдельную копию через «Еще» → «Резервная копия (JSON)». Выберите папку в «Файлах» или iCloud Drive.
+- Для копии с паролем удерживайте «Резервная копия (JSON)» около секунды. На компьютере нажмите на строку с зажатой клавишей Shift. Задайте отдельный пароль длиной от 12 символов.
+- PIN защищает данные в приложении. Обычные файлы JSON, CSV, TXT и PDF выгружаются без пароля. Восстановить забытый PIN нельзя.
+- Для переноса данных выберите «Еще» → «Восстановить из JSON» и проверьте сводку. После подтверждения приложение заменит данные всех ПВЗ и очистит корзину. Поддерживаются копии версий 1.5, 1.6, 1.7 и 1.8.
+Технологии
+HTML, CSS и JavaScript без внешних библиотек. Для запуска с диска есть автономный файл PVZHelper.html. На сайте за запуск без сети отвечает Service Worker. Расчёты и создание PDF выполняются на устройстве. Для шифрования используется Web Crypto API.
+English
+PVZHelper helps pickup point owners plan shifts, calculate pay and track profit across locations. It has a dark theme designed for iPhone and runs in the browser without an account or subscription. Records stay on your device. The interface is in Russian, so the instructions below include the labels you’ll see on screen.
+Two employee schedules in v1.9
+Go to «Еще» → «Калькулятор УСН 6%» → «Расчёт» → «Кто работает». Use the switch to compare two schedules for the same month.
+- «По очереди» (alternating). A new month alternates employees each day with no automatic owner shifts. Choose who starts, then tap «Чередовать 1/1». To change one day, choose a person, the owner («ИП») or closed («Закрыто»), then tap the date.
+- «Вдвоём» (together). On first use, this mode copies the existing schedule. Choose «Оба сотрудника» and tap the days both employees work. Each joint day shows 1+2. To assign both employees to every day, tap «Весь месяц вдвоём» and confirm. Individual dates can still be changed.
+Each joint date counts as a full shift for each employee. For example, both working on Monday and only employee 1 on Tuesday gives three paid shifts. Individual counts include shared days. Hours, holiday premiums and pay are calculated separately for each employee.
 
-<details>
-<summary><strong>Установка на GitHub Pages и сборка из исходников</strong></summary>Для публикации положите в папку сайта index.html, sw.js, manifest.webmanifest и icon.svg. Сохраните свою иконку icon.png. Для страницы репозитория обновите README.md вместе с папкой docs/. Используйте тот же адрес сайта. После обновления проверьте версию внизу вкладки «Еще».
+Tap «Сохранить» to keep both schedules and the active mode. The calculation uses only the selected schedule. Both versions use the same rate, hours, extra pay and pay dates for the month. Existing v1.8 schedules keep their original assignments.
+Payroll estimates and hiring
+Select a pickup point and open «Еще» → «Калькулятор УСН 6%» to estimate the cost of hiring two employees. «Еще» → «Пояснения для ФНС» opens the tax interview guide directly.
+Section	What you can do
+Расчёт	Assign shifts to the owner and two employees in 2026–2027. Compare three pay options, take-home pay, holiday premiums, contributions and the estimated change in simplified tax.
+Договор	Use the current rate and hours in sample employment clauses. Save the text or print the clauses separately.
+Приём	Track seven hiring steps for each employee and estimate filing dates for the Social Fund.
+Выплаты	Review twice-monthly transfers, example payment descriptions, tax deadlines and reporting dates.
+ФНС	Review six questions about working with self-employed contractors, check each contractor’s documents separately and save the guide as TXT. Use examples only when they reflect the actual arrangement.
+Try your own numbers
+1. Pick a year and month. Tap «Взять смены ПВЗ» to copy shifts or enter them manually. If two employees share a date, the import switches to «Вдвоём» after confirmation. Check the names assigned to slots 1 and 2. Empty dates count as closed. People excluded from payroll count as the owner. If the owner works alongside employees, only paid staff are counted for that day. Up to two paid employees are supported per month.
+2. Set the shared day rate and paid hours. «Взять доход ПВЗ» copies the month’s Ozon and Yandex receipts. The annual estimate assumes the same income every month.
+3. Tap «Сохранить» before leaving, printing or switching apps. Shifts, extras and pay dates are specific to a month. Rates, hours, income and checklists apply across months at this location. The live schedule, payroll and transactions remain unchanged.
+4. Choose «Печать / PDF» to print the current section. Saving a PDF depends on the browser. The guide expands all six answers for printing. External references require an internet connection.
+Scope. The estimate uses the 6% income-based simplified tax regime for an individual entrepreneur and Moscow Region benchmarks. It runs independently of the location’s configured tax rate. Verify applicable regional rules, rates and deadlines. Complete the sample clauses for each employee. The app does not submit forms or send payments.
 
-Сборка из архива исходников с Node.js 22 или новее не требует установки пакетов.
-node build.mjs
-node --test test.mjs
-Сборщик подготовит сайт и автономный PVZHelper.html. При открытии HTML с диска доступность хранилища зависит от браузера. Для установки на iPhone используйте сайт по HTTPS.
+Saved scenarios and checklists are included in JSON backups and covered by the app PIN when enabled. Back up your data and close older tabs before updating. An older version may discard new fields on save. Data from the former standalone calculator is not imported automatically.
+Offline access, personal schedules and PIN
+- Offline launch. Open the app over HTTPS and wait for «Готово к работе без интернета» at the bottom of «Еще». You can then reopen the same address without a connection. On iPhone, check the status from the Home Screen app if that is how you usually launch it.
+- Individual schedules. Go to «Сотрудники» → «Смены» → «Личный график». Choose a person and month. Share the text, copy it or save a PDF. It includes the location, address, employee name, dates and shift times. It excludes other employees, phone numbers and pay.
+- Lock on backgrounding. Enable a PIN under «Еще» → «Защита входа». Once the page becomes hidden, the app closes open forms and requires the PIN on return. Save edits before leaving.
+For GitHub Pages, deploy index.html, sw.js, manifest.webmanifest and icon.svg together from the same build. Keep your existing icon.png in the same folder. The browser caches the app separately from the database. After clearing the cache, reopen the app online.
+Features introduced in v1.6
+Feature	How to use it
+Recurring shifts	Go to «Смены» → «Автографик». Choose an employee, a start date and a work/rest pattern such as 2/2, 3/3, 5/2 or 1/3, or set your own. Select «Проверить» to preview and «Применить» to apply.
+Rate history	Set the effective date in the employee’s profile. A raise starting on the 15th leaves shifts through the 14th at the previous rate.
+Profit forecast	Open the current month in «Финансы» and select «Прогноз на конец месяца». Try a revenue estimate to see profit after payroll, expenses, scheduled bills and tax. This leaves your transactions unchanged.
+PDF reports	For payroll, go to «Отчеты» → «•••» → «Ведомость в PDF». For monthly transactions, select «PDF» next to «Операции за месяц» in «Финансы».
+Undo	Tap «Отменить» in the notification or choose «Еще» → «Отменить последнее действие». You can undo an entire schedule in one step.
+Trash	Go to «Еще» → «Корзина», choose a record and tap «Вернуть». Trash keeps up to 40 recent entries for 30 days.
+Local snapshots	Open «Еще» → «Автокопии» to restore the full database. The app keeps up to five snapshots, taken before the first change of the day and before replacing the database.
+PIN lock	Set a 6–12 digit PIN under «Еще» → «Защита входа». The app encrypts the database, trash and snapshots, then locks after five minutes of inactivity.
+Everyday tasks
+- Locations. Manage up to 200 pickup points in one database. Each has its own team, calendar and payments. «Все ПВЗ» shows monthly or annual profit for each location and the combined total.
+- Shifts and staff. Assign several people to one day, use the pencil tool to fill the calendar, set a trainee rate and choose when regular pay starts. Archive former employees to keep their history.
+- Payroll. The default pay periods run from the 10th to the 24th and from the 25th to the 9th of the following month. You can change both dates. Add bonuses, advances and deductions, copy a payslip or the full payroll, and optionally record a payment as an expense when marking it paid.
+- Quick payments. Select an employee in «Финансы» → «Зарплаты». The app suggests amounts for both pay periods and a single shift, then fills in the amount and comment.
+- Income and expenses. Track Ozon and Yandex revenue separately. The app applies each location’s tax rate to combined revenue. The default is 6%. Use the shortcut to date a payment on the 25th. Set amounts and due dates for recurring bills. The «Смены» tab shows reminders for bills, payroll and backups.
+- Export. Select «Еще» → «Экспорт всех ПВЗ в CSV» for Excel or Numbers. Use JSON to move the database to another device.
+Add to your iPhone
+1. Open PVZHelper in Safari.
+2. Tap Share → Add to Home Screen.
+3. Tap Add and launch the app from your Home Screen.
+Storage and backups
+Records and snapshots live in your browser’s localStorage on this device. There is no cross-device sync. Clearing site data can remove both the database and its snapshots.
 
-Подробные инструкции по работе и разработке входят в архив исходников — GUIDE.md и DEVELOPMENT.md.
-</details>English
-PVZHelper is a local-first shift planner and finance tracker for one or more pickup points. The interface is in Russian. Each location has its own calendar, employee records and finances.
-
-Version 1.12 lets you assign a separate shift rate to each of two employees. Choose their names under «Сотрудники и ставки» in the tax calculator. Each shared day counts once per person at their own rate. Save to keep the selected month’s rates. Existing scenarios start with the previous amount for both people.
-
-All five calculator tabs stay visible while you scroll. The bottom menu and pencil have their own space. Select a day to see the monthly pay estimate and expand «Подробнее за месяц» for details.
-1. Open PVZHelper in Safari, select Share → Add to Home Screen and launch it online once. Check «Еще» for the offline status.
-2. Add a location and employees, then assign shifts. Share individual schedules as text or PDF.
-3. Open «Еще» → «Калькулятор УСН 6%» to compare alternating and shared shifts for two employees. The default estimate uses ₽3,000 take-home per regular shift per person. Saving a scenario leaves your actual shifts and financial transactions unchanged.
-Data stays in the current browser. Enable a PIN under «Защита входа» for automatic locking. Before updating or switching phones, export a JSON backup. Press and hold the backup option to protect the file with a password.
-<p align="center"><a href="https://tychcka.github.io/PVZHelper/"><strong>Open PVZHelper ↗</strong></a> &nbsp; · &nbsp; <a href="https://github.com/Tychcka/PVZHelper">GitHub</a></p>
+Before updating, switching devices or enabling a PIN, save a separate backup via «Еще» → «Резервная копия (JSON)». Choose a folder in Files or iCloud Drive.
+- To protect a backup with a password, press and hold «Резервная копия (JSON)» for about a second, or hold Shift and click on a computer. Choose a separate password of at least 12 characters.
+- The PIN protects data inside the app. Standard JSON, CSV, TXT and PDF exports have no password. A forgotten PIN cannot be recovered.
+- To import a backup, choose «Еще» → «Восстановить из JSON» and review the summary. Confirming replaces all locations and empties the trash. Backups from v1.5, v1.6, v1.7 and v1.8 are supported.
+Technology
+PVZHelper uses HTML, CSS and JavaScript with no external libraries. Open the standalone PVZHelper.html file locally or use the website with its service worker for offline launch. Calculations and PDF generation run on the device. Encryption uses the Web Crypto API.
