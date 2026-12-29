@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gx3Zd7Rc7KH2SHDHBZN2iLbcCYD/NScrzoBKeIEy904='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b83hmPMMbGI6tSmsLC9gp4JThIWj5ZoKGxfpCunHi3M='; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PVZHelper</title>
@@ -1419,6 +1419,189 @@ body.backgrounded > *, body.locking > * { visibility: hidden !important; }
   line-height: 1.4;
 }
 
+/* Памятка ИП. Переключатель остаётся над прокручиваемым содержимым. */
+#main.guide-open {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+.tax-guide {
+  --tg-blue: #91c2ff;
+  --tg-gray: #b7bac4;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.tax-guide :is(h1, p, ol) { margin: 0; }
+.tax-guide button, .tax-guide a {
+  font: inherit;
+  color: var(--tg-blue);
+  font-weight: 600;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.tax-guide :is(button, summary, a):focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: 1px;
+}
+.tax-guide :is(button, summary, a):active { opacity: .7; }
+.tg-head { padding: 5px var(--gutter) 9px; border-bottom: 1px solid var(--border); }
+.tg-top, .tg-dates-top, .tg-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tg-top h1 { font-size: clamp(20px, 6vw, 25px); letter-spacing: -.5px; }
+.tg-top #tg-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+}
+#tg-back span { font-size: 32px; font-weight: 500; line-height: 1; color: var(--tg-blue); }
+.tax-guide .tg-subtitle, .tax-guide .tg-compact { color: var(--tg-gray); font-size: 13px; margin: 3px 1px 10px; }
+.tg-compact { display: none; }
+.tg-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+.tg-switch button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 11px;
+  color: var(--tg-gray);
+  font-size: 14px;
+}
+.tg-switch button[aria-pressed=true] { color: #080808; background: white; }
+.tg-years { width: 134px; background: none; padding: 0; }
+.tg-years button { color: var(--muted); font-size: 14px; }
+.tg-years button[aria-pressed=true] { background: #192b44; color: #afd3ff; }
+.tg-body {
+  padding: 10px var(--gutter) 16px;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding: 12px;
+}
+.tg-period { margin-bottom: 9px; background: none; padding: 0; }
+.tg-period button {
+  font-size: clamp(11px,3.3vw,13px);
+  white-space: nowrap;
+  background: #18181c;
+  padding: 3px;
+}
+.tg-period button:first-child { flex: 1.10; }
+.tg-period button:nth-child(2), .tg-period button:nth-child(3) { flex: 1.25; }
+.tg-period button:last-child { flex: .72; }
+.tg-period button[aria-pressed=true] { background: #1b355a; color: #badbff; }
+.tg-dates {
+  background: linear-gradient(120deg, #162e55, #142640 60%, #162536);
+  border: 1px solid #253b5a;
+  border-radius: 18px;
+  padding: 13px 15px 11px;
+}
+.tg-dates-top { color: #aed2ff; font-size: 13px; }
+.tg-dates-top span { font-size: 12px; }
+.tg-pair, .tg-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.tg-pair { margin: 12px 0 7px; }
+.tg-pair div + div { border-left: 1px solid #ffffff24; padding-left: 14px; }
+.tg-pair span { font-size: 13px; color: #d7e5fc; }
+.tg-pair time { display: block; font-size: clamp(17px,5.1vw,21px); font-weight: 700; letter-spacing: -.45px; }
+.tg-pair div + div time { color: #8de8c7; }
+.tg-dates p { color: #b2c7df; font-size: 12px; }
+.tax-guide .tg-steps { padding: 5px 2px; list-style: none; }
+.tg-steps li { display: flex; gap: 12px; padding: 11px 0; align-items: flex-start; }
+.tg-steps li + li { border-top: 1px solid var(--border); }
+.tg-steps li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  background: #192b44;
+  color: #9dcaff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 650;
+}
+.tg-steps strong { font-size: 16px; }
+.tg-steps p, .tg-extras p, .tg-line { color: var(--tg-gray); font-size: 14px; margin-top: 3px; }
+.tg-links { gap: 8px; margin: 0 0 14px; }
+.tg-links a, .tg-sources a { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; }
+.tg-links a { background: var(--surface-2); border-radius: 12px; padding: 5px; text-align: center; }
+.tg-links a:first-child { background: #e6f0ff; color: #122240; }
+.tg-links span { font-size: 15px; }
+.tg-extras { background: var(--surface-2); border-radius: 16px; padding: 0 14px; }
+.tg-extras details + details { border-top: 1px solid var(--border); }
+.tg-extras summary { padding: 13px 0; list-style: none; font-weight: 550; font-size: 14px; cursor: pointer; }
+.tg-extras summary::-webkit-details-marker { display: none; }
+.tg-extras summary::after { content: '+'; float: right; font-size: 20px; line-height: 18px; color: var(--tg-blue); }
+.tg-extras details[open] summary::after { content: '−'; }
+.tg-extras details > div { padding-bottom: 13px; }
+.tg-extras p + p, .tg-line + p { padding-top: 7px; }
+.tg-extras b { color: var(--text); font-weight: 600; }
+.tg-line { padding: 5px 0; }
+.tg-line b { text-align: right; }
+.tg-line time { white-space: nowrap; }
+.tg-result { border-top: 1px solid var(--border); padding-top: 9px; }
+.tg-result b { color: #8de8c7; }
+.tg-sources a { justify-content: space-between; }
+.tax-guide .tg-foot { margin: 13px 4px; font-size: 12px; color: #a0a3ab; }
+.guide-finance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+}
+.guide-finance .stat-box-lbl { color: #9cbce6; }
+@media screen and (max-width: 365px) {
+  .tg-years { width: 120px; }
+  .tg-dates { padding: 11px; }
+  .tg-pair div + div { padding-left: 9px; }
+  .tg-steps li { gap: 8px; padding: 10px 0; }
+  .tg-steps strong { font-size: 15px; }
+  .tg-steps p { font-size: 13px; }
+  .tg-links a { font-size: 12px; }
+  .tg-extras { padding-inline: 11px; }
+  .tg-extras summary { font-size: 13px; }
+}
+@media screen and (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  .tg-head { display: flex; gap: 10px; align-items: center; padding-block: 3px; }
+  .tg-subtitle { display: none; }
+  .tg-compact { display: block; }
+  .tg-top h1 { font-size: 16px; }
+  .tg-years { width: 112px; }
+  .tg-tabs { flex: 1; }
+  .tg-tabs button { font-size: 13px; }
+  .tg-steps li { padding-block: 9px; }
+  .tg-dates { padding-block: 9px; }
+  .tg-pair { margin: 5px 0; }
+}
+
 /* «Еще» → УСН. Стили ограничены внутренним экраном калькулятора. */
 .usn-entry {
   color: var(--text);
@@ -2214,6 +2397,7 @@ function clearToast() {
 const ui = {
   tab: 'calendar',
   usnPage: 'calc',
+  guide: null,
   calYear: clampYear(now.getFullYear()),
   calMonth: now.getMonth(),
   reportMode: 'half',
@@ -4265,7 +4449,10 @@ const financeViews = {
           </div>
           <div><div class="stat-box-lbl">Зарплаты</div><div class="stat-box-val c-blue">${money(sum.fot)}</div></div>
           <div><div class="stat-box-lbl">Расходы</div><div class="stat-box-val c-red">${money(sum.expenses)}</div></div>
-          <div><div class="stat-box-lbl">Налог (${sum.taxRate}%${sum.taxPaid ? ' · опл.' : ''})</div><div class="stat-box-val c-amber">${money(sum.tax)}</div></div>
+          <button type="button" class="guide-finance" data-act="tax-guide-open" id="tax-guide-entry" title="Открыть памятку по УСН для ИП">
+            <span class="stat-box-lbl">Налог (${sum.taxRate}%${sum.taxPaid ? ' · опл.' : ''}) <span aria-hidden="true">›</span></span>
+            <span class="stat-box-val c-amber">${money(sum.tax)}</span>
+          </button>
         </div>
         ${chips ? `<div class="chips-wrap">${chips}</div>` : ''}
       </div>
@@ -4344,7 +4531,10 @@ const financeViews = {
           </div>
           <div><div class="stat-box-lbl">Зарплаты за год</div><div class="stat-box-val c-blue">${money(y.fot)}</div></div>
           <div><div class="stat-box-lbl">Расходы за год</div><div class="stat-box-val c-red">${money(y.expenses)}</div></div>
-          <div><div class="stat-box-lbl">Налоги за год</div><div class="stat-box-val c-amber">${money(y.tax)}</div></div>
+          <button type="button" class="guide-finance" data-act="tax-guide-open" id="tax-guide-entry" title="Открыть памятку по УСН для ИП">
+            <span class="stat-box-lbl">Налоги за год <span aria-hidden="true">›</span></span>
+            <span class="stat-box-val c-amber">${money(y.tax)}</span>
+          </button>
         </div>
         ${chips ? `<div class="chips-wrap">${chips}</div>` : ''}
       </div>
@@ -4630,6 +4820,13 @@ const moreViews = {
 
       <div class="section-title">Сотрудники и налоги</div>
       <div class="card data-links">
+        <button type="button" id="tax-guide-entry" class="list-row usn-entry" data-act="tax-guide-open">
+          <span>
+            <span class="row-title">Налоги ИП</span>
+            <span class="row-sub">Как платить УСН 6% и сдавать декларацию</span>
+          </span>
+          <span class="c-blue" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="list-row usn-entry" data-act="open-usn" data-page="calc">
           <span>
             <span class="row-title">Калькулятор УСН 6%</span>
@@ -4724,15 +4921,223 @@ const moreViews = {
 
       <div class="footer-brand">
         <div class="offline-label" id="offline-status" role="status">${esc(offline.status)}</div>
-        PVZHelper · v1.12<br/>
+        PVZHelper · v1.13<br/>
         <span style="color:var(--muted);font-weight:600;">by.Tychcka</span>
       </div>
     `;
   }
 };
 
+// src/views/taxes.js
+// Даты относятся к отчётному году, годовой платёж приходится на следующий.
+// Для 2028 года пока показываем ориентир по общему правилу.
+const taxCalendar = {
+  2026: {
+    deadlines: [
+      ['2026-04-27', '2026-04-28'], ['2026-07-27', '2026-07-28'],
+      ['2026-10-26', '2026-10-28'], ['2027-04-26', '2027-04-28']
+    ],
+    fixed: 57390, extraLimit: 321818, extraDue: '2027-07-01'
+  },
+  2027: {
+    deadlines: [
+      ['2027-04-26', '2027-04-28'], ['2027-07-26', '2027-07-28'],
+      ['2027-10-25', '2027-10-28'], ['2028-04-25', '2028-04-28']
+    ],
+    fixed: 61154, extraLimit: 342923, extraDue: '2028-07-03'
+  }
+};
+
+const guidePeriods = ['I квартал', 'Полугодие', '9 месяцев', 'Год'];
+
+function startTaxGuide(from) {
+  const finance = from === 'finance';
+  const requested = finance ? ui.finYear : ui.taxYear;
+  const year = taxCalendar[requested] ? requested : Math.min(2027, Math.max(2026, now.getFullYear()));
+  // В апреле, июле и октябре сначала показываем ближайший платёж.
+  // При переходе из «Финансов» используем выбранный там месяц или год.
+  const due = taxCalendar[year].deadlines.findIndex(([, payment]) => payment >= toIso(now));
+  let period = due === -1 ? 3 : due;
+  if (finance) period = ui.finView === 'month' ? Math.floor(ui.finMonth / 3) : 3;
+  return { from: finance ? 'finance' : 'more', year, period, page: 'pay' };
+}
+
+function guideDate(iso) {
+  const [year, month, day] = iso.split('-').map(Number);
+  const names = {4:'апр', 7:'июл', 10:'окт', 12:'дек'};
+  return `<time datetime="${iso}">${day} ${names[month]} ${year}</time>`;
+}
+
+function guideChoice(group, value, current, title) {
+  return `<button type="button" id="guide-${group}-${value}" data-act="tax-guide-select"
+    data-key="${group}" data-value="${value}" aria-pressed="${value === current}">${title}</button>`;
+}
+
+function taxDeadlines(year, period) {
+  const annual = period === 3;
+  const [filing, payment] = taxCalendar[year].deadlines[period];
+  const title = ['Январь – март', 'Январь – июнь', 'Январь – сентябрь', 'Январь – декабрь'][period];
+  return `<section class="tg-dates" aria-label="Сроки включительно">
+    <div class="tg-dates-top"><b>${title} · ${year}</b><span>${annual ? 'Итоги года' : 'Код 34/0' + (period + 1)}</span></div>
+    <div class="tg-pair">
+      <div><span>${annual ? 'Декларация' : 'Уведомление'}</span>${guideDate(filing)}</div>
+      <div><span>${annual ? 'Доплата УСН' : 'Аванс по УСН'}</span>${guideDate(payment)}</div>
+    </div>
+    <p>${filing.startsWith('2028') ? 'Сроки на 2028 год предварительные.' : 'Даты указаны включительно.'}</p>
+  </section>`;
+}
+
+function guideSteps(items) {
+  return `<ol class="tg-steps">${items.map(([name, text], i) =>
+    `<li><span aria-hidden="true">${i + 1}</span><div><strong>${name}</strong><p>${text}</p></div></li>`
+  ).join('')}</ol>`;
+}
+
+function paymentSteps(period) {
+  const annual = period === 3;
+  return guideSteps([
+    ['Посчитайте ' + (annual ? 'налог' : 'аванс'),
+      'Доход с января × 6%. Вычтите взносы (до 50% налога)' +
+      (period ? ' и начисленные ранее авансы.' : '.')],
+    annual ? ['Сдайте декларацию', 'За год отдельное уведомление не нужно.'] :
+      ['Отправьте уведомление', 'В кабинете ИП укажите код 34/0' + (period + 1) +
+        ' и сумму за квартал. При нуле подавать не нужно.'],
+    ['Пополните единый налоговый счёт', 'Внесите на ЕНС недостающую сумму. Проверьте списание в кабинете ИП.']
+  ]);
+}
+
+function filingSteps(year) {
+  return guideSteps([
+    ['Соберите данные за ' + year + ' год', 'Сверьте доходы всего ИП по УСН с книгой учёта (КУДиР). Соберите суммы взносов и авансов.'],
+    ['Откройте кабинет ИП', '«Налоговая отчётность» → «Направить документ» → «Заполнить декларацию по УСН онлайн».'],
+    ['Заполните и отправьте', 'Выберите «Доходы», внесите суммы. Подпишите УКЭП и сохраните квитанцию о приёме.']
+  ]);
+}
+
+// Финансы содержат записи только текущего ПВЗ. По ним нельзя определять
+// обязательства всего ИП или остаток единого налогового счёта.
+function guideIncome(point, year, period) {
+  const totals = [0, 0, 0, 0];
+  const counts = [0, 0, 0, 0];
+  for (const item of point.data.finances) {
+    if (item.type !== 'ozon' || !item.date.startsWith(year + '-')) continue;
+    const quarter = Math.floor((Number(item.date.slice(5, 7)) - 1) / 3);
+    totals[quarter] += Math.round(item.amount * 100);
+    counts[quarter]++;
+  }
+  let sum = 0, count = 0;
+  const rows = guidePeriods.slice(0, period + 1).map((label, index) => {
+    sum += totals[index];
+    count += counts[index];
+    return `<div class="tg-line"><span>${label}</span><b>${count ? money(sum / 100) : 'Нет записей'}</b></div>`;
+  }).join('');
+  return `<details><summary>Сверить доходы с «Финансами»</summary>
+    <div><p><b>${esc(point.name)} · ${year}</b></p>
+    <p>Поступления Ozon и Яндекса с января по конец каждого периода.</p>
+    ${rows}
+    <p>Это данные одной точки. Для подачи используйте КУДиР всего ИП по УСН.</p>
+    ${point.data.settings.taxRate !== 6 ? '<p>В «Финансах» указана другая ставка. Примеры в памятке рассчитаны для 6%.</p>' : ''}</div>
+  </details>`;
+}
+
+function guideExample(period) {
+  const base = period ? 1000000 : 500000;
+  const tax = base * .06;
+  const deduction = tax / 2;
+  const prior = period ? 20000 : 0;
+  return `<details><summary>Пример расчёта</summary><div>
+    <p>В примере взносов за себя и сотрудников хватает для вычета 50%. Если вычет меньше, используйте его фактическую сумму.</p>
+    <div class="tg-line"><span>Доход с января</span><b>${money(base)}</b></div>
+    <div class="tg-line"><span>Налог 6%</span><b>${money(tax)}</b></div>
+    <div class="tg-line"><span>Вычет по взносам</span><b>−${money(deduction)}</b></div>
+    ${prior ? `<div class="tg-line"><span>Авансы начислены</span><b>−${money(prior)}</b></div>` : ''}
+    <div class="tg-line tg-result"><span>Итого по примеру</span><b>${money(tax - deduction - prior)}</b></div>
+    <p>${period === 3 ? 'Сверьте итог с декларацией. Аванс за I квартал нового года считайте отдельно.' :
+      period === 0 ? 'Укажите в уведомлении аванс за I квартал.' :
+      'Если аванс с января стал меньше ранее начисленных авансов, укажите разницу со знаком минус.'}</p>
+  </div></details>`;
+}
+
+function guideContributions(year) {
+  const info = taxCalendar[year];
+  return `<details><summary>Взносы ИП за себя</summary><div>
+    <p>За полный ${year} год по общему тарифу.</p>
+    <div class="tg-line"><span>${money(info.fixed)}</span><b>${guideDate(year + '-12-28')}</b></div>
+    <div class="tg-line"><span>Ещё 1% с дохода сверх 300 000 ₽</span><b>${guideDate(info.extraDue)}</b></div>
+    <p>Дополнительный взнос ограничен суммой ${money(info.extraLimit)}.${year === 2027 ? ' Срок на 2028 год предварительный.' : ''}</p>
+    <p>За неполный год или при льготах проверьте сумму в кабинете ИП.</p>
+  </div></details>`;
+}
+
+function guideLink(url, name) {
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`;
+}
+
+function guideSources() {
+  const fns = 'https://www.nalog.gov.ru/';
+  return `<details><summary>Источники ФНС</summary><div class="tg-sources">
+    ${guideLink(fns + 'rn77/taxation/taxes/usn/', 'УСН и форма декларации')}
+    ${guideLink(fns + 'rn77/ens/', 'ЕНС и уведомления')}
+    ${guideLink(fns + 'rn16/news/activities_fts/16604215/', 'Как подать декларацию онлайн')}
+    ${guideLink(fns + 'rn25/ifns/r25_17/info/16617448/', 'Как заполнить разделы')}
+    ${guideLink(fns + 'rn91/ifns/ifns_simph/info/16608587/', 'Авансы и вычет по взносам')}
+    ${guideLink(fns + 'rn49/news/activities_fts/16629277/', 'Размер взносов ИП')}
+    ${guideLink(fns + 'create_business/ip/in_progress/insurancefee/my/step3/', 'Сроки взносов ИП')}
+  </div></details>`;
+}
+
+const taxGuideViews = {
+  taxGuide() {
+    const { year, page, period, from } = ui.guide;
+    const filing = page === 'file';
+    const current = filing ? 3 : period;
+    const point = getPoint();
+    return `<article class="tax-guide">
+      <header class="tg-head">
+        <div class="tg-top">
+          <h1><button type="button" data-act="tax-guide-close" id="tg-back" aria-label="Налоги ИП. Назад в «${from === 'finance' ? 'Финансы' : 'Еще'}»"><span aria-hidden="true">‹</span> Налоги ИП</button></h1>
+          <div class="tg-switch tg-years" role="group" aria-label="Отчётный год">
+            ${[2026, 2027].map(y => guideChoice('year', y, year, y)).join('')}
+          </div>
+        </div>
+        <p class="tg-subtitle">УСН «Доходы» 6% · с сотрудниками</p>
+        <div class="tg-switch tg-tabs" role="group" aria-label="Раздел памятки">
+          ${guideChoice('page','pay',page,'Как платить')}
+          ${guideChoice('page','file',page,'Декларация')}
+        </div>
+      </header>
+      <div class="tg-body">
+        <p class="tg-compact">УСН «Доходы» 6% · с сотрудниками</p>
+        ${filing ? '' : `<div class="tg-switch tg-period" role="group" aria-label="Период с начала года">
+          ${guidePeriods.map((label,i)=>guideChoice('period',i,period,label)).join('')}
+        </div>`}
+        ${taxDeadlines(year, current)}
+        ${filing ? filingSteps(year) : paymentSteps(current)}
+        <div class="tg-links">
+          ${guideLink('https://lkip2.nalog.ru/lk','Кабинет ИП')}
+          ${guideLink('https://service.nalog.ru/payment/ens.html?payer=ip','Пополнить ЕНС')}
+        </div>
+        <div class="tg-extras">
+          ${filing ? `<details><summary>Что заполнить в декларации</summary><div>
+            <p><b>Титульный лист.</b> Проверьте ИНН, ФИО, год и инспекцию.</p>
+            <p><b>Раздел 2.1.1.</b> В строках 110–113 укажите доходы с января за 3, 6, 9 и 12 месяцев. Сверьте ставку, налог и вычеты.</p>
+            <p><b>Раздел 1.1.</b> Проверьте ОКТМО и итоговые суммы к уплате или уменьшению.</p>
+            <p><b>Подпись.</b> Для отправки через кабинет ИП нужна усиленная квалифицированная электронная подпись (УКЭП).</p>
+            <p>Используйте форму ФНС за нужный год. При торговом сборе или целевых поступлениях проверьте дополнительные разделы.</p>
+          </div></details>` : guideExample(period)}
+          ${guideIncome(point, year, current)}
+          ${filing ? '' : guideContributions(year)}
+          ${guideSources()}
+        </div>
+        <p class="tg-foot">Общие сроки на 29.12.2026. Документы и платежи отправляйте через ФНС.</p>
+      </div>
+    </article>`;
+  }
+};
+
 // src/views/index.js
 const views = {
+  ...taxGuideViews,
   ...commonViews,
   ...calendarViews,
   ...reportsViews,
@@ -7590,13 +7995,18 @@ const renderRecovery = () => {
 };
 
 const render = () => {
+  if (ui.tab === 'tax-guide' && !ui.guide) ui.tab = 'more';
+  const guideOpen = !store.problem && ui.tab === 'tax-guide';
+  $('main').classList.toggle('guide-open', guideOpen);
+  if (!guideOpen) ui.guide = null;
   if (store.problem || ui.tab !== 'usn') closeUsn();
   document.body?.classList.toggle('locked', store.problem === 'locked');
   if (store.problem === 'locked') return vault.screen();
   if (store.problem) return renderRecovery();
   $('nav-day-num').textContent = now.getDate();
+  const highlighted = guideOpen ? ui.guide.from : ui.tab === 'usn' ? 'more' : ui.tab;
   document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.tab === (ui.tab === 'usn' ? 'more' : ui.tab));
+    b.classList.toggle('active', b.dataset.tab === highlighted);
   });
   const fab = $('fab-pencil');
   const bar = $('paint-bar');
@@ -7610,6 +8020,10 @@ const render = () => {
   }
   const main = $('main');
   if (ui.tab === 'usn') return renderUsn(main);
+  if (guideOpen) {
+    main.innerHTML = views.taxGuide();
+    return;
+  }
   if (ui.tab === 'calendar') {
     main.innerHTML = views.calendar();
   } else if (ui.tab === 'reports') {
@@ -7626,7 +8040,7 @@ const render = () => {
 
 const resetSelection = () => {
   closeUsn();
-  if (ui.tab === 'usn') ui.tab = 'more';
+  if (ui.tab === 'usn' || ui.tab === 'tax-guide') ui.tab = 'more';
   ui.paintMode = false;
   ui.paintEmpId = null;
   ui.showArchived = false;
@@ -8014,6 +8428,32 @@ function navigateTo(tab) {
 }
 
 const navigationActions = {
+  'tax-guide-open'() {
+    if (!['more', 'finance'].includes(ui.tab)) return;
+    ui.guide = startTaxGuide(ui.tab);
+    ui.guide.returnTop = $('main').scrollTop || 0;
+    navigateTo('tax-guide');
+    $('tg-back')?.focus({preventScroll: true});
+  },
+
+  'tax-guide-select'(el) {
+    if (!ui.guide) return;
+    const { key, value } = el.dataset;
+    const options = { page: ['pay','file'], year: ['2026','2027'], period: ['0','1','2','3'] };
+    if (!Object.hasOwn(options, key) || !options[key].includes(value)) return;
+    ui.guide[key] = key === 'page' ? value : Number(value);
+    render();
+    $('guide-' + key + '-' + value)?.focus({preventScroll: true});
+  },
+
+  'tax-guide-close'() {
+    if (!ui.guide) return;
+    const {from, returnTop} = ui.guide;
+    navigateTo(from);
+    $('main').scrollTop = returnTop;
+    $('tax-guide-entry')?.focus({preventScroll: true});
+  },
+
   'open-usn'(el) {
     ui.usnPage = el.dataset.page === 'fns' ? 'fns' : 'calc';
     ui.tab = 'usn';
